@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Moderator • Tiger Netz Flowerfess</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        creamBg: '#FDFBF7',
+                        roseSoft: '#FADADD',
+                        roseDeep: '#E899A8',
+                        roseAccent: '#C9687C',
+                        roseAccentDark: '#A84B5F',
+                        cocoa: '#4A3531',
+                        cocoaDark: '#362522',
+                        sageSoft: '#EAF2EA',
+                        sageText: '#49684B',
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #4A3531;
+            background-image:
+                radial-gradient(#FADADD 1.4px, transparent 1.4px),
+                radial-gradient(#EAF2EA 1.4px, #FDFBF7 1.4px);
+            background-size: 38px 38px;
+            background-position: 0 0, 19px 19px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col justify-between text-cocoa">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-4 right-4 left-4 sm:left-auto z-50 transform transition-all duration-300 -translate-y-32 opacity-0 bg-cocoaDark text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm font-medium max-w-md ml-auto pointer-events-none">
+        <span id="toastIcon" class="text-base shrink-0">✨</span>
+        <span id="toastMsg" class="leading-snug">Notifikasi</span>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- LAYER 1: HALAMAN LOGIN MODERATOR (ANTI-BUG & TANPA BOCOR) -->
+    <!-- ========================================================= -->
+    <div id="pinLockScreen" class="flex-grow flex items-center justify-center px-4 py-12">
+        <div class="w-full max-w-md bg-white/95 backdrop-blur-sm rounded-3xl p-6 sm:p-8 border-2 border-roseDeep/60 shadow-xl space-y-6 text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-roseSoft/80 border border-roseDeep/60 text-[11px] font-extrabold tracking-wider uppercase text-cocoa">
+                <span>🔐 PANEL PANITIA • EVENT OSIS</span>
+            </div>
+
+            <div class="space-y-1.5">
+                <div class="w-16 h-16 rounded-2xl bg-cocoa text-white mx-auto flex items-center justify-center text-3xl shadow-md mb-3">
+                    🛡️
+                </div>
+                <h1 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">
+                    Tiger Netz <span class="italic font-normal text-roseAccent">Flowerfess</span>
+                </h1>
+                <p class="text-xs sm:text-sm text-cocoa/75 leading-relaxed">
+                    Masukkan PIN otorisasi panitia untuk masuk ke dashboard moderator.
+                </p>
+            </div>
+
+            <form id="pinLoginForm" class="space-y-4">
+                <div>
+                    <label for="pinInput" class="sr-only">PIN Login Moderator</label>
+                    <input type="password" id="pinInput" inputmode="numeric" maxlength="16" placeholder="Masukkan PIN panitia" required autocomplete="off"
+                        class="w-full px-4 py-3.5 rounded-2xl bg-creamBg border-2 border-roseDeep/60 focus:border-roseAccent focus:ring-2 focus:ring-roseSoft outline-none text-center font-mono text-xl tracking-[0.3em] font-bold transition placeholder:tracking-normal placeholder:font-sans placeholder:text-sm placeholder:font-normal">
+                    <p id="pinErrorMsg" class="hidden text-xs text-rose-600 font-bold mt-2">
+                        ⚠️ PIN tidak sesuai. Periksa kembali dan coba lagi.
+                    </p>
+                </div>
+
+                <button type="submit" id="pinSubmitBtn" class="w-full py-3.5 px-6 rounded-2xl bg-cocoa hover:bg-cocoaDark text-white font-extrabold text-sm sm:text-base shadow-md transition cursor-pointer">
+                    Masuk Panel Moderator →
+                </button>
+            </form>
+
+            <!-- Tombol Darurat Reset PIN (Dengan Konfirmasi 2 Langkah) -->
+            <div class="pt-3 border-t border-roseDeep/25">
+                <button type="button" id="emergencyResetBtn" class="text-[11px] font-semibold text-cocoa/55 hover:text-roseAccentDark underline cursor-pointer">
+                    Reset PIN ke Pengaturan Awal
+                </button>
+                <div id="emergencyResetConfirmBox" class="hidden mt-3 bg-rose-50 border border-rose-200 rounded-2xl p-3.5 text-left space-y-2.5">
+                    <p class="text-[11px] text-rose-900 leading-relaxed">
+                        <b>Konfirmasi Reset:</b> Cache pengaturan lokal di browser ini akan dipulihkan ke pengaturan awal (data pesanan tidak ikut terhapus). Lanjutkan?
+                    </p>
+                    <div class="flex items-center justify-end gap-2">
+                        <button type="button" id="cancelEmergencyResetBtn" class="px-3 py-1.5 rounded-xl bg-white border border-gray-200 text-[11px] font-bold text-cocoa cursor-pointer">
+                            Batal
+                        </button>
+                        <button type="button" id="confirmEmergencyResetBtn" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold cursor-pointer">
+                            Ya, Reset Sekarang
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- DASHBOARD UTAMA MODERATOR                                 -->
+    <!-- ========================================================= -->
+    <div id="moderatorApp" class="hidden flex-col flex-grow">
+
+        <!-- Header -->
+        <header class="w-full pt-5 sm:pt-7 pb-4 px-4 sm:px-6 lg:px-8 border-b border-roseDeep/35 bg-white/90 backdrop-blur-xs sticky top-0 z-30">
+            <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-cocoa text-white flex items-center justify-center text-xl shadow-2xs shrink-0">
+                        🌸
+                    </div>
+                    <div>
+                        <h1 class="font-display text-lg sm:text-2xl font-bold text-cocoa leading-tight">
+                            Panel Moderator • <span class="italic font-normal text-roseAccent">Tiger Netz Flowerfess</span>
+                        </h1>
+                        <div class="flex flex-wrap items-center gap-2 mt-0.5">
+                            <span id="connectionStatusBadge" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                                <span>Penyimpanan Lokal</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button type="button" id="headerRefreshBtn" class="px-3.5 py-2 rounded-xl bg-creamBg hover:bg-roseSoft/50 border border-roseDeep/55 text-cocoa text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+                        <span>🔄</span>
+                        <span>Refresh Data</span>
+                    </button>
+                    <button type="button" id="logoutModeratorBtn" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+                        <span>🚪</span>
+                        <span>Keluar</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2 Tab Utama -->
+            <div class="max-w-6xl mx-auto mt-4">
+                <div class="grid grid-cols-2 gap-2 sm:gap-3 bg-creamBg p-1.5 rounded-2xl border border-roseDeep/45">
+                    <button type="button" id="tabBtnOrders" class="py-2.5 px-3 sm:px-5 rounded-xl bg-cocoa text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer">
+                        <span>📋</span>
+                        <span>Daftar Pesanan</span>
+                    </button>
+                    <button type="button" id="tabBtnSettings" class="py-2.5 px-3 sm:px-5 rounded-xl text-cocoa/80 hover:bg-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer">
+                        <span id="settingsTabLockIcon">🔒</span>
+                        <span>Pengaturan</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Container -->
+        <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-grow">
+
+            <!-- ===================================================== -->
+            <!-- TAB 1: DAFTAR PESANAN                                 -->
+            <!-- ===================================================== -->
+            <section id="panelOrders" class="space-y-6">
+
+                <!-- 4 Kartu Statistik + Rincian Dinamis Paket Lunas -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 items-start">
+                    <div class="bg-white/95 rounded-2xl p-4 sm:p-5 border border-roseDeep/45 shadow-2xs">
+                        <span class="text-xs font-semibold text-cocoa/65 block">Total Pesanan</span>
+                        <div class="flex items-end justify-between mt-1">
+                            <b id="statTotalCount" class="text-2xl sm:text-3xl font-extrabold text-cocoa">0</b>
+                            <span class="text-lg">📦</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50/90 rounded-2xl p-4 sm:p-5 border border-amber-200 shadow-2xs">
+                        <span class="text-xs font-semibold text-amber-900/75 block">Menunggu Bayar</span>
+                        <div class="flex items-end justify-between mt-1">
+                            <b id="statPendingCount" class="text-2xl sm:text-3xl font-extrabold text-amber-700">0</b>
+                            <span class="text-lg">⏳</span>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Lunas + Rincian Otomatis Setiap Paket Aktif & Custom Surat -->
+                    <div class="bg-sageSoft/95 rounded-2xl p-4 sm:p-5 border border-sageText/35 shadow-2xs">
+                        <span class="text-xs font-semibold text-sageText block">Lunas</span>
+                        <div class="flex items-end justify-between mt-1">
+                            <b id="statPaidCount" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">0</b>
+                            <span class="text-lg">✅</span>
+                        </div>
+                        <div id="paidPackageBreakdown" class="mt-3 pt-2.5 border-t border-sageText/20 space-y-1.5 text-[11px]">
+                            <!-- Dirender dinamis mengikuti daftar paket aktif -->
+                        </div>
+                    </div>
+
+                    <div class="bg-rose-50/90 rounded-2xl p-4 sm:p-5 border border-rose-200 shadow-2xs">
+                        <span class="text-xs font-semibold text-rose-900/75 block">Lewat Tenggat</span>
+                        <div class="flex items-end justify-between mt-1">
+                            <b id="statExpiredCount" class="text-2xl sm:text-3xl font-extrabold text-rose-700">0</b>
+                            <span class="text-lg">🚨</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pencarian, Filter & Hapus Otomatis Lewat Tenggat -->
+                <div class="bg-white/95 rounded-3xl p-4 sm:p-5 border border-roseDeep/45 shadow-2xs space-y-4">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <div class="relative flex-grow max-w-md">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-cocoa/45 text-sm">🔍</span>
+                            <input type="text" id="searchOrderInput" placeholder="Cari nama pengirim, penerima, kelas, atau ID..."
+                                class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-creamBg border border-roseDeep/45 focus:bg-white focus:border-roseAccent outline-none text-xs sm:text-sm transition">
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="cleanupExpiredOrdersBtn" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-2xs transition flex items-center gap-1.5 cursor-pointer">
+                                <span>🧹</span>
+                                <span>Hapus Otomatis Lewat Tenggat</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filter Status -->
+                    <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-roseDeep/25" id="statusFilterChips">
+                        <button type="button" data-status="ALL" class="filter-chip px-3.5 py-1.5 rounded-full bg-cocoa text-white text-xs font-bold transition cursor-pointer">
+                            Semua
+                        </button>
+                        <button type="button" data-status="PENDING" class="filter-chip px-3.5 py-1.5 rounded-full bg-creamBg hover:bg-amber-50 border border-roseDeep/45 text-cocoa text-xs font-semibold transition cursor-pointer">
+                            ⏳ Menunggu Bayar
+                        </button>
+                        <button type="button" data-status="PAID" class="filter-chip px-3.5 py-1.5 rounded-full bg-creamBg hover:bg-emerald-50 border border-roseDeep/45 text-cocoa text-xs font-semibold transition cursor-pointer">
+                            ✅ Lunas
+                        </button>
+                        <button type="button" data-status="EXPIRED" class="filter-chip px-3.5 py-1.5 rounded-full bg-creamBg hover:bg-rose-50 border border-roseDeep/45 text-cocoa text-xs font-semibold transition cursor-pointer">
+                            🚨 Lewat Tenggat
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Daftar Kartu Pesanan -->
+                <div id="ordersContainer" class="space-y-4">
+                    <!-- Dirender lewat JavaScript -->
+                </div>
+            </section>
+
+            <!-- ===================================================== -->
+            <!-- TAB 2: PENGATURAN (TERKUNCI PIN LAPIS KEDUA)          -->
+            <!-- ===================================================== -->
+            <section id="panelSettings" class="hidden max-w-4xl mx-auto">
+
+                <!-- LAYER 2: GATE VERIFIKASI PIN PENGATURAN (TANPA BOCORAN ANGKA) -->
+                <div id="settingsPinGate" class="bg-white/95 backdrop-blur-sm rounded-3xl p-6 sm:p-9 border-2 border-roseDeep/60 shadow-md text-center max-w-md mx-auto space-y-5">
+                    <div class="w-14 h-14 rounded-2xl bg-roseSoft text-roseAccentDark mx-auto flex items-center justify-center text-2xl shadow-2xs border border-roseDeep">
+                        🔐
+                    </div>
+                    <div class="space-y-1.5">
+                        <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full bg-creamBg border border-roseDeep/55 text-cocoa/75">
+                            Otorisasi Lapis Kedua
+                        </span>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-cocoa">
+                            Verifikasi PIN Pengaturan
+                        </h2>
+                        <p class="text-xs sm:text-sm text-cocoa/75 leading-relaxed">
+                            Masukkan PIN Khusus Pengaturan untuk mengubah daftar paket, harga, nomor WhatsApp panitia, dan gambar QRIS.
+                        </p>
+                    </div>
+
+                    <form id="settingsPinForm" class="space-y-4">
+                        <div>
+                            <label for="settingsPinInput" class="sr-only">PIN Khusus Pengaturan</label>
+                            <input type="password" id="settingsPinInput" inputmode="numeric" maxlength="16" placeholder="Masukkan PIN Pengaturan" required autocomplete="off"
+                                class="w-full px-4 py-3.5 rounded-2xl bg-creamBg border-2 border-roseDeep/60 focus:border-roseAccent focus:ring-2 focus:ring-roseSoft outline-none text-center font-mono text-xl tracking-[0.3em] font-bold transition placeholder:tracking-normal placeholder:font-sans placeholder:text-sm placeholder:font-normal">
+                            <p id="settingsPinError" class="hidden text-xs text-rose-600 font-bold mt-2">
+                                ⚠️ PIN Khusus Pengaturan tidak sesuai.
+                            </p>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-roseAccent hover:bg-roseAccentDark text-white font-extrabold text-sm shadow-sm transition cursor-pointer">
+                            Buka Menu Pengaturan →
+                        </button>
+                    </form>
+                </div>
+
+                <!-- FORM PENGATURAN LENGKAP (MUNCUL SETELAH PIN PENGATURAN BENAR) -->
+                <div id="settingsUnlockedContent" class="hidden">
+                    <form id="settingsForm" class="bg-white/95 rounded-3xl p-5 sm:p-8 border border-roseDeep/50 shadow-2xs space-y-6">
+                        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-roseDeep/30 pb-4">
+                            <div>
+                                <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full mb-1.5">
+                                    <span>🔓 Akses Pengaturan Aktif</span>
+                                </div>
+                                <h2 class="font-display text-xl sm:text-2xl font-bold text-cocoa">Pengaturan Tiger Netz Flowerfess</h2>
+                                <p class="text-xs sm:text-sm text-cocoa/70 mt-1">
+                                    Perubahan paket, harga, nomor WA, tenggat COD, dan QRIS otomatis tersinkron ke halaman pembeli.
+                                </p>
+                            </div>
+                            <button type="button" id="relockSettingsBtn" class="px-3.5 py-2 rounded-xl bg-creamBg hover:bg-roseSoft/50 border border-roseDeep/60 text-cocoa text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shrink-0">
+                                <span>🔒</span>
+                                <span>Kunci Pengaturan</span>
+                            </button>
+                        </div>
+
+                        <!-- A. KONEKSI & KONTAK -->
+                        <div class="space-y-4">
+                            <h3 class="text-sm font-extrabold uppercase tracking-wider text-roseAccentDark">A. Koneksi, Kontak &amp; Pembayaran</h3>
+
+                            <!-- URL Google Apps Script -->
+                            <div class="bg-creamBg p-4 sm:p-5 rounded-2xl border border-roseDeep/40 space-y-2">
+                                <label for="cfgGasUrl" class="block text-sm font-bold text-cocoa">
+                                    URL Google Apps Script Web App (<code class="text-xs font-mono text-roseAccentDark">/exec</code>)
+                                </label>
+                                <input type="url" id="cfgGasUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                                    class="w-full px-4 py-2.5 rounded-xl bg-white border border-roseDeep/50 focus:border-roseAccent outline-none text-xs sm:text-sm font-mono transition">
+                                <p class="text-[11px] text-cocoa/65">
+                                    Menyambungkan moderator dan website pembeli ke tab Pengaturan &amp; Pesanan di Google Sheets.
+                                </p>
+                            </div>
+
+                            <!-- Nomor WhatsApp Panitia -->
+                            <div class="bg-creamBg p-4 sm:p-5 rounded-2xl border border-roseDeep/40 space-y-2.5">
+                                <label for="cfgPanitiaWa" class="block text-sm font-bold text-cocoa">
+                                    Nomor WhatsApp Panitia (Format <code class="text-xs font-mono text-roseAccentDark">628xxx</code>)
+                                </label>
+                                <input type="tel" id="cfgPanitiaWa" placeholder="Contoh: 6281234567890" required
+                                    class="w-full px-4 py-2.5 rounded-xl bg-white border border-roseDeep/50 focus:border-roseAccent outline-none text-sm font-semibold transition">
+                                <p id="errWaFormat" class="hidden text-xs text-rose-600 font-bold">
+                                    ⚠️ Nomor WA harus diawali 628 tanpa spasi atau tanda +.
+                                </p>
+                                <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-3.5 py-2 rounded-xl border border-roseDeep/30 text-xs">
+                                    <span class="text-cocoa/70">Link WhatsApp Aktif:</span>
+                                    <a id="waPreviewAnchor" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="font-mono font-bold text-emerald-700 hover:underline">
+                                        https://wa.me/6281234567890 ↗
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Hari & Jam Tenggat COD -->
+                            <div class="bg-creamBg p-4 sm:p-5 rounded-2xl border border-roseDeep/40 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label for="cfgCodDay" class="block text-sm font-bold text-cocoa mb-1.5">
+                                        Hari Tenggat COD
+                                    </label>
+                                    <select id="cfgCodDay" class="w-full px-4 py-2.5 rounded-xl bg-white border border-roseDeep/50 focus:border-roseAccent outline-none text-sm font-bold transition">
+                                        <option value="Senin" selected>Senin</option>
+                                        <option value="Selasa">Selasa</option>
+                                        <option value="Rabu">Rabu</option>
+                                        <option value="Kamis">Kamis</option>
+                                        <option value="Jumat">Jumat</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="cfgCodTime" class="block text-sm font-bold text-cocoa mb-1.5">
+                                        Jam Tenggat COD (WIB)
+                                    </label>
+                                    <input type="time" id="cfgCodTime" value="15:00" required
+                                        class="w-full px-4 py-2.5 rounded-xl bg-white border border-roseDeep/50 focus:border-roseAccent outline-none text-sm font-bold transition">
+                                </div>
+                                <div>
+                                    <label for="cfgCodLocation" class="block text-sm font-bold text-cocoa mb-1.5">
+                                        Lokasi Pembayaran COD
+                                    </label>
+                                    <input type="text" id="cfgCodLocation" placeholder="Stand OSIS Lapangan Utama"
+                                        class="w-full px-4 py-2.5 rounded-xl bg-white border border-roseDeep/50 focus:border-roseAccent outline-none text-sm font-semibold transition">
+                                </div>
+                            </div>
+
+                            <!-- Link / Upload Gambar QRIS dengan Pratinjau Langsung -->
+                            <div class="bg-creamBg p-4 sm:p-5 rounded-2xl border border-roseDeep/40 space-y-3">
+                                <label for="cfgQrisUrl" class="block text-sm font-bold text-cocoa">
+                                    Gambar Barcode QRIS Panitia (Link URL atau Upload Foto)
+                                </label>
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <input type="text" id="cfgQrisUrl" placeholder="Tempel URL gambar QRIS atau unggah file di samping..."
+                                        class="flex-grow px-4 py-2.5 rounded-xl bg-white border border-roseDeep/50 focus:border-roseAccent outline-none text-xs sm:text-sm transition">
+                                    <input type="file" id="cfgQrisFileInput" accept="image/*" class="hidden">
+                                    <button type="button" id="uploadQrisBtn" class="px-4 py-2.5 rounded-xl bg-white hover:bg-roseSoft/50 border border-roseDeep/60 text-cocoa text-xs font-bold transition shrink-0 cursor-pointer">
+                                        📤 Upload Gambar QRIS
+                                    </button>
+                                </div>
+                                <div id="qrisPreviewBox" class="hidden bg-white p-3.5 rounded-2xl border border-roseDeep/35 flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-3">
+                                        <img id="qrisPreviewImg" src="" alt="Pratinjau QRIS" class="w-20 h-20 object-contain rounded-xl border border-gray-200 bg-creamBg p-1">
+                                        <div class="text-xs">
+                                            <b class="text-cocoa block">Pratinjau Gambar QRIS Aktif</b>
+                                            <span class="text-cocoa/65">Akan langsung tampil di halaman bayar pembeli.</span>
+                                        </div>
+                                    </div>
+                                    <button type="button" id="clearQrisImgBtn" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold border border-rose-200 cursor-pointer">
+                                        Hapus Gambar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- B. EDITOR PAKET HADIAH & HARGA (DINAMIS TAMBAH & KURANG) -->
+                        <div class="space-y-4 pt-3 border-t border-roseDeep/35">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-roseAccentDark">B. Editor Paket Hadiah &amp; Harga</h3>
+                                    <p class="text-[11px] text-cocoa/70 mt-0.5">Bisa tetap 3 paket, ditambah paket ke-4/ke-5, atau dikurangi (minimal 1 paket)</p>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button type="button" id="resetDefaultPackagesBtn" class="text-xs font-bold text-cocoa/65 hover:text-roseAccentDark underline cursor-pointer">
+                                        Reset ke 3 Paket Awal
+                                    </button>
+                                    <button type="button" id="addPackageBtn" class="px-3.5 py-2 rounded-xl bg-cocoa hover:bg-cocoaDark text-white text-xs font-bold shadow-2xs transition flex items-center gap-1.5 cursor-pointer">
+                                        <span>+ Tambah Paket Baru</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Editor Daftar Paket Dinamis -->
+                            <div id="packagesEditorContainer" class="space-y-4">
+                                <!-- Kartu paket dirender lewat JS -->
+                            </div>
+                        </div>
+
+                        <!-- C. HARGA ADD-ON CUSTOM SURAT & KEAMANAN PIN -->
+                        <div class="space-y-4 pt-3 border-t border-roseDeep/35">
+                            <h3 class="text-sm font-extrabold uppercase tracking-wider text-roseAccentDark">C. Harga Add-On &amp; Keamanan PIN</h3>
+
+                            <!-- Harga Add-On Custom Surat -->
+                            <div class="bg-roseSoft/40 p-4 rounded-2xl border border-roseDeep/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <label for="cfgAddonLetterPrice" class="block text-sm font-bold text-cocoa">
+                                        💌 Harga Add-On Custom Surat (Rp)
+                                    </label>
+                                    <p class="text-[11px] text-cocoa/75">Biaya tambahan jika pembeli memilih tulis surat kustom (Label Standar tetap Rp 0).</p>
+                                </div>
+                                <div class="w-full sm:w-44 shrink-0">
+                                    <input type="number" id="cfgAddonLetterPrice" min="0" step="500" value="1000" required
+                                        class="w-full px-4 py-2.5 rounded-xl bg-white border border-roseDeep focus:border-roseAccent outline-none text-sm font-extrabold text-right transition">
+                                </div>
+                            </div>
+
+                            <!-- Ubah PIN Login & PIN Pengaturan -->
+                            <div class="bg-creamBg p-4 sm:p-5 rounded-2xl border border-roseDeep/40 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="cfgLoginPin" class="block text-xs font-bold text-cocoa/85 mb-1.5">
+                                        Ubah PIN Login Moderator
+                                    </label>
+                                    <input type="password" id="cfgLoginPin" inputmode="numeric" maxlength="16" placeholder="Masukkan PIN login baru" required autocomplete="new-password"
+                                        class="w-full px-4 py-2.5 rounded-xl bg-white border border-roseDeep/50 focus:border-roseAccent outline-none text-sm font-mono font-bold tracking-widest transition placeholder:tracking-normal placeholder:font-sans placeholder:font-normal">
+                                </div>
+                                <div>
+                                    <label for="cfgSettingsPin" class="block text-xs font-bold text-roseAccentDark mb-1.5">
+                                        Ubah PIN Khusus Pengaturan
+                                    </label>
+                                    <input type="password" id="cfgSettingsPin" inputmode="numeric" maxlength="16" placeholder="Masukkan PIN pengaturan baru" required autocomplete="new-password"
+                                        class="w-full px-4 py-2.5 rounded-xl bg-white border border-roseAccent/55 focus:border-roseAccent outline-none text-sm font-mono font-bold tracking-widest transition placeholder:tracking-normal placeholder:font-sans placeholder:font-normal">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- D. TOMBOL SIMPAN & SINKRONKAN -->
+                        <div class="pt-2">
+                            <button type="submit" id="saveSettingsBtn" class="w-full py-4 px-6 rounded-2xl bg-roseAccent hover:bg-roseAccentDark text-white font-extrabold text-sm sm:text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                                <span>💾 Simpan &amp; Sinkronkan Pengaturan</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="w-full py-5 px-4 border-t border-roseDeep/30 bg-white/85 text-center text-xs text-cocoa/70">
+            <p><b>Panel Moderator • Tiger Netz Flowerfess</b> • Event OSIS 🌸</p>
+        </footer>
+    </div>
+
+    <!-- Modal Zoom Gambar (Bukti Transfer QRIS / Kartu Surat) -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl p-4 sm:p-5 max-w-2xl w-full shadow-2xl space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-gray-100 pb-2.5">
+                <h4 id="lightboxCaption" class="font-bold text-xs sm:text-sm text-cocoa truncate">Pratinjau Gambar</h4>
+                <button type="button" id="closeLightboxBtn" class="w-8 h-8 rounded-full bg-creamBg hover:bg-rose-100 text-cocoa font-bold flex items-center justify-center shrink-0 cursor-pointer">✕</button>
+            </div>
+            <div class="bg-creamBg rounded-2xl p-2 flex items-center justify-center max-h-[75vh] overflow-auto">
+                <img id="lightboxImg" src="" alt="Pratinjau Ukuran Penuh" class="max-h-[70vh] w-auto object-contain rounded-xl">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. KONFIGURASI DEFAULT & KUNCI PENYIMPANAN (SINKRON DENGAN index.html)
+        // =========================================================================
+        const SETTINGS_STORAGE_KEY = "flowerfest_settings";
+        const ORDERS_STORAGE_KEY = "flowerfest_orders";
+        const SESSION_LOGIN_KEY = "tiger_mod_logged_in";
+        const SESSION_SETTINGS_KEY = "tiger_mod_settings_unlocked";
+
+        const FALLBACK_LOGIN_PIN = "1234";
+        const FALLBACK_SETTINGS_PIN = "9999";
+
+        const DEFAULT_PACKAGES = [
+            {
+                id: "memori-manis",
+                emoji: "🌹",
+                name: "Memori Manis",
+                price: 15000,
+                tagline: "Perasaan yang selalu singgah",
+                contents: "Bunga mawar palsu, cokelat, dan gantungan"
+            },
+            {
+                id: "binar-hangat",
+                emoji: "🌻",
+                name: "Binar Hangat",
+                price: 18000,
+                tagline: "Senyum yang diam-diam bikin hari terasa lebih ringan",
+                contents: "Bunga matahari palsu, permen manis, dan stiker lucu"
+            },
+            {
+                id: "jejak-rindu",
+                emoji: "🌷",
+                name: "Jejak Rindu",
+                price: 25000,
+                tagline: "Ungkapan tulus untuk dia yang selalu jadi alasan pulang",
+                contents: "Buket tulip & baby’s breath palsu, cokelat premium, dan gantungan akrilik"
+            }
+        ];
+
+        const DEFAULT_SETTINGS = {
+            gasWebAppUrl: "",
+            panitiaWa: "6281234567890",
+            codDay: "Senin",
+            codTime: "15:00",
+            codDeadlineHour: 15,
+            codLocation: "Stand OSIS Lapangan Utama / Ruang OSIS",
+            qrisImageUrl: "",
+            addonLetterPrice: 1000,
+            loginPin: FALLBACK_LOGIN_PIN,
+            settingsPin: FALLBACK_SETTINGS_PIN,
+            packages: JSON.parse(JSON.stringify(DEFAULT_PACKAGES))
+        };
+
+        let settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+        let allOrders = [];
+        let currentFilter = "ALL";
+        let searchQuery = "";
+        let draftPackagesList = [];
+
+        // =========================================================================
+        // 2. HELPER & TOAST
+        // =========================================================================
+        function formatRupiah(num) {
+            return "Rp " + Number(num || 0).toLocaleString("id-ID");
+        }
+
+        function formatTimestampIndo(ts) {
+            if (!ts) return "-";
+            const d = new Date(Number(ts));
+            if (isNaN(d.getTime())) return "-";
+            return d.toLocaleDateString("id-ID", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+            }) + " WIB";
+        }
+
+        let toastTimeout;
+        function showToast(msg, icon = "✨") {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastMsg").textContent = msg;
+            document.getElementById("toastIcon").textContent = icon;
+            toast.classList.remove("-translate-y-32", "opacity-0");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("-translate-y-32", "opacity-0");
+            }, 3200);
+        }
+
+        function sanitizePinValue(val, fallback) {
+            const cleaned = String(val ?? "").replace(/\s+/g, "").trim();
+            return cleaned.length > 0 ? cleaned : fallback;
+        }
+
+        // =========================================================================
+        // 3. MANAJEMEN PENGATURAN & ANTI-BUG CACHE LAMA
+        // =========================================================================
+        function loadLocalSettings() {
+            try {
+                const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === "object") {
+                        settings = {
+                            ...JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
+                            ...parsed,
+                            loginPin: sanitizePinValue(parsed.loginPin || parsed.moderatorPin, FALLBACK_LOGIN_PIN),
+                            settingsPin: sanitizePinValue(parsed.settingsPin, FALLBACK_SETTINGS_PIN),
+                            packages: Array.isArray(parsed.packages) && parsed.packages.length >= 1
+                                ? parsed.packages
+                                : JSON.parse(JSON.stringify(DEFAULT_PACKAGES))
+                        };
+                        saveLocalSettings();
+                    }
+                }
+            } catch (e) {
+                settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+                saveLocalSettings();
+            }
+            updateConnectionBadge();
+        }
+
+        function saveLocalSettings() {
+            try {
+                localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
+            } catch (e) {}
+            updateConnectionBadge();
+        }
+
+        function updateConnectionBadge() {
+            const badge = document.getElementById("connectionStatusBadge");
+            if (!badge) return;
+            if (settings.gasWebAppUrl && settings.gasWebAppUrl.trim()) {
+                badge.className = "inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200";
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span>Terhubung Google Sheets &amp; Drive</span>`;
+            } else {
+                badge.className = "inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200";
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>Mode Lokal Browser</span>`;
+            }
+        }
+
+        // =========================================================================
+        // 4. SISTEM LOGIN LAPIS 1 & RESET DARURAT
+        // =========================================================================
+        const pinLockScreen = document.getElementById("pinLockScreen");
+        const moderatorApp = document.getElementById("moderatorApp");
+        const pinInput = document.getElementById("pinInput");
+        const pinErrorMsg = document.getElementById("pinErrorMsg");
+
+        function unlockModeratorDashboard() {
+            try { sessionStorage.setItem(SESSION_LOGIN_KEY, "true"); } catch (e) {}
+            pinLockScreen.classList.add("hidden");
+            moderatorApp.classList.remove("hidden");
+            moderatorApp.classList.add("flex");
+            refreshAllData();
+        }
+
+        function lockModeratorDashboard() {
+            try {
+                sessionStorage.removeItem(SESSION_LOGIN_KEY);
+                sessionStorage.removeItem(SESSION_SETTINGS_KEY);
+            } catch (e) {}
+            pinInput.value = "";
+            pinErrorMsg.classList.add("hidden");
+            lockSettingsTabUI();
+            moderatorApp.classList.add("hidden");
+            moderatorApp.classList.remove("flex");
+            pinLockScreen.classList.remove("hidden");
+            setTimeout(() => pinInput.focus(), 80);
+        }
+
+        document.getElementById("pinLoginForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const entered = String(pinInput.value || "").replace(/\s+/g, "").trim();
+            const validLoginPin = sanitizePinValue(settings.loginPin, FALLBACK_LOGIN_PIN);
+
+            if (entered === validLoginPin) {
+                pinErrorMsg.classList.add("hidden");
+                unlockModeratorDashboard();
+                showToast("Berhasil masuk ke Panel Moderator!", "🛡️");
+            } else {
+                pinErrorMsg.classList.remove("hidden");
+                pinInput.value = "";
+                pinInput.focus();
+            }
+        });
+
+        pinInput.addEventListener("input", () => {
+            pinErrorMsg.classList.add("hidden");
+        });
+
+        document.getElementById("logoutModeratorBtn").addEventListener("click", () => {
+            lockModeratorDashboard();
+            showToast("Kamu telah keluar dari Panel Moderator.", "🚪");
+        });
+
+        // Tombol Darurat Reset PIN di Layar Login
+        const emergencyResetConfirmBox = document.getElementById("emergencyResetConfirmBox");
+        document.getElementById("emergencyResetBtn").addEventListener("click", () => {
+            emergencyResetConfirmBox.classList.toggle("hidden");
+        });
+        document.getElementById("cancelEmergencyResetBtn").addEventListener("click", () => {
+            emergencyResetConfirmBox.classList.add("hidden");
+        });
+        document.getElementById("confirmEmergencyResetBtn").addEventListener("click", () => {
+            try {
+                localStorage.removeItem(SETTINGS_STORAGE_KEY);
+                sessionStorage.removeItem(SESSION_LOGIN_KEY);
+                sessionStorage.removeItem(SESSION_SETTINGS_KEY);
+            } catch (e) {}
+            settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+            saveLocalSettings();
+            emergencyResetConfirmBox.classList.add("hidden");
+            pinErrorMsg.classList.add("hidden");
+            pinInput.value = "";
+            pinInput.focus();
+            showToast("Pengaturan & PIN browser berhasil dipulihkan ke awal!", "✅");
+        });
+
+        // =========================================================================
+        // 5. NAVIGASI TAB & PIN LAPIS 2 (PENGATURAN)
+        // =========================================================================
+        const tabBtnOrders = document.getElementById("tabBtnOrders");
+        const tabBtnSettings = document.getElementById("tabBtnSettings");
+        const panelOrders = document.getElementById("panelOrders");
+        const panelSettings = document.getElementById("panelSettings");
+        const settingsPinGate = document.getElementById("settingsPinGate");
+        const settingsUnlockedContent = document.getElementById("settingsUnlockedContent");
+        const settingsPinInput = document.getElementById("settingsPinInput");
+        const settingsPinError = document.getElementById("settingsPinError");
+
+        function isSettingsUnlocked() {
+            try { return sessionStorage.getItem(SESSION_SETTINGS_KEY) === "true"; } catch (e) { return false; }
+        }
+
+        function unlockSettingsTabUI() {
+            try { sessionStorage.setItem(SESSION_SETTINGS_KEY, "true"); } catch (e) {}
+            document.getElementById("settingsTabLockIcon").textContent = "🔓";
+            settingsPinGate.classList.add("hidden");
+            settingsUnlockedContent.classList.remove("hidden");
+            populateSettingsForm();
+        }
+
+        function lockSettingsTabUI() {
+            try { sessionStorage.removeItem(SESSION_SETTINGS_KEY); } catch (e) {}
+            document.getElementById("settingsTabLockIcon").textContent = "🔒";
+            settingsPinInput.value = "";
+            settingsPinError.classList.add("hidden");
+            settingsUnlockedContent.classList.add("hidden");
+            settingsPinGate.classList.remove("hidden");
+        }
+
+        function switchMainTab(tab) {
+            if (tab === "ORDERS") {
+                tabBtnOrders.className = "py-2.5 px-3 sm:px-5 rounded-xl bg-cocoa text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer";
+                tabBtnSettings.className = "py-2.5 px-3 sm:px-5 rounded-xl text-cocoa/80 hover:bg-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer";
+                panelOrders.classList.remove("hidden");
+                panelSettings.classList.add("hidden");
+            } else {
+                tabBtnSettings.className = "py-2.5 px-3 sm:px-5 rounded-xl bg-cocoa text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer";
+                tabBtnOrders.className = "py-2.5 px-3 sm:px-5 rounded-xl text-cocoa/80 hover:bg-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer";
+                panelSettings.classList.remove("hidden");
+                panelOrders.classList.add("hidden");
+
+                if (isSettingsUnlocked()) {
+                    unlockSettingsTabUI();
+                } else {
+                    lockSettingsTabUI();
+                    setTimeout(() => settingsPinInput.focus(), 80);
+                }
+            }
+        }
+
+        tabBtnOrders.addEventListener("click", () => switchMainTab("ORDERS"));
+        tabBtnSettings.addEventListener("click", () => switchMainTab("SETTINGS"));
+
+        document.getElementById("settingsPinForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const entered = String(settingsPinInput.value || "").replace(/\s+/g, "").trim();
+            const validSettingsPin = sanitizePinValue(settings.settingsPin, FALLBACK_SETTINGS_PIN);
+
+            if (entered === validSettingsPin) {
+                settingsPinError.classList.add("hidden");
+                unlockSettingsTabUI();
+                showToast("Menu Pengaturan dibuka!", "🔓");
+            } else {
+                settingsPinError.classList.remove("hidden");
+                settingsPinInput.value = "";
+                settingsPinInput.focus();
+            }
+        });
+
+        settingsPinInput.addEventListener("input", () => {
+            settingsPinError.classList.add("hidden");
+        });
+
+        document.getElementById("relockSettingsBtn").addEventListener("click", () => {
+            lockSettingsTabUI();
+            showToast("Menu Pengaturan kembali dikunci.", "🔒");
+        });
+
+        // =========================================================================
+        // 6. EDITOR PAKET HADIAH DINAMIS (TAMBAH & KURANG)
+        // =========================================================================
+        function collectDraftPackagesFromDOM() {
+            const cards = document.querySelectorAll("[data-pkg-card-idx]");
+            if (cards.length === 0) return draftPackagesList;
+            const result = [];
+            cards.forEach((card, idx) => {
+                const idVal = card.querySelector('[data-pkg-field="id"]')?.value.trim();
+                const emojiVal = card.querySelector('[data-pkg-field="emoji"]')?.value.trim();
+                const nameVal = card.querySelector('[data-pkg-field="name"]')?.value.trim();
+                const priceVal = card.querySelector('[data-pkg-field="price"]')?.value;
+                const taglineVal = card.querySelector('[data-pkg-field="tagline"]')?.value.trim();
+                const contentsVal = card.querySelector('[data-pkg-field="contents"]')?.value.trim();
+
+                result.push({
+                    id: idVal || `paket-${idx + 1}-${Date.now().toString(36).slice(-4)}`,
+                    emoji: emojiVal || "🎁",
+                    name: nameVal || `Paket ${idx + 1}`,
+                    price: Math.max(0, Number(priceVal || 0)),
+                    tagline: taglineVal || "",
+                    contents: contentsVal || "-"
+                });
+            });
+            return result;
+        }
+
+        function renderPackagesEditor(pkgList) {
+            draftPackagesList = JSON.parse(JSON.stringify(
+                Array.isArray(pkgList) && pkgList.length >= 1 ? pkgList : DEFAULT_PACKAGES
+            ));
+            const container = document.getElementById("packagesEditorContainer");
+            container.innerHTML = "";
+            const canRemove = draftPackagesList.length > 1;
+
+            draftPackagesList.forEach((pkg, idx) => {
+                const card = document.createElement("div");
+                card.dataset.pkgCardIdx = idx;
+                card.className = "bg-creamBg p-4 sm:p-5 rounded-2xl border border-roseDeep/50 space-y-3";
+                card.innerHTML = `
+                    <input type="hidden" data-pkg-field="id" value="${pkg.id || `paket-${idx + 1}`}">
+                    <div class="flex items-center justify-between gap-2 border-b border-roseDeep/25 pb-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-cocoa">Paket ${idx + 1}</span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] font-mono text-cocoa/55 hidden sm:inline">ID: ${pkg.id}</span>
+                            ${canRemove ? `
+                                <button type="button" data-remove-pkg-idx="${idx}" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold transition cursor-pointer">
+                                    🗑️ Hapus Paket
+                                </button>
+                            ` : `
+                                <span class="text-[10px] font-semibold text-cocoa/55 bg-white px-2.5 py-0.5 rounded-md border border-gray-200">Minimal 1 paket</span>
+                            `}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 gap-3">
+                        <div class="col-span-3 sm:col-span-2">
+                            <label class="block text-[11px] font-bold text-cocoa/75 mb-1">Emoji</label>
+                            <input type="text" data-pkg-field="emoji" maxlength="4" value="${pkg.emoji || "🌹"}" required
+                                class="w-full px-2 py-2.5 rounded-xl bg-white border border-roseDeep/50 focus:border-roseAccent outline-none text-center text-lg transition">
+                        </div>
+                        <div class="col-span-9 sm:col-span-6">
+                            <label class="block text-[11px] font-bold text-cocoa/75 mb-1">Nama Paket</label>
+                            <input type="text" data-pkg-field="name" value="${pkg.name || ""}" required
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-roseDeep/50 focus:border-roseAccent outline-none text-sm font-bold transition">
+                        </div>
+                        <div class="col-span-12 sm:col-span-4">
+                            <label class="block text-[11px] font-bold text-cocoa/75 mb-1">Harga (Rp)</label>
+                            <input type="number" data-pkg-field="price" min="0" step="500" value="${Number(pkg.price || 0)}" required
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-roseDeep/50 focus:border-roseAccent outline-none text-sm font-extrabold text-roseAccentDark transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-cocoa/75 mb-1">Kata-kata / Makna Paket</label>
+                            <input type="text" data-pkg-field="tagline" value="${pkg.tagline || ""}" placeholder="Kutipan singkat paket..."
+                                class="w-full px-3.5 py-2 rounded-xl bg-white border border-roseDeep/50 focus:border-roseAccent outline-none text-xs transition">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-cocoa/75 mb-1">Rincian Isi Paket</label>
+                            <input type="text" data-pkg-field="contents" value="${pkg.contents || ""}" placeholder="Rincian isi hadiah..." required
+                                class="w-full px-3.5 py-2 rounded-xl bg-white border border-roseDeep/50 focus:border-roseAccent outline-none text-xs transition">
+                        </div>
+                    </div>
+                `;
+
+                const removeBtn = card.querySelector("[data-remove-pkg-idx]");
+                if (removeBtn) {
+                    removeBtn.addEventListener("click", () => {
+                        const current = collectDraftPackagesFromDOM();
+                        if (current.length <= 1) {
+                            showToast("Minimal harus tersisa 1 paket hadiah.", "⚠️");
+                            return;
+                        }
+                        const deletedName = current[idx]?.name || `Paket ${idx + 1}`;
+                        current.splice(idx, 1);
+                        renderPackagesEditor(current);
+                        showToast(`${deletedName} dihapus dari daftar. Klik Simpan untuk menerapkan.`, "🗑️");
+                    });
+                }
+
+                container.appendChild(card);
+            });
+        }
+
+        document.getElementById("addPackageBtn").addEventListener("click", () => {
+            const current = collectDraftPackagesFromDOM();
+            const nextNum = current.length + 1;
+            current.push({
+                id: `paket-${nextNum}-${Date.now().toString(36).slice(-4)}`,
+                emoji: "💐",
+                name: `Paket Spesial ${nextNum}`,
+                price: 15000,
+                tagline: "Hadiah manis untuk seseorang yang spesial",
+                contents: "Bunga pilihan + cokelat + kartu ucapan"
+            });
+            renderPackagesEditor(current);
+            showToast(`Paket ${nextNum} ditambahkan! Isi detailnya lalu klik Simpan.`, "✨");
+        });
+
+        document.getElementById("resetDefaultPackagesBtn").addEventListener("click", () => {
+            renderPackagesEditor(DEFAULT_PACKAGES);
+            document.getElementById("cfgAddonLetterPrice").value = 1000;
+            showToast("Daftar paket dikembalikan ke 3 paket awal. Klik Simpan untuk menerapkan.", "🔄");
+        });
+
+        // =========================================================================
+        // 7. POPULATE & SIMPAN FORM PENGATURAN
+        // =========================================================================
+        const cfgPanitiaWa = document.getElementById("cfgPanitiaWa");
+        const waPreviewAnchor = document.getElementById("waPreviewAnchor");
+        const cfgQrisUrl = document.getElementById("cfgQrisUrl");
+        const qrisPreviewBox = document.getElementById("qrisPreviewBox");
+        const qrisPreviewImg = document.getElementById("qrisPreviewImg");
+
+        function updateWaPreviewLink() {
+            const clean = cfgPanitiaWa.value.replace(/[^0-9]/g, "") || "6281234567890";
+            waPreviewAnchor.href = `https://wa.me/${clean}`;
+            waPreviewAnchor.textContent = `https://wa.me/${clean} ↗`;
+        }
+
+        function updateQrisPreviewUI() {
+            const val = cfgQrisUrl.value.trim();
+            if (val) {
+                qrisPreviewImg.src = val;
+                qrisPreviewBox.classList.remove("hidden");
+            } else {
+                qrisPreviewImg.src = "";
+                qrisPreviewBox.classList.add("hidden");
+            }
+        }
+
+        cfgPanitiaWa.addEventListener("input", () => {
+            document.getElementById("errWaFormat").classList.add("hidden");
+            updateWaPreviewLink();
+        });
+
+        cfgQrisUrl.addEventListener("input", updateQrisPreviewUI);
+
+        document.getElementById("uploadQrisBtn").addEventListener("click", () => {
+            document.getElementById("cfgQrisFileInput").click();
+        });
+
+        document.getElementById("clearQrisImgBtn").addEventListener("click", () => {
+            cfgQrisUrl.value = "";
+            document.getElementById("cfgQrisFileInput").value = "";
+            updateQrisPreviewUI();
+        });
+
+        document.getElementById("cfgQrisFileInput").addEventListener("change", (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const scale = Math.min(1, 650 / img.width);
+                    const canvas = document.createElement("canvas");
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+                    cfgQrisUrl.value = canvas.toDataURL("image/jpeg", 0.85);
+                    updateQrisPreviewUI();
+                    showToast("Gambar QRIS siap! Jangan lupa klik Simpan Pengaturan.", "📸");
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function populateSettingsForm() {
+            document.getElementById("cfgGasUrl").value = settings.gasWebAppUrl || "";
+            cfgPanitiaWa.value = settings.panitiaWa || "6281234567890";
+            document.getElementById("cfgCodDay").value = settings.codDay || "Senin";
+            document.getElementById("cfgCodTime").value = settings.codTime || "15:00";
+            document.getElementById("cfgCodLocation").value = settings.codLocation || "Stand OSIS Lapangan Utama / Ruang OSIS";
+            cfgQrisUrl.value = settings.qrisImageUrl || "";
+            document.getElementById("cfgAddonLetterPrice").value = Number(settings.addonLetterPrice ?? 1000);
+            document.getElementById("cfgLoginPin").value = sanitizePinValue(settings.loginPin, FALLBACK_LOGIN_PIN);
+            document.getElementById("cfgSettingsPin").value = sanitizePinValue(settings.settingsPin, FALLBACK_SETTINGS_PIN);
+
+            updateWaPreviewLink();
+            updateQrisPreviewUI();
+            renderPackagesEditor(settings.packages);
+        }
+
+        document.getElementById("settingsForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const cleanWa = cfgPanitiaWa.value.replace(/[^0-9]/g, "");
+            if (!cleanWa.startsWith("628") || cleanWa.length < 10) {
+                document.getElementById("errWaFormat").classList.remove("hidden");
+                cfgPanitiaWa.focus();
+                showToast("Format nomor WA harus diawali 628 (contoh: 6281234567890).", "⚠️");
+                return;
+            }
+
+            const updatedPackages = collectDraftPackagesFromDOM();
+            if (updatedPackages.length === 0) {
+                showToast("Minimal harus ada 1 paket hadiah.", "⚠️");
+                return;
+            }
+
+            const timeVal = document.getElementById("cfgCodTime").value || "15:00";
+            const parsedHour = parseInt(timeVal.split(":")[0], 10);
+
+            settings = {
+                gasWebAppUrl: document.getElementById("cfgGasUrl").value.trim(),
+                panitiaWa: cleanWa,
+                codDay: document.getElementById("cfgCodDay").value || "Senin",
+                codTime: timeVal,
+                codDeadlineHour: isNaN(parsedHour) ? 15 : parsedHour,
+                codLocation: document.getElementById("cfgCodLocation").value.trim() || "Stand OSIS Lapangan Utama",
+                qrisImageUrl: cfgQrisUrl.value.trim(),
+                addonLetterPrice: Math.max(0, Number(document.getElementById("cfgAddonLetterPrice").value || 0)),
+                loginPin: sanitizePinValue(document.getElementById("cfgLoginPin").value, FALLBACK_LOGIN_PIN),
+                settingsPin: sanitizePinValue(document.getElementById("cfgSettingsPin").value, FALLBACK_SETTINGS_PIN),
+                packages: updatedPackages
+            };
+
+            saveLocalSettings();
+            renderOrdersAndStats();
+
+            if (settings.gasWebAppUrl) {
+                try {
+                    await fetch(settings.gasWebAppUrl, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify({
+                            action: "save_settings",
+                            settings: {
+                                panitiaWa: settings.panitiaWa,
+                                codDay: settings.codDay,
+                                codTime: settings.codTime,
+                                codDeadlineHour: settings.codDeadlineHour,
+                                codLocation: settings.codLocation,
+                                qrisImageUrl: settings.qrisImageUrl,
+                                addonLetterPrice: settings.addonLetterPrice,
+                                packages: settings.packages
+                            }
+                        })
+                    });
+                    showToast("Pengaturan tersimpan & disinkronkan ke Google Sheets!", "☁️");
+                } catch (err) {
+                    showToast("Tersimpan lokal (cek koneksi internet/Apps Script).", "⚠️");
+                }
+            } else {
+                showToast("Pengaturan berhasil disimpan!", "💾");
+            }
+        });
+
+        // =========================================================================
+        // 8. DATA PESANAN, REKAP LUNAS DINAMIS & AKSI MODERATOR
+        // =========================================================================
+        function seedSampleOrdersIfEmpty() {
+            try {
+                const existing = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || "[]");
+                if (Array.isArray(existing) && existing.length > 0) return existing;
+
+                const now = Date.now();
+                const samples = [
+                    {
+                        orderId: "TNF-2026101",
+                        createdAt: now - 3600000,
+                        deadlineTimestamp: now + 39600000,
+                        deadlineText: "Hari ini • Pukul 23:00 WIB",
+                        paymentMethod: "QRIS",
+                        paymentStatus: "PAID",
+                        senderName: "Secret Admirer",
+                        isAnonymous: true,
+                        senderWa: "081298765432",
+                        recipientName: "Nadine Aurelia",
+                        recipientClass: "XI IPA 2",
+                        packageId: "memori-manis",
+                        packageName: "🌹 Memori Manis",
+                        hasLetterAddon: true,
+                        letterMessage: "Semangat terus ya belajarnya! Semoga hari ini menyenangkan 🌸",
+                        totalPrice: 16000,
+                        paymentProofBase64: "",
+                        letterImageBase64: ""
+                    },
+                    {
+                        orderId: "TNF-2026102",
+                        createdAt: now - 1800000,
+                        deadlineTimestamp: now + 86400000,
+                        deadlineText: "Senin • Pukul 15:00 WIB",
+                        paymentMethod: "COD",
+                        paymentStatus: "PENDING",
+                        senderName: "Raka Pratama",
+                        isAnonymous: false,
+                        senderWa: "085712345678",
+                        recipientName: "Alvaro Gilang",
+                        recipientClass: "XII IPS 1",
+                        packageId: "jejak-rindu",
+                        packageName: "🌷 Jejak Rindu",
+                        hasLetterAddon: false,
+                        letterMessage: "-",
+                        totalPrice: 25000,
+                        paymentProofBase64: "",
+                        letterImageBase64: ""
+                    }
+                ];
+                localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(samples));
+                return samples;
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveOrdersToLocal(list) {
+            allOrders = list;
+            try {
+                localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(allOrders));
+            } catch (e) {}
+        }
+
+        async function refreshAllData(notify = false) {
+            allOrders = seedSampleOrdersIfEmpty();
+
+            if (settings.gasWebAppUrl) {
+                try {
+                    const sep = settings.gasWebAppUrl.includes("?") ? "&" : "?";
+                    const res = await fetch(`${settings.gasWebAppUrl}${sep}action=getAll`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (Array.isArray(data.orders)) {
+                            allOrders = data.orders;
+                            saveOrdersToLocal(allOrders);
+                        }
+                        const remoteCfg = data.settings || data.config;
+                        if (remoteCfg && typeof remoteCfg === "object") {
+                            settings = {
+                                ...settings,
+                                ...remoteCfg,
+                                loginPin: sanitizePinValue(remoteCfg.loginPin || settings.loginPin, FALLBACK_LOGIN_PIN),
+                                settingsPin: sanitizePinValue(remoteCfg.settingsPin || settings.settingsPin, FALLBACK_SETTINGS_PIN),
+                                packages: Array.isArray(remoteCfg.packages) && remoteCfg.packages.length >= 1
+                                    ? remoteCfg.packages
+                                    : settings.packages
+                            };
+                            saveLocalSettings();
+                        }
+                    }
+                } catch (err) {}
+            }
+
+            renderOrdersAndStats();
+            if (notify) showToast("Data pesanan & pengaturan diperbarui!", "🔄");
+        }
+
+        function isOrderExpired(order) {
+            return order.paymentStatus !== "PAID" && Number(order.deadlineTimestamp || 0) > 0 && Date.now() > Number(order.deadlineTimestamp);
+        }
+
+        function renderOrdersAndStats() {
+            const totalCount = allOrders.length;
+            const pendingCount = allOrders.filter(o => o.paymentStatus !== "PAID" && !isOrderExpired(o)).length;
+            const paidOrders = allOrders.filter(o => o.paymentStatus === "PAID");
+            const expiredCount = allOrders.filter(o => isOrderExpired(o)).length;
+
+            document.getElementById("statTotalCount").textContent = totalCount;
+            document.getElementById("statPendingCount").textContent = pendingCount;
+            document.getElementById("statPaidCount").textContent = paidOrders.length;
+            document.getElementById("statExpiredCount").textContent = expiredCount;
+
+            // Rincian Lunas Dinamis Mengikuti Daftar Paket Aktif + Custom Surat
+            const breakdownEl = document.getElementById("paidPackageBreakdown");
+            const activePkgs = Array.isArray(settings.packages) && settings.packages.length >= 1 ? settings.packages : DEFAULT_PACKAGES;
+            let breakdownHtml = "";
+
+            activePkgs.forEach(pkg => {
+                const count = paidOrders.filter(o => {
+                    const cleanOrderPkg = String(o.packageName || "").toLowerCase();
+                    return o.packageId === pkg.id || cleanOrderPkg.includes(String(pkg.name || "").toLowerCase());
+                }).length;
+
+                breakdownHtml += `
+                    <div class="flex items-center justify-between text-cocoa/85">
+                        <span class="truncate pr-2">${pkg.emoji || "🎁"} ${pkg.name}</span>
+                        <b class="font-extrabold text-emerald-800 shrink-0">${count}</b>
+                    </div>
+                `;
+            });
+
+            const customPaidCount = paidOrders.filter(o => Boolean(o.hasLetterAddon)).length;
+            breakdownHtml += `
+                <div class="flex items-center justify-between text-roseAccentDark pt-1 border-t border-sageText/15">
+                    <span class="truncate pr-2 font-semibold">💌 Custom Surat</span>
+                    <b class="font-extrabold shrink-0">${customPaidCount}</b>
+                </div>
+            `;
+            breakdownEl.innerHTML = breakdownHtml;
+
+            // Filter & Pencarian
+            const q = searchQuery.toLowerCase().trim();
+            const filtered = allOrders.filter(o => {
+                const expired = isOrderExpired(o);
+                if (currentFilter === "PENDING" && !(o.paymentStatus !== "PAID" && !expired)) return false;
+                if (currentFilter === "PAID" && o.paymentStatus !== "PAID") return false;
+                if (currentFilter === "EXPIRED" && !expired) return false;
+
+                if (q) {
+                    const hay = `${o.orderId} ${o.senderName} ${o.recipientName} ${o.recipientClass} ${o.packageName}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            const container = document.getElementById("ordersContainer");
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white/95 rounded-3xl p-10 text-center border border-roseDeep/40 text-xs sm:text-sm text-cocoa/65">
+                        Tidak ada pesanan yang sesuai dengan filter atau kata kunci pencarian saat ini.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = "";
+            filtered.forEach(order => {
+                const expired = isOrderExpired(order);
+                let statusBadge = "";
+                if (order.paymentStatus === "PAID") {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">✅ LUNAS</span>`;
+                } else if (expired) {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800 border border-rose-200">🚨 LEWAT TENGGAT</span>`;
+                } else if (order.paymentStatus === "QRIS_SUBMITTED") {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-sky-100 text-sky-800 border border-sky-200">🧾 BUKTI QRIS MASUK</span>`;
+                } else {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200">⏳ MENUNGGU ${order.paymentMethod || "BAYAR"}</span>`;
+                }
+
+                const isAnon = order.isAnonymous || String(order.senderName || "").toLowerCase() === "secret admirer";
+                const senderBadge = isAnon
+                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-roseSoft text-roseAccentDark">💌 Secret Admirer</span>`
+                    : "";
+
+                const card = document.createElement("div");
+                card.className = "bg-white/95 rounded-3xl p-4 sm:p-6 border border-roseDeep/45 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs";
+                card.innerHTML = `
+                    <div class="space-y-2 flex-grow">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-mono font-extrabold text-sm sm:text-base text-cocoa">${order.orderId}</span>
+                            ${statusBadge}
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-creamBg border border-roseDeep/40 text-cocoa">${order.paymentMethod || "QRIS"}</span>
+                            <span class="font-extrabold text-roseAccentDark text-sm">${formatRupiah(order.totalPrice)}</span>
+                            <span class="text-[11px] text-cocoa/55">• ${formatTimestampIndo(order.createdAt)}</span>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-cocoa font-semibold">
+                            <span>Kepada: <b class="text-roseAccentDark">${order.recipientName}</b> (${order.recipientClass})</span>
+                            <span>•</span>
+                            <span class="inline-flex items-center gap-1.5">Dari: <b>${order.senderName}</b> ${senderBadge}</span>
+                            ${order.senderWa && order.senderWa !== "-" ? `<span class="text-cocoa/65 font-normal">(WA: ${order.senderWa})</span>` : ""}
+                        </div>
+
+                        <p class="text-cocoa/80">
+                            <b>${order.packageName}</b> •
+                            ${order.hasLetterAddon
+                                ? `<span class="font-bold text-roseAccentDark">💌 Custom Surat (+${formatRupiah(settings.addonLetterPrice || 1000)})</span>`
+                                : `<span>📄 Label Standar (Gratis)</span>`}
+                            • Tenggat: <b>${order.deadlineText || "-"}</b>
+                        </p>
+
+                        ${order.hasLetterAddon && order.letterMessage && order.letterMessage !== "-" ? `
+                            <div class="bg-creamBg px-3.5 py-2 rounded-xl border border-roseDeep/35 text-cocoa/85 italic">
+                                "${order.letterMessage}"
+                            </div>
+                        ` : ""}
+
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                            ${order.paymentProofBase64 ? `
+                                <button type="button" data-zoom-proof="${order.orderId}" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 font-bold transition cursor-pointer">
+                                    <img src="${order.paymentProofBase64}" alt="Bukti" class="w-5 h-5 rounded object-cover">
+                                    <span>🔍 Lihat Bukti Transfer QRIS</span>
+                                </button>
+                            ` : ""}
+                            ${order.letterImageBase64 ? `
+                                <button type="button" data-zoom-letter="${order.orderId}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-roseSoft/55 hover:bg-roseSoft border border-roseDeep/60 text-cocoa font-bold transition cursor-pointer">
+                                    <span>💌 Lihat Kartu Surat</span>
+                                </button>
+                            ` : ""}
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap lg:flex-col items-stretch gap-2 shrink-0">
+                        ${order.paymentStatus !== "PAID" ? `
+                            <button type="button" data-mark-paid="${order.orderId}" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-2xs transition cursor-pointer">
+                                ✅ Konfirmasi Lunas
+                            </button>
+                        ` : ""}
+                        <button type="button" data-delete-order="${order.orderId}" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold transition cursor-pointer">
+                            🗑️ Hapus
+                        </button>
+                    </div>
+                `;
+
+                const zoomProofBtn = card.querySelector("[data-zoom-proof]");
+                if (zoomProofBtn) {
+                    zoomProofBtn.addEventListener("click", () => {
+                        openLightbox(`Bukti Transfer QRIS — ${order.orderId} (${order.senderName})`, order.paymentProofBase64);
+                    });
+                }
+
+                const zoomLetterBtn = card.querySelector("[data-zoom-letter]");
+                if (zoomLetterBtn) {
+                    zoomLetterBtn.addEventListener("click", () => {
+                        openLightbox(`Kartu Surat Custom — ${order.orderId} (Untuk: ${order.recipientName})`, order.letterImageBase64);
+                    });
+                }
+
+                const markPaidBtn = card.querySelector("[data-mark-paid]");
+                if (markPaidBtn) {
+                    markPaidBtn.addEventListener("click", async () => {
+                        const idx = allOrders.findIndex(item => item.orderId === order.orderId);
+                        if (idx !== -1) {
+                            allOrders[idx].paymentStatus = "PAID";
+                            allOrders[idx].paidAt = Date.now();
+                            saveOrdersToLocal(allOrders);
+                            renderOrdersAndStats();
+                            showToast(`Pesanan ${order.orderId} ditandai LUNAS!`, "✅");
+
+                            if (settings.gasWebAppUrl) {
+                                try {
+                                    await fetch(settings.gasWebAppUrl, {
+                                        method: "POST",
+                                        mode: "no-cors",
+                                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                                        body: JSON.stringify({ action: "confirm_paid", orderId: order.orderId })
+                                    });
+                                } catch (e) {}
+                            }
+                        }
+                    });
+                }
+
+                card.querySelector("[data-delete-order]").addEventListener("click", async () => {
+                    allOrders = allOrders.filter(item => item.orderId !== order.orderId);
+                    saveOrdersToLocal(allOrders);
+                    renderOrdersAndStats();
+                    showToast(`Pesanan ${order.orderId} berhasil dihapus.`, "🗑️");
+
+                    if (settings.gasWebAppUrl) {
+                        try {
+                            await fetch(settings.gasWebAppUrl, {
+                                method: "POST",
+                                mode: "no-cors",
+                                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                                body: JSON.stringify({ action: "delete_order", orderId: order.orderId })
+                            });
+                        } catch (e) {}
+                    }
+                });
+
+                container.appendChild(card);
+            });
+        }
+
+        // Filter Chips & Search Input
+        document.querySelectorAll(".filter-chip").forEach(chip => {
+            chip.addEventListener("click", () => {
+                document.querySelectorAll(".filter-chip").forEach(c => {
+                    c.className = "filter-chip px-3.5 py-1.5 rounded-full bg-creamBg hover:bg-roseSoft/40 border border-roseDeep/45 text-cocoa text-xs font-semibold transition cursor-pointer";
+                });
+                chip.className = "filter-chip px-3.5 py-1.5 rounded-full bg-cocoa text-white text-xs font-bold transition cursor-pointer";
+                currentFilter = chip.dataset.status;
+                renderOrdersAndStats();
+            });
+        });
+
+        document.getElementById("searchOrderInput").addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            renderOrdersAndStats();
+        });
+
+        document.getElementById("headerRefreshBtn").addEventListener("click", () => refreshAllData(true));
+
+        document.getElementById("cleanupExpiredOrdersBtn").addEventListener("click", async () => {
+            const expiredList = allOrders.filter(o => isOrderExpired(o));
+            if (expiredList.length === 0) {
+                showToast("Tidak ada pesanan yang melewati tenggat waktu.", "✅");
+                return;
+            }
+            const expiredIds = expiredList.map(o => o.orderId);
+            allOrders = allOrders.filter(o => !isOrderExpired(o));
+            saveOrdersToLocal(allOrders);
+            renderOrdersAndStats();
+            showToast(`${expiredIds.length} pesanan lewat tenggat otomatis dihapus!`, "🧹");
+
+            if (settings.gasWebAppUrl) {
+                try {
+                    await fetch(settings.gasWebAppUrl, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify({ action: "delete_order", orderIds: expiredIds })
+                    });
+                } catch (e) {}
+            }
+        });
+
+        // Modal Lightbox
+        const lightboxModal = document.getElementById("lightboxModal");
+        function openLightbox(caption, src) {
+            document.getElementById("lightboxCaption").textContent = caption;
+            document.getElementById("lightboxImg").src = src;
+            lightboxModal.classList.remove("hidden");
+            lightboxModal.classList.add("flex");
+        }
+        document.getElementById("closeLightboxBtn").addEventListener("click", () => {
+            lightboxModal.classList.add("hidden");
+            lightboxModal.classList.remove("flex");
+        });
+        lightboxModal.addEventListener("click", (e) => {
+            if (e.target === lightboxModal) {
+                lightboxModal.classList.add("hidden");
+                lightboxModal.classList.remove("flex");
+            }
+        });
+
+        // =========================================================================
+        // 9. INISIALISASI HALAMAN
+        // =========================================================================
+        loadLocalSettings();
+        let alreadyLoggedIn = false;
+        try { alreadyLoggedIn = sessionStorage.getItem(SESSION_LOGIN_KEY) === "true"; } catch (e) {}
+
+        if (alreadyLoggedIn) {
+            unlockModeratorDashboard();
+        } else {
+            setTimeout(() => pinInput.focus(), 80);
+        }
+    </script>
+</body>
+</html>
