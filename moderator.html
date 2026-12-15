@@ -619,6 +619,7 @@
         function saveLocalSettings() {
             try {
                 localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
+                localStorage.setItem("tnf_settings", JSON.stringify(settings));
             } catch (e) {}
             updateConnectionBadge();
         }
@@ -701,6 +702,7 @@
         document.getElementById("confirmEmergencyResetBtn").addEventListener("click", () => {
             try {
                 localStorage.removeItem(SETTINGS_STORAGE_KEY);
+                localStorage.removeItem("tnf_settings");
                 sessionStorage.removeItem(SESSION_LOGIN_KEY);
                 sessionStorage.removeItem(SESSION_SETTINGS_KEY);
             } catch (e) {}
@@ -1072,54 +1074,9 @@
         // =========================================================================
         function seedSampleOrdersIfEmpty() {
             try {
-                const existing = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || "[]");
+                const existing = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || localStorage.getItem("tnf_orders") || "[]");
                 if (Array.isArray(existing) && existing.length > 0) return existing;
-
-                const now = Date.now();
-                const samples = [
-                    {
-                        orderId: "TNF-2026101",
-                        createdAt: now - 3600000,
-                        deadlineTimestamp: now + 39600000,
-                        deadlineText: "Hari ini • Pukul 23:00 WIB",
-                        paymentMethod: "QRIS",
-                        paymentStatus: "PAID",
-                        senderName: "Secret Admirer",
-                        isAnonymous: true,
-                        senderWa: "081298765432",
-                        recipientName: "Nadine Aurelia",
-                        recipientClass: "XI IPA 2",
-                        packageId: "memori-manis",
-                        packageName: "🌹 Memori Manis",
-                        hasLetterAddon: true,
-                        letterMessage: "Semangat terus ya belajarnya! Semoga hari ini menyenangkan 🌸",
-                        totalPrice: 16000,
-                        paymentProofBase64: "",
-                        letterImageBase64: ""
-                    },
-                    {
-                        orderId: "TNF-2026102",
-                        createdAt: now - 1800000,
-                        deadlineTimestamp: now + 86400000,
-                        deadlineText: "Senin • Pukul 15:00 WIB",
-                        paymentMethod: "COD",
-                        paymentStatus: "PENDING",
-                        senderName: "Raka Pratama",
-                        isAnonymous: false,
-                        senderWa: "085712345678",
-                        recipientName: "Alvaro Gilang",
-                        recipientClass: "XII IPS 1",
-                        packageId: "jejak-rindu",
-                        packageName: "🌷 Jejak Rindu",
-                        hasLetterAddon: false,
-                        letterMessage: "-",
-                        totalPrice: 25000,
-                        paymentProofBase64: "",
-                        letterImageBase64: ""
-                    }
-                ];
-                localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(samples));
-                return samples;
+                return [];
             } catch (e) {
                 return [];
             }
@@ -1129,6 +1086,7 @@
             allOrders = list;
             try {
                 localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(allOrders));
+                localStorage.setItem("tnf_orders", JSON.stringify(allOrders));
             } catch (e) {}
         }
 
@@ -1228,7 +1186,7 @@
             if (filtered.length === 0) {
                 container.innerHTML = `
                     <div class="bg-white/95 rounded-3xl p-10 text-center border border-roseDeep/40 text-xs sm:text-sm text-cocoa/65">
-                        Tidak ada pesanan yang sesuai dengan filter atau kata kunci pencarian saat ini.
+                        Belum ada pesanan masuk atau tidak sesuai dengan filter saat ini.
                     </div>
                 `;
                 return;
@@ -1253,6 +1211,10 @@
                     ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-roseSoft text-roseAccentDark">💌 Secret Admirer</span>`
                     : "";
 
+                const recipientIg = order.recipientIg || order.receiverIg || "";
+                const proofImg = order.paymentProofBase64 || order.paymentProofUrl || "";
+                const letterImg = order.letterImageBase64 || order.customCardImage || order.letterImageUrl || "";
+
                 const card = document.createElement("div");
                 card.className = "bg-white/95 rounded-3xl p-4 sm:p-6 border border-roseDeep/45 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs";
                 card.innerHTML = `
@@ -1266,10 +1228,9 @@
                         </div>
 
                         <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-cocoa font-semibold">
-                            <span>Kepada: <b class="text-roseAccentDark">${order.recipientName}</b> (${order.recipientClass})</span>
+                            <span>Kepada: <b class="text-roseAccentDark">${order.recipientName}</b> (${order.recipientClass}) ${recipientIg ? `<span class="text-cocoa/65 font-normal">• ${recipientIg}</span>` : ""}</span>
                             <span>•</span>
                             <span class="inline-flex items-center gap-1.5">Dari: <b>${order.senderName}</b> ${senderBadge}</span>
-                            ${order.senderWa && order.senderWa !== "-" ? `<span class="text-cocoa/65 font-normal">(WA: ${order.senderWa})</span>` : ""}
                         </div>
 
                         <p class="text-cocoa/80">
@@ -1287,13 +1248,12 @@
                         ` : ""}
 
                         <div class="flex flex-wrap items-center gap-2 pt-1">
-                            ${order.paymentProofBase64 ? `
+                            ${proofImg ? `
                                 <button type="button" data-zoom-proof="${order.orderId}" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 font-bold transition cursor-pointer">
-                                    <img src="${order.paymentProofBase64}" alt="Bukti" class="w-5 h-5 rounded object-cover">
                                     <span>🔍 Lihat Bukti Transfer QRIS</span>
                                 </button>
                             ` : ""}
-                            ${order.letterImageBase64 ? `
+                            ${letterImg ? `
                                 <button type="button" data-zoom-letter="${order.orderId}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-roseSoft/55 hover:bg-roseSoft border border-roseDeep/60 text-cocoa font-bold transition cursor-pointer">
                                     <span>💌 Lihat Kartu Surat</span>
                                 </button>
@@ -1316,14 +1276,14 @@
                 const zoomProofBtn = card.querySelector("[data-zoom-proof]");
                 if (zoomProofBtn) {
                     zoomProofBtn.addEventListener("click", () => {
-                        openLightbox(`Bukti Transfer QRIS — ${order.orderId} (${order.senderName})`, order.paymentProofBase64);
+                        openLightbox(`Bukti Transfer QRIS — ${order.orderId} (${order.senderName})`, proofImg);
                     });
                 }
 
                 const zoomLetterBtn = card.querySelector("[data-zoom-letter]");
                 if (zoomLetterBtn) {
                     zoomLetterBtn.addEventListener("click", () => {
-                        openLightbox(`Kartu Surat Custom — ${order.orderId} (Untuk: ${order.recipientName})`, order.letterImageBase64);
+                        openLightbox(`Kartu Surat Custom — ${order.orderId} (Untuk: ${order.recipientName})`, letterImg);
                     });
                 }
 
