@@ -242,4 +242,1744 @@
                                     Kelas / Jurusan Penerima <span class="text-rose-600">*</span>
                                 </label>
                                 <input type="text" id="inputRecipientClass" placeholder="Contoh: XI IPA 2" required
-                                    class="w-full px-4 py-2.5 rounded-xl bg-creamBg border border-dustyPink focus:bg-white
+                                    class="w-full px-4 py-2.5 rounded-xl bg-creamBg border border-dustyPink focus:bg-white focus:border-roseBrown focus:ring-2 focus:ring-dustyPink/50 outline-none text-sm transition">
+                                <p id="errRecipientClass" class="hidden text-xs text-rose-600 font-bold mt-1"><span class="emoji-font">⚠️</span> Kelas / jurusan penerima wajib diisi.</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="inputRecipientIg" class="block text-xs sm:text-sm font-bold text-darkCocoa mb-1.5">
+                                Username Instagram (IG) Penerima <span class="text-rose-600">*</span>
+                            </label>
+                            <input type="text" id="inputRecipientIg" placeholder="Contoh: @username_penerima" required
+                                class="w-full px-4 py-2.5 rounded-xl bg-creamBg border border-dustyPink focus:bg-white focus:border-roseBrown focus:ring-2 focus:ring-dustyPink/50 outline-none text-sm transition">
+                            <p id="errRecipientIg" class="hidden text-xs text-rose-600 font-bold mt-1"><span class="emoji-font">⚠️</span> Username Instagram (IG) penerima wajib diisi.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- BAGIAN 2: PILIH JENIS PAKET                       -->
+                <!-- ================================================= -->
+                <div class="bg-white/95 rounded-3xl p-5 sm:p-7 border border-dustyPink/80 shadow-2xs space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-roseBrown text-creamBg flex items-center justify-center font-extrabold text-sm shrink-0">2</span>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold text-darkCocoa">Bagian 2: Pilih Jenis Paket</h2>
+                            <p class="text-xs text-darkCocoa/65">Pilih paket bunga &amp; bingkisan yang ingin kamu kirimkan</p>
+                        </div>
+                    </div>
+
+                    <div id="packagesListContainer" class="grid grid-cols-1 gap-3.5">
+                        <!-- Kartu paket dirender dinamis via JavaScript -->
+                    </div>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- BAGIAN 3: PILIH JENIS SURAT (BIASA VS ADD-ON)     -->
+                <!-- ================================================= -->
+                <div class="bg-white/95 rounded-3xl p-5 sm:p-7 border border-dustyPink/80 shadow-2xs space-y-5">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-roseBrown text-creamBg flex items-center justify-center font-extrabold text-sm shrink-0">3</span>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold text-darkCocoa">Bagian 3: Pilih Jenis Surat</h2>
+                            <p class="text-xs text-darkCocoa/65">Gunakan Label Kertas Standar (Gratis) atau desain suratmu sendiri</p>
+                        </div>
+                    </div>
+
+                    <!-- 2 Kartu Pilihan Surat -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <!-- Opsi A: Label Kertas Standar (Gratis) -->
+                        <button type="button" id="btnSelectStandardLetter"
+                            class="text-left p-4 rounded-2xl border-2 border-roseBrown bg-softBlush/80 transition flex items-start justify-between gap-2.5 cursor-pointer">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-base emoji-font">🏷️</span>
+                                    <span class="font-bold text-sm text-darkCocoa">Label Kertas Standar</span>
+                                </div>
+                                <p class="text-xs text-darkCocoa/75 leading-relaxed">
+                                    Kartu label polos estetis tanpa pesan ucapan kustom. Hanya mencantumkan identitas Pengirim, Penerima &amp; Paket.
+                                </p>
+                                <span class="inline-block mt-1.5 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                                    Gratis (Rp 0)
+                                </span>
+                            </div>
+                            <span id="badgeStandardCheck" class="w-5 h-5 rounded-full bg-roseBrown text-creamBg text-xs flex items-center justify-center font-bold shrink-0">✓</span>
+                        </button>
+
+                        <!-- Opsi B: Add-On Custom Surat Studio -->
+                        <button type="button" id="btnSelectCustomLetter"
+                            class="text-left p-4 rounded-2xl border-2 border-dustyPink/75 bg-creamBg hover:border-roseBrown transition flex items-start justify-between gap-2.5 cursor-pointer">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-base emoji-font">💌</span>
+                                    <span class="font-bold text-sm text-darkCocoa">Add-On Custom Surat Studio</span>
+                                </div>
+                                <p class="text-xs text-darkCocoa/75 leading-relaxed">
+                                    Tulis judul &amp; isi pesan, tempel stiker yang bisa digeser bebas, pilih tema warna kertas serta font tulisan.
+                                </p>
+                                <span id="addonPriceTag" class="inline-block mt-1.5 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-softBlush border border-dustyPink text-roseBrown">
+                                    +Rp 1.000
+                                </span>
+                            </div>
+                            <span id="badgeCustomCheck" class="w-5 h-5 rounded-full border border-dustyPink bg-white text-transparent text-xs flex items-center justify-center font-bold shrink-0">✓</span>
+                        </button>
+                    </div>
+
+                    <!-- Info Opsi A: Label Kertas Standar -->
+                    <div id="standardLetterInfoBox" class="bg-softBlush/65 rounded-2xl p-4 border border-dustyPink/70 flex items-start gap-3">
+                        <span class="text-xl shrink-0 emoji-font">🌿</span>
+                        <div class="text-xs text-darkCocoa/85 leading-relaxed space-y-1">
+                            <p class="font-bold text-darkCocoa">Label Kertas Standar (Tanpa Pesan Ucapan Kustom)</p>
+                            <p>
+                                Kartu standar bersifat polos &amp; minimalis tanpa request isi tulisan. Kartu hanya menampilkan nama <b>Pengirim</b> (atau <i>Secret Admirer</i>), <b>Kepada: Nama &amp; Kelas Penerima</b>, serta <b>Paket Pilihan</b>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Studio Opsi B: Custom Letter Studio -->
+                    <div id="customLetterStudioBox" class="hidden space-y-5 pt-4 border-t border-dustyPink/70">
+                        <!-- Input Judul / Sapaan -->
+                        <div>
+                            <label for="inputLetterTitle" class="block text-xs sm:text-sm font-bold text-darkCocoa mb-1.5">
+                                Judul / Sapaan Surat <span class="font-normal text-darkCocoa/55">(opsional)</span>
+                            </label>
+                            <input type="text" id="inputLetterTitle" maxlength="60" placeholder="Contoh: Untukmu yang selalu bikin hari cerah..."
+                                class="w-full px-4 py-2.5 rounded-xl bg-creamBg border border-dustyPink focus:bg-white focus:border-roseBrown focus:ring-2 focus:ring-dustyPink/50 outline-none text-sm transition">
+                        </div>
+
+                        <!-- Input Isi Pesan Surat (WAJIB JIKA ADD-ON DIPILIH) -->
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <label for="inputLetterBody" class="text-xs sm:text-sm font-bold text-darkCocoa">
+                                    Isi Pesan Surat <span class="text-rose-600">*</span>
+                                </label>
+                                <span id="letterCharCount" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-softBlush text-roseBrown border border-dustyPink">
+                                    0 / 280 karakter
+                                </span>
+                            </div>
+                            <textarea id="inputLetterBody" rows="4" maxlength="280" placeholder="Tuliskan pesan tulusmu di sini..."
+                                class="w-full px-4 py-3 rounded-2xl bg-creamBg border border-dustyPink focus:bg-white focus:border-roseBrown focus:ring-2 focus:ring-dustyPink/50 outline-none text-sm leading-relaxed transition resize-none"></textarea>
+                            <p id="errLetterBody" class="hidden text-xs text-rose-600 font-bold mt-1"><span class="emoji-font">⚠️</span> Isi pesan surat wajib diisi jika memilih Add-On Custom Surat.</p>
+                        </div>
+
+                        <!-- Tempel Stiker Dekorasi (Bisa Digeser Bebas di Atas Kartu) -->
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                <span class="text-xs sm:text-sm font-bold text-darkCocoa">Tempel Stiker Kartu (Geser Bebas)</span>
+                                <div class="flex items-center gap-2">
+                                    <span id="stickerCountBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-softBlush text-roseBrown border border-dustyPink">0 / 12 stiker</span>
+                                    <button type="button" id="btnClearStickers" class="hidden text-[11px] font-bold text-rose-700 hover:underline cursor-pointer">Hapus Semua</button>
+                                </div>
+                            </div>
+                            <div id="stickerPickerGroup" class="flex flex-wrap gap-1.5 bg-creamBg p-2.5 rounded-2xl border border-dustyPink/80">
+                                <button type="button" data-sticker="🌸" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-softBlush border border-dustyPink text-base emoji-font transition cursor-pointer">🌸</button>
+                                <button type="button" data-sticker="🌷" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-softBlush border border-dustyPink text-base emoji-font transition cursor-pointer">🌷</button>
+                                <button type="button" data-sticker="🌹" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-softBlush border border-dustyPink text-base emoji-font transition cursor-pointer">🌹</button>
+                                <button type="button" data-sticker="🌻" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-softBlush border border-dustyPink text-base emoji-font transition cursor-pointer">🌻</button>
+                                <button type="button" data-sticker="💌" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-softBlush border border-dustyPink text-base emoji-font transition cursor-pointer">💌</button>
+                                <button type="button" data-sticker="✨" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-softBlush border border-dustyPink text-base emoji-font transition cursor-pointer">✨</button>
+                                <button type="button" data-sticker="🤍" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-softBlush border border-dustyPink text-base emoji-font transition cursor-pointer">🤍</button>
+                                <button type="button" data-sticker="🧸" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-softBlush border border-dustyPink text-base emoji-font transition cursor-pointer">🧸</button>
+                                <button type="button" data-sticker="🎀" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-softBlush border border-dustyPink text-base emoji-font transition cursor-pointer">🎀</button>
+                                <button type="button" data-sticker="🍓" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-softBlush border border-dustyPink text-base emoji-font transition cursor-pointer">🍓</button>
+                                <button type="button" data-sticker="🫶" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-softBlush border border-dustyPink text-base emoji-font transition cursor-pointer">🫶</button>
+                                <button type="button" data-sticker="🌙" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-softBlush border border-dustyPink text-base emoji-font transition cursor-pointer">🌙</button>
+                            </div>
+                            <p class="text-[11px] text-darkCocoa/60 mt-1.5">Ketuk stiker untuk menempelkannya ke kartu di pratinjau, lalu seret/geser posisinya sesuka hati.</p>
+                        </div>
+
+                        <!-- Pilihan 5 Tema Warna Kertas -->
+                        <div>
+                            <span class="block text-xs sm:text-sm font-bold text-darkCocoa mb-2">Pilih Tema Warna Kertas</span>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="paperThemeGroup">
+                                <button type="button" data-theme-id="cream-klasik" data-theme-label="Cream Klasik" data-theme-class="paper-cream-klasik"
+                                    class="theme-option-btn p-2.5 rounded-xl border-2 border-roseBrown bg-[#FBF7F2] flex items-center gap-2 text-left transition cursor-pointer">
+                                    <span class="w-5 h-5 rounded-full bg-[#F3E7D7] border border-[#D3BFA9] shrink-0"></span>
+                                    <span class="text-xs font-bold text-darkCocoa">Cream Klasik</span>
+                                </button>
+                                <button type="button" data-theme-id="blush-rose" data-theme-label="Blush Rose" data-theme-class="paper-blush-rose"
+                                    class="theme-option-btn p-2.5 rounded-xl border border-dustyPink bg-[#F9EBEF] flex items-center gap-2 text-left transition cursor-pointer">
+                                    <span class="w-5 h-5 rounded-full bg-[#E5C3C6] border border-[#D6A5AC] shrink-0"></span>
+                                    <span class="text-xs font-bold text-darkCocoa">Blush Rose</span>
+                                </button>
+                                <button type="button" data-theme-id="sage-mist" data-theme-label="Sage Mist" data-theme-class="paper-sage-mist"
+                                    class="theme-option-btn p-2.5 rounded-xl border border-dustyPink bg-[#EFF4EF] flex items-center gap-2 text-left transition cursor-pointer">
+                                    <span class="w-5 h-5 rounded-full bg-[#C2D4C4] border border-[#A3BBA6] shrink-0"></span>
+                                    <span class="text-xs font-bold text-darkCocoa">Sage Mist</span>
+                                </button>
+                                <button type="button" data-theme-id="midnight-velvet" data-theme-label="Midnight Velvet" data-theme-class="paper-midnight-velvet"
+                                    class="theme-option-btn p-2.5 rounded-xl border border-dustyPink bg-[#2B1B20] flex items-center gap-2 text-left transition cursor-pointer">
+                                    <span class="w-5 h-5 rounded-full bg-[#9E5A63] border border-[#E5C3C6] shrink-0"></span>
+                                    <span class="text-xs font-bold text-creamBg">Midnight Velvet</span>
+                                </button>
+                                <button type="button" data-theme-id="lavender-dream" data-theme-label="Lavender Dream" data-theme-class="paper-lavender-dream"
+                                    class="theme-option-btn p-2.5 rounded-xl border border-dustyPink bg-[#F4EFFA] flex items-center gap-2 text-left transition cursor-pointer">
+                                    <span class="w-5 h-5 rounded-full bg-[#D3C3E6] border border-[#B8A2D1] shrink-0"></span>
+                                    <span class="text-xs font-bold text-darkCocoa">Lavender Dream</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Pilihan 3 Jenis Font Tulisan -->
+                        <div>
+                            <span class="block text-xs sm:text-sm font-bold text-darkCocoa mb-2">Pilih Jenis Font Tulisan</span>
+                            <div class="grid grid-cols-3 gap-2.5" id="fontStyleGroup">
+                                <button type="button" data-font-id="klasik-elegan" data-font-label="Klasik Elegan" data-font-class="font-display text-base sm:text-lg font-semibold"
+                                    class="font-option-btn p-3 rounded-xl border-2 border-roseBrown bg-softBlush/75 text-center transition cursor-pointer">
+                                    <span class="block font-display text-sm sm:text-base font-bold text-darkCocoa">Klasik Elegan</span>
+                                    <span class="text-[11px] text-darkCocoa/65">Playfair</span>
+                                </button>
+                                <button type="button" data-font-id="tulisan-tangan" data-font-label="Tulisan Tangan Romantis" data-font-class="font-handwriting text-2xl sm:text-3xl font-bold"
+                                    class="font-option-btn p-3 rounded-xl border border-dustyPink bg-white text-center transition hover:border-roseBrown cursor-pointer">
+                                    <span class="block font-handwriting text-lg sm:text-xl font-bold text-darkCocoa">Tulisan Tangan</span>
+                                    <span class="text-[11px] text-darkCocoa/65">Dancing Script</span>
+                                </button>
+                                <button type="button" data-font-id="modern-rapi" data-font-label="Modern Rapi" data-font-class="font-sans text-sm sm:text-base font-medium"
+                                    class="font-option-btn p-3 rounded-xl border border-dustyPink bg-white text-center transition hover:border-roseBrown cursor-pointer">
+                                    <span class="block font-sans text-sm font-bold text-darkCocoa">Modern Rapi</span>
+                                    <span class="text-[11px] text-darkCocoa/65">Jakarta Sans</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KOLOM KANAN: PRATINJAU KARTU & RINGKASAN BIAYA (5 Kolom) -->
+            <div class="lg:col-span-5 lg:sticky lg:top-6 space-y-5">
+                <div class="bg-white/95 rounded-3xl p-5 sm:p-6 border border-dustyPink/80 shadow-2xs space-y-5">
+
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <h3 id="previewTitleBadge" class="text-xs font-extrabold uppercase tracking-wider text-darkCocoa/75">
+                                Pratinjau Label Standar
+                            </h3>
+                        </div>
+                        <span id="previewActivePackagePill" class="text-xs font-bold px-3 py-1 rounded-full bg-softBlush border border-dustyPink text-roseBrown shrink-0">
+                            <span class="emoji-font">🌹</span> Memori Manis
+                        </span>
+                    </div>
+
+                    <!-- PRATINJAU A: LABEL KERTAS STANDAR -->
+                    <div id="standardCardPreview" class="paper-cream-klasik relative w-full rounded-2xl p-6 flex flex-col justify-between overflow-hidden select-none">
+                        <div class="flex items-center justify-between gap-2 border-b border-darkCocoa/15 pb-3">
+                            <span class="font-display italic text-sm font-bold text-roseBrown">Tiger Netz Flowerfess</span>
+                            <span id="stdCardEmoji" class="text-2xl emoji-font">🌹</span>
+                        </div>
+
+                        <div class="my-5 bg-white/90 rounded-2xl p-4 border border-dustyPink/60 space-y-3 text-xs sm:text-sm">
+                            <div class="flex items-baseline justify-between gap-3 border-b border-softBlush pb-2.5">
+                                <span class="text-darkCocoa/60 font-medium shrink-0">Kepada:</span>
+                                <span class="font-bold text-darkCocoa text-right break-words">
+                                    <span id="stdCardRecipient" class="text-roseBrown">Nama Penerima</span>
+                                    <span id="stdCardClass" class="font-normal text-darkCocoa/75 ml-1">(Kelas)</span>
+                                </span>
+                            </div>
+                            <div class="flex items-baseline justify-between gap-3 border-b border-softBlush pb-2.5">
+                                <span class="text-darkCocoa/60 font-medium shrink-0">Dari:</span>
+                                <span id="stdCardSender" class="font-bold text-darkCocoa text-right break-words">Pengirim</span>
+                            </div>
+                            <div class="flex items-baseline justify-between gap-3">
+                                <span class="text-darkCocoa/60 font-medium shrink-0">Paket Pilihan:</span>
+                                <span id="stdCardPackage" class="font-bold text-darkCocoa text-right">Memori Manis</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-1 text-center">
+                            <span class="text-[11px] font-medium italic text-darkCocoa/55">
+                                Specially delivered with warmth <span class="emoji-font">✨</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- PRATINJAU B: CUSTOM LETTER STUDIO (DENGAN LAYER STIKER DRAGGABLE) -->
+                    <div id="customCardPreviewWrapper" class="hidden space-y-3">
+                        <div id="customCardSurface" class="paper-cream-klasik relative w-full min-h-[370px] sm:min-h-[400px] rounded-2xl p-6 flex flex-col justify-between overflow-hidden transition-all duration-300">
+                            <!-- Layer Stiker Bebas Geser -->
+                            <div id="cardStickersLayer" class="absolute inset-0 z-20 pointer-events-none"></div>
+
+                            <!-- Header Kartu -->
+                            <div class="relative z-10 flex items-start justify-between gap-2 border-b border-current/15 pb-3 pointer-events-none">
+                                <div>
+                                    <span class="text-[10px] uppercase tracking-widest opacity-65 font-extrabold block">Tiger Netz Flowerfess</span>
+                                    <p class="text-sm sm:text-base font-bold mt-0.5">
+                                        Kepada: <span id="custCardRecipient" class="underline decoration-dotted">Nama Penerima</span>
+                                        <span id="custCardClass" class="text-xs font-normal opacity-80 ml-1">(Kelas)</span>
+                                    </p>
+                                </div>
+                                <span id="custCardEmoji" class="text-2xl sm:text-3xl shrink-0 emoji-font">🌹</span>
+                            </div>
+
+                            <!-- Judul / Sapaan & Isi Pesan -->
+                            <div class="relative z-10 flex-grow flex flex-col items-center justify-center my-4 px-1 text-center space-y-2 pointer-events-none">
+                                <p id="custCardHeading" class="hidden text-xs sm:text-sm font-extrabold uppercase tracking-wider opacity-80"></p>
+                                <p id="custCardBody" class="font-display text-base sm:text-lg font-semibold text-center leading-relaxed break-words w-full whitespace-pre-line">
+                                    Semoga harimu selalu dipenuhi senyum dan hal-hal baik ya! ✨
+                                </p>
+                            </div>
+
+                            <!-- Footer Kartu -->
+                            <div class="relative z-10 border-t border-current/15 pt-3 flex items-end justify-between gap-3 pointer-events-none">
+                                <div class="max-w-[60%]">
+                                    <span class="text-[10px] uppercase tracking-wider opacity-65 font-bold block">Paket Pilihan</span>
+                                    <span id="custCardPackageFooter" class="text-xs font-bold block leading-snug">🌹 Memori Manis</span>
+                                </div>
+                                <div class="text-right shrink-0 max-w-[38%]">
+                                    <span class="text-[10px] opacity-65 block">Dari:</span>
+                                    <p id="custCardSender" class="text-sm font-bold break-words">Pengirim</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Keterangan Otomatis Dikirim ke Panitia -->
+                        <div class="bg-softBlush/85 border border-dustyPink rounded-2xl p-3.5 text-xs text-darkCocoa/85 flex items-start gap-2.5 leading-relaxed">
+                            <span class="text-base shrink-0 emoji-font">🖨️</span>
+                            <p>
+                                <b>Otomatis Dikirim ke Panitia:</b> Desain surat custom beserta tata letak stiker tempelnya otomatis dikirimkan ke panitia untuk dicetak.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Rincian Biaya -->
+                    <div class="bg-softBlush/65 rounded-2xl p-4 border border-dustyPink/70 space-y-2 text-xs sm:text-sm">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-roseBrown block">Ringkasan Biaya</span>
+                        <div class="flex justify-between text-darkCocoa/85">
+                            <span id="summaryStep1PkgName">Paket Memori Manis</span>
+                            <span id="summaryStep1PkgPrice" class="font-bold">Rp 15.000</span>
+                        </div>
+                        <div class="flex justify-between items-center text-darkCocoa/85">
+                            <span>Jenis Surat</span>
+                            <span id="summaryStep1LetterPrice" class="font-semibold text-darkCocoa/65">Standar (Rp 0)</span>
+                        </div>
+                        <div class="border-t border-dashed border-dustyPink pt-2.5 mt-1 flex justify-between items-center font-extrabold text-darkCocoa text-base">
+                            <span>Total Harga</span>
+                            <span id="summaryStep1Total" class="text-roseBrown text-lg">Rp 15.000</span>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Lanjut ke Pembayaran -->
+                    <button type="button" id="btnProceedToPayment"
+                        class="w-full py-3.5 px-6 rounded-2xl bg-roseBrown hover:bg-roseBrownDark text-creamBg font-extrabold text-sm sm:text-base shadow-sm hover:shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Lanjut ke Pembayaran →</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAHAP 2: PEMBAYARAN                                   -->
+        <!-- ===================================================== -->
+        <section id="step2Container" class="hidden max-w-4xl mx-auto space-y-6">
+
+            <!-- Navigasi Kembali -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <button type="button" id="btnBackToStep1"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-softBlush border border-dustyPink text-darkCocoa font-bold text-xs sm:text-sm transition cursor-pointer">
+                    <span>← Kembali ke Isi Form</span>
+                </button>
+                <span class="text-xs font-bold text-darkCocoa/80 bg-white px-3.5 py-1.5 rounded-full border border-dustyPink">
+                    Kode Pesanan: <b id="payHeaderOrderCode" class="font-mono text-roseBrown">TNF-XXXX</b>
+                </span>
+            </div>
+
+            <!-- Ringkasan Lengkap Pesanan -->
+            <div class="bg-white/95 rounded-3xl p-5 sm:p-6 border border-dustyPink/80 shadow-2xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-softBlush pb-3.5">
+                    <div>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-roseBrown block">Ringkasan Pesanan</span>
+                        <h2 id="paySummaryPackage" class="text-lg sm:text-xl font-bold text-darkCocoa mt-0.5">🌹 Memori Manis</h2>
+                    </div>
+                    <div class="bg-softBlush px-4 py-2.5 rounded-2xl border border-dustyPink text-right">
+                        <span class="text-[11px] font-semibold text-darkCocoa/70 block">Total Harga</span>
+                        <span id="paySummaryTotal" class="text-xl sm:text-2xl font-extrabold text-roseBrown">Rp 15.000</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                    <div class="bg-creamBg p-3 rounded-xl border border-dustyPink/50">
+                        <span class="text-darkCocoa/60 block">Pengirim:</span>
+                        <b id="paySummarySender" class="text-darkCocoa mt-0.5 block">-</b>
+                    </div>
+                    <div class="bg-creamBg p-3 rounded-xl border border-dustyPink/50">
+                        <span class="text-darkCocoa/60 block">Penerima:</span>
+                        <b id="paySummaryRecipient" class="text-roseBrown mt-0.5 block">-</b>
+                    </div>
+                    <div class="bg-creamBg p-3 rounded-xl border border-dustyPink/50">
+                        <span class="text-darkCocoa/60 block">Jenis Surat:</span>
+                        <b id="paySummaryLetterType" class="text-darkCocoa mt-0.5 block">-</b>
+                    </div>
+                    <div class="bg-creamBg p-3 rounded-xl border border-dustyPink/50">
+                        <span class="text-darkCocoa/60 block">Rincian Biaya:</span>
+                        <b id="paySummaryBreakdown" class="text-darkCocoa mt-0.5 block">-</b>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pilihan Metode Pembayaran -->
+            <div class="bg-white/95 rounded-3xl p-5 sm:p-7 border border-dustyPink/80 shadow-2xs space-y-6">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-bold text-darkCocoa">Pilih Metode Pembayaran</h3>
+                    <p class="text-xs sm:text-sm text-darkCocoa/65 mt-0.5">Pilih pembayaran melalui QRIS atau Cash on Delivery (COD)</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- QRIS -->
+                    <button type="button" id="btnMethodQris"
+                        class="text-left p-5 rounded-2xl border-2 border-roseBrown bg-softBlush/75 transition flex items-start justify-between gap-3 cursor-pointer">
+                        <div class="flex items-start gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-xl emoji-font border border-dustyPink shrink-0">📱</span>
+                            <div>
+                                <h4 class="font-bold text-sm sm:text-base text-darkCocoa">QRIS (Transfer Instan)</h4>
+                                <p class="text-xs text-darkCocoa/75 mt-0.5">Scan kode QRIS &amp; unggah bukti transfer</p>
+                            </div>
+                        </div>
+                        <span id="radioQrisIndicator" class="w-5 h-5 rounded-full bg-roseBrown text-creamBg text-xs flex items-center justify-center font-bold shrink-0">✓</span>
+                    </button>
+
+                    <!-- COD -->
+                    <button type="button" id="btnMethodCod"
+                        class="text-left p-5 rounded-2xl border-2 border-dustyPink/75 bg-creamBg hover:border-roseBrown transition flex items-start justify-between gap-3 cursor-pointer">
+                        <div class="flex items-start gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-xl emoji-font border border-dustyPink shrink-0">💵</span>
+                            <div>
+                                <h4 class="font-bold text-sm sm:text-base text-darkCocoa">COD (Cash on Delivery)</h4>
+                                <p id="codOptionSubtitle" class="text-xs text-darkCocoa/75 mt-0.5">Bayar tunai sesuai tenggat hari Senin</p>
+                            </div>
+                        </div>
+                        <span id="radioCodIndicator" class="w-5 h-5 rounded-full border border-dustyPink bg-white text-transparent text-xs flex items-center justify-center font-bold shrink-0">✓</span>
+                    </button>
+                </div>
+
+                <!-- Panel Detail QRIS -->
+                <div id="panelQrisPayment" class="bg-softBlush/55 rounded-3xl p-5 sm:p-6 border border-dustyPink space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                        <!-- Gambar QRIS Dinamis -->
+                        <div class="md:col-span-5 flex flex-col items-center">
+                            <div class="bg-white p-4 rounded-2xl border-2 border-dustyPink shadow-2xs w-full max-w-[260px] text-center space-y-2.5">
+                                <div class="flex items-center justify-between border-b border-softBlush pb-2">
+                                    <span class="font-extrabold text-sm text-darkCocoa">QRIS PEMBAYARAN</span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-softBlush text-roseBrown">FLOWERFESS</span>
+                                </div>
+                                <div id="qrisGraphicBox" class="bg-white p-2 rounded-xl border border-dustyPink/50 flex items-center justify-center mx-auto w-44 h-44 overflow-hidden">
+                                    <!-- Gambar QRIS dari pengaturan moderator atau SVG default -->
+                                </div>
+                                <p class="text-[11px] text-darkCocoa/70">Scan dengan DANA, GoPay, OVO, ShopeePay, atau Mobile Banking</p>
+                            </div>
+                        </div>
+
+                        <!-- Nominal & Upload Bukti Transfer Wajib -->
+                        <div class="md:col-span-7 space-y-4">
+                            <div class="bg-white p-4 rounded-2xl border border-dustyPink/70 flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-xs text-darkCocoa/65 block">Nominal Pembayaran:</span>
+                                    <span id="qrisNominalDisplay" class="text-2xl font-extrabold text-roseBrown">Rp 15.000</span>
+                                </div>
+                                <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-softBlush text-roseBrown">Batas Bayar 12 Jam</span>
+                            </div>
+
+                            <div class="bg-white p-4 rounded-2xl border-2 border-dashed border-roseBrown/60 space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label for="inputPaymentProof" class="text-xs sm:text-sm font-bold text-darkCocoa">
+                                        <span class="emoji-font">🧾</span> Upload Bukti Transfer (JPG / PNG) <span class="text-rose-600">*</span>
+                                    </label>
+                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-softBlush text-roseBrown">Wajib</span>
+                                </div>
+
+                                <input type="file" id="inputPaymentProof" accept="image/png, image/jpeg, image/jpg, image/webp" class="hidden">
+
+                                <div id="proofUploadZone" class="rounded-xl bg-creamBg hover:bg-softBlush/60 border border-dustyPink p-4 text-center cursor-pointer transition space-y-1">
+                                    <div class="text-2xl emoji-font">📸</div>
+                                    <p class="text-xs font-bold text-darkCocoa">Ketuk di sini untuk memilih foto bukti transfer</p>
+                                    <p class="text-[11px] text-darkCocoa/60">Format JPG atau PNG</p>
+                                </div>
+
+                                <div id="proofPreviewWrapper" class="hidden bg-creamBg rounded-xl p-3 border border-emerald-300 space-y-2.5">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span id="proofFileLabel" class="text-xs font-bold text-emerald-800 truncate max-w-[190px] sm:max-w-[240px]">✅ bukti-transfer.jpg</span>
+                                        <div class="flex items-center gap-1.5">
+                                            <button type="button" id="btnReplaceProof" class="px-2.5 py-1 rounded-lg bg-white hover:bg-softBlush border border-dustyPink text-[11px] font-bold text-darkCocoa cursor-pointer">Ganti</button>
+                                            <button type="button" id="btnClearProof" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[11px] font-bold text-rose-700 cursor-pointer">Hapus</button>
+                                        </div>
+                                    </div>
+                                    <div class="rounded-lg overflow-hidden border border-dustyPink/60 bg-white max-h-48 flex items-center justify-center">
+                                        <img id="proofImagePreview" src="" alt="Pratinjau Bukti Transfer" class="max-h-48 w-auto object-contain">
+                                    </div>
+                                </div>
+
+                                <p id="errProofMissing" class="hidden text-xs text-rose-600 font-bold">
+                                    <span class="emoji-font">⚠️</span> Silakan unggah foto bukti transfer QRIS terlebih dahulu.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Detail COD -->
+                <div id="panelCodPayment" class="hidden bg-softBlush/55 rounded-3xl p-5 sm:p-6 border border-dustyPink space-y-4">
+                    <div class="bg-white p-4 sm:p-5 rounded-2xl border border-dustyPink/80 space-y-1.5">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-roseBrown"><span class="emoji-font">📅</span> Tenggat Pembayaran COD</span>
+                        <h4 id="codDeadlineTitle" class="text-lg sm:text-xl font-extrabold text-darkCocoa">Hari Senin • Pukul 15:00 WIB</h4>
+                        <p class="text-xs sm:text-sm text-darkCocoa/80">
+                            Silakan lakukan pembayaran tunai sebesar <b id="codNominalDisplay" class="text-roseBrown">Rp 15.000</b> di <b id="codLocationDisplay">Stand Pengumpulan Flowerfess</b> sebelum batas waktu berakhir.
+                        </p>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900 flex items-start gap-2.5 leading-relaxed">
+                        <span class="text-base shrink-0 emoji-font">⏳</span>
+                        <p>
+                            <b>Catatan:</b> Pesanan COD yang belum dilunasi melewati batas hari &amp; jam tenggat di atas akan otomatis dibatalkan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tombol Konfirmasi & Buat Pesanan -->
+                <button type="button" id="btnConfirmCreateOrder"
+                    class="w-full py-4 px-6 rounded-2xl bg-roseBrown hover:bg-roseBrownDark text-creamBg font-extrabold text-sm sm:text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Konfirmasi &amp; Buat Pesanan ✓</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAHAP 3: HALAMAN TIKET PESANAN                        -->
+        <!-- ===================================================== -->
+        <section id="step3Container" class="hidden max-w-2xl mx-auto">
+            <div class="bg-white/95 rounded-3xl p-6 sm:p-8 border-2 border-dustyPink shadow-lg space-y-6">
+                <div class="text-center space-y-2">
+                    <div class="w-16 h-16 rounded-full bg-softBlush border border-dustyPink mx-auto flex items-center justify-center text-3xl emoji-font">
+                        💐
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-darkCocoa">Tiket Pesanan Berhasil Dibuat!</h2>
+                    <p class="text-xs sm:text-sm text-darkCocoa/75">
+                        Simpan screenshot tiket di bawah ini sebagai bukti pemesanan Tiger Netz Flowerfess.
+                    </p>
+                </div>
+
+                <!-- Kartu Detail Tiket -->
+                <div class="bg-softBlush/65 rounded-2xl p-5 border border-dashed border-roseBrown/60 space-y-4 text-xs sm:text-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-dustyPink pb-3">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-wider text-darkCocoa/60 font-bold block">Kode Pesanan Unik</span>
+                            <span id="ticketCodeDisplay" class="font-mono text-xl font-extrabold text-roseBrown">TNF-XXXX</span>
+                        </div>
+                        <span id="ticketStatusPill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-200">
+                            ⏳ MENUNGGU KONFIRMASI
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <span class="text-darkCocoa/60 block text-[11px]">Pengirim:</span>
+                            <b id="ticketSenderDisplay" class="text-darkCocoa">-</b>
+                        </div>
+                        <div>
+                            <span class="text-darkCocoa/60 block text-[11px]">Penerima:</span>
+                            <b id="ticketRecipientDisplay" class="text-roseBrown">-</b>
+                        </div>
+                        <div>
+                            <span class="text-darkCocoa/60 block text-[11px]">Paket &amp; Jenis Surat:</span>
+                            <b id="ticketPackageLetterDisplay" class="text-darkCocoa">-</b>
+                        </div>
+                        <div>
+                            <span class="text-darkCocoa/60 block text-[11px]">Metode &amp; Total Bayar:</span>
+                            <b id="ticketPaymentTotalDisplay" class="text-darkCocoa">-</b>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-3.5 border border-dustyPink/80">
+                        <span class="text-[11px] font-bold text-roseBrown block">Batas Waktu Pembayaran:</span>
+                        <span id="ticketDeadlineDisplay" class="text-xs font-semibold text-darkCocoa">-</span>
+                    </div>
+
+                    <!-- Info Pengiriman Desain Surat Custom ke Panitia -->
+                    <div id="ticketCustomNotice" class="hidden bg-white rounded-xl p-3.5 border border-roseBrown/40 text-xs text-darkCocoa/85 flex items-start gap-2.5">
+                        <span class="text-base shrink-0 emoji-font">💌</span>
+                        <p>
+                            <b>Desain Surat Custom Terkirim:</b> Desain surat custom kamu telah otomatis dikirimkan ke panitia untuk dicetak.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 2 Tombol WhatsApp Panitia -->
+                <div class="bg-softBlush/85 rounded-2xl p-5 border border-dustyPink space-y-3 text-center">
+                    <p class="text-xs sm:text-sm font-bold text-darkCocoa">
+                        Butuh konfirmasi pembayaran atau informasi lebih lanjut? Hubungi panitia via WhatsApp:
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <a id="btnWaConfirmPayment" href="#" target="_blank" rel="noopener noreferrer"
+                            class="py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-extrabold text-xs sm:text-sm shadow-2xs transition flex items-center justify-center gap-2">
+                            <span class="emoji-font">💬</span>
+                            <span>Konfirmasi Pembayaran via WA</span>
+                        </a>
+                        <a id="btnWaAskQuestion" href="#" target="_blank" rel="noopener noreferrer"
+                            class="py-3.5 px-4 rounded-2xl bg-white hover:bg-creamBg text-darkCocoa font-extrabold text-xs sm:text-sm border-2 border-[#25D366] transition flex items-center justify-center gap-2">
+                            <span class="emoji-font">❓</span>
+                            <span>Bertanya via WA</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tombol Buat Pesanan Baru -->
+                <div class="text-center pt-1">
+                    <button type="button" id="btnStartNewOrder"
+                        class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-xs font-extrabold text-roseBrown transition cursor-pointer">
+                        <span>+ Buat Pesanan Baru</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full py-5 px-4 border-t border-dustyPink/60 bg-white/85 text-center text-xs text-darkCocoa/70">
+        <p><b>Tiger Netz Flowerfess</b> <span class="emoji-font">🌸</span></p>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // 1. KONFIGURASI PENYIMPANAN & DATA DEFAULT
+        // =========================================================================
+        const COMPAT_ORDERS_KEYS = ["tnf_orders", "flowerfest_orders", "tiger_netz_flowerfess_orders_v1"];
+        const COMPAT_SETTINGS_KEYS = ["tnf_settings", "flowerfest_settings", "tiger_netz_flowerfess_settings_v1"];
+        const MAX_CARD_STICKERS = 12;
+
+        const DEFAULT_PACKAGES = [
+            {
+                id: "memori-manis",
+                emoji: "🌹",
+                name: "Memori Manis",
+                price: 15000,
+                tagline: "Perasaan yang selalu singgah",
+                contents: "Bunga mawar palsu, cokelat, dan gantungan kunci"
+            },
+            {
+                id: "binar-hangat",
+                emoji: "🌻",
+                name: "Binar Hangat",
+                price: 25000,
+                tagline: "Senyum yang diam-diam bikin hari terasa lebih ringan",
+                contents: "Bunga matahari palsu, cokelat premium, dan stiker lucu"
+            },
+            {
+                id: "jejak-rindu",
+                emoji: "🌷",
+                name: "Jejak Rindu",
+                price: 35000,
+                tagline: "Ungkapan tulus untuk dia yang selalu jadi alasan pulang",
+                contents: "Buket tulip & baby’s breath palsu, cokelat premium, dan gantungan akrilik"
+            }
+        ];
+
+        let configState = {
+            gasWebAppUrl: "https://script.google.com/macros/s/AKfycbwlChthdbbFcFDTy6huR6AmI4IOwa2pp-PfaTYneWPmW_detUMVn5obuOSd-vWCDaE-/exec",
+            panitiaWa: "6281234567890",
+            codDay: "Senin",
+            codTime: "15:00",
+            codLocation: "Stand Pengumpulan Flowerfess",
+            qrisImageUrl: "",
+            addonLetterPrice: 1000,
+            packages: JSON.parse(JSON.stringify(DEFAULT_PACKAGES))
+        };
+
+        let orderState = {
+            step: 1,
+            orderId: createUniqueOrderCode(),
+            isSecretAdmirer: false,
+            senderName: "",
+            recipientName: "",
+            recipientClass: "",
+            recipientIg: "",
+            selectedPackageId: DEFAULT_PACKAGES[0].id,
+            isCustomLetter: false,
+            letterTitle: "",
+            letterBody: "",
+            placedStickers: [], // { id, emoji, xPct, yPct }
+            paperThemeId: "cream-klasik",
+            paperThemeLabel: "Cream Klasik",
+            paperThemeClass: "paper-cream-klasik",
+            fontStyleId: "klasik-elegan",
+            fontStyleLabel: "Klasik Elegan",
+            fontStyleClass: "font-display text-base sm:text-lg font-semibold",
+            paymentMethod: "QRIS",
+            proofDataUrl: "",
+            proofFileName: ""
+        };
+
+        // =========================================================================
+        // 2. HELPER FUNCTIONS
+        // =========================================================================
+        function createUniqueOrderCode() {
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            let suffix = "";
+            for (let i = 0; i < 5; i++) {
+                suffix += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return `TNF-${suffix}`;
+        }
+
+        function formatRupiah(num) {
+            return "Rp " + Number(num || 0).toLocaleString("id-ID");
+        }
+
+        let toastTimer = null;
+        function showToast(message, icon = "🌸") {
+            const toastEl = document.getElementById("toast");
+            const textEl = document.getElementById("toastText");
+            const iconEl = document.getElementById("toastIcon");
+            if (!toastEl || !textEl || !iconEl) return;
+
+            textEl.textContent = message;
+            iconEl.textContent = icon;
+            toastEl.classList.remove("-translate-y-32", "opacity-0");
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.add("-translate-y-32", "opacity-0");
+            }, 3200);
+        }
+
+        function getPackagesList() {
+            return Array.isArray(configState.packages) && configState.packages.length > 0
+                ? configState.packages
+                : DEFAULT_PACKAGES;
+        }
+
+        function getCurrentPackage() {
+            const list = getPackagesList();
+            return list.find(p => p.id === orderState.selectedPackageId) || list[0];
+        }
+
+        function getCurrentAddonPrice() {
+            return Math.max(0, Number(configState.addonLetterPrice ?? 1000));
+        }
+
+        function getGrandTotal() {
+            const pkg = getCurrentPackage();
+            return Number(pkg.price || 0) + (orderState.isCustomLetter ? getCurrentAddonPrice() : 0);
+        }
+
+        function getDisplaySenderName(fallback = "Pengirim") {
+            if (orderState.isSecretAdmirer) return "Secret Admirer";
+            const cleanName = String(orderState.senderName || "").trim();
+            if (!cleanName) return fallback;
+            if (["anonim", "anonymous", "secret admirer"].includes(cleanName.toLowerCase())) {
+                return "Secret Admirer";
+            }
+            return cleanName;
+        }
+
+        function getCodDeadlineLabel() {
+            const day = String(configState.codDay || "Senin").trim();
+            let time = String(configState.codTime || "15:00").trim();
+            if (time && !time.toLowerCase().includes("wib")) {
+                time = `${time} WIB`;
+            }
+            return `Hari ${day} • Pukul ${time}`;
+        }
+
+        // =========================================================================
+        // 3. MUAT PENGATURAN MODERATOR & PARAMETER ?api=
+        // =========================================================================
+        function loadConfiguration() {
+            for (const key of COMPAT_SETTINGS_KEYS) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (parsed && typeof parsed === "object") {
+                            configState = {
+                                ...configState,
+                                ...parsed,
+                                packages: Array.isArray(parsed.packages) && parsed.packages.length > 0
+                                    ? parsed.packages
+                                    : configState.packages
+                            };
+                            break;
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            const params = new URLSearchParams(window.location.search);
+            const apiUrl = params.get("api");
+            if (apiUrl && apiUrl.trim()) {
+                configState.gasWebAppUrl = apiUrl.trim();
+            }
+
+            const pkgs = getPackagesList();
+            if (!pkgs.some(p => p.id === orderState.selectedPackageId)) {
+                orderState.selectedPackageId = pkgs[0].id;
+            }
+        }
+
+        async function syncRemoteConfiguration() {
+            const url = String(configState.gasWebAppUrl || "").trim();
+            if (!url) return;
+            try {
+                const sep = url.includes("?") ? "&" : "?";
+                const res = await fetch(`${url}${sep}action=getAll`);
+                if (!res.ok) return;
+                const payload = await res.json();
+                const remoteSettings = payload.settings || payload.config;
+                if (remoteSettings && typeof remoteSettings === "object") {
+                    configState = {
+                        ...configState,
+                        ...remoteSettings,
+                        packages: Array.isArray(remoteSettings.packages) && remoteSettings.packages.length > 0
+                            ? remoteSettings.packages
+                            : configState.packages
+                    };
+                    try {
+                        localStorage.setItem("tnf_settings", JSON.stringify(configState));
+                    } catch (e) {}
+
+                    const pkgs = getPackagesList();
+                    if (!pkgs.some(p => p.id === orderState.selectedPackageId)) {
+                        orderState.selectedPackageId = pkgs[0].id;
+                    }
+                    renderPackagesSection();
+                    updateLivePreviewAndTotals();
+                }
+            } catch (e) {}
+        }
+
+        // =========================================================================
+        // 4. STIKER DRAGGABLE DI ATAS KARTU SURAT
+        // =========================================================================
+        function updateStickerControlsUI() {
+            const count = orderState.placedStickers.length;
+            const badge = document.getElementById("stickerCountBadge");
+            const clearBtn = document.getElementById("btnClearStickers");
+            if (badge) badge.textContent = `${count} / ${MAX_CARD_STICKERS} stiker`;
+            if (clearBtn) {
+                if (count > 0) clearBtn.classList.remove("hidden");
+                else clearBtn.classList.add("hidden");
+            }
+        }
+
+        function addDraggableStickerToCard(emoji) {
+            if (!orderState.isCustomLetter) {
+                setLetterMode(true);
+            }
+            if (orderState.placedStickers.length >= MAX_CARD_STICKERS) {
+                showToast(`Maksimal ${MAX_CARD_STICKERS} stiker per kartu ya!`, "⚠️");
+                return;
+            }
+
+            // Posisi awal agak bervariasi biar tidak numpuk tepat di 1 titik
+            const presets = [
+                { x: 18, y: 26 }, { x: 82, y: 26 }, { x: 16, y: 74 }, { x: 84, y: 74 },
+                { x: 50, y: 23 }, { x: 24, y: 50 }, { x: 76, y: 50 }, { x: 50, y: 76 },
+                { x: 32, y: 32 }, { x: 68, y: 32 }, { x: 32, y: 68 }, { x: 68, y: 68 }
+            ];
+            const slot = presets[orderState.placedStickers.length % presets.length];
+
+            const stickerObj = {
+                id: "stk-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+                emoji: emoji,
+                xPct: slot.x,
+                yPct: slot.y
+            };
+
+            orderState.placedStickers.push(stickerObj);
+            renderCardStickers();
+            updateStickerControlsUI();
+        }
+
+        function removeStickerById(id) {
+            orderState.placedStickers = orderState.placedStickers.filter(s => s.id !== id);
+            renderCardStickers();
+            updateStickerControlsUI();
+        }
+
+        function renderCardStickers() {
+            const layer = document.getElementById("cardStickersLayer");
+            const surface = document.getElementById("customCardSurface");
+            if (!layer || !surface) return;
+
+            layer.innerHTML = "";
+
+            orderState.placedStickers.forEach(item => {
+                const el = document.createElement("div");
+                el.className = "placed-sticker pointer-events-auto text-3xl sm:text-4xl emoji-font select-none";
+                el.style.left = `${item.xPct}%`;
+                el.style.top = `${item.yPct}%`;
+                el.dataset.stickerId = item.id;
+                el.title = "Geser untuk memindahkan stiker";
+
+                const glyph = document.createElement("span");
+                glyph.textContent = item.emoji;
+                el.appendChild(glyph);
+
+                const delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.className = "sticker-del-btn";
+                delBtn.textContent = "×";
+                delBtn.title = "Hapus stiker";
+                delBtn.addEventListener("pointerdown", (ev) => {
+                    ev.stopPropagation();
+                });
+                delBtn.addEventListener("click", (ev) => {
+                    ev.stopPropagation();
+                    removeStickerById(item.id);
+                });
+                el.appendChild(delBtn);
+
+                // Pointer drag (mendukung sentuhan layar HP & mouse desktop)
+                el.addEventListener("pointerdown", (startEv) => {
+                    if (startEv.target === delBtn) return;
+                    startEv.preventDefault();
+
+                    document.querySelectorAll(".placed-sticker").forEach(node => node.classList.remove("active-sticker"));
+                    el.classList.add("dragging", "active-sticker");
+                    el.setPointerCapture(startEv.pointerId);
+
+                    const rect = surface.getBoundingClientRect();
+
+                    const onMove = (moveEv) => {
+                        const relX = ((moveEv.clientX - rect.left) / rect.width) * 100;
+                        const relY = ((moveEv.clientY - rect.top) / rect.height) * 100;
+                        const clampedX = Math.max(8, Math.min(92, relX));
+                        const clampedY = Math.max(8, Math.min(92, relY));
+
+                        item.xPct = Number(clampedX.toFixed(2));
+                        item.yPct = Number(clampedY.toFixed(2));
+                        el.style.left = `${item.xPct}%`;
+                        el.style.top = `${item.yPct}%`;
+                    };
+
+                    const onEnd = () => {
+                        el.classList.remove("dragging");
+                        el.removeEventListener("pointermove", onMove);
+                        el.removeEventListener("pointerup", onEnd);
+                        el.removeEventListener("pointercancel", onEnd);
+                    };
+
+                    el.addEventListener("pointermove", onMove);
+                    el.addEventListener("pointerup", onEnd);
+                    el.addEventListener("pointercancel", onEnd);
+                });
+
+                layer.appendChild(el);
+            });
+        }
+
+        // =========================================================================
+        // 5. RENDER PAKET & MODE KARTU SURAT
+        // =========================================================================
+        function renderPackagesSection() {
+            const container = document.getElementById("packagesListContainer");
+            if (!container) return;
+
+            const packages = getPackagesList();
+            const activePkg = getCurrentPackage();
+            container.innerHTML = "";
+
+            packages.forEach(pkg => {
+                const isSelected = pkg.id === activePkg.id;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = isSelected
+                    ? "text-left p-4 rounded-2xl border-2 border-roseBrown bg-softBlush/85 shadow-2xs transition flex items-start gap-3.5 cursor-pointer"
+                    : "text-left p-4 rounded-2xl border-2 border-dustyPink/75 bg-creamBg hover:border-roseBrown hover:bg-white transition flex items-start gap-3.5 cursor-pointer";
+
+                btn.innerHTML = `
+                    <div class="w-12 h-12 rounded-2xl bg-white border border-dustyPink flex items-center justify-center text-2xl sm:text-3xl emoji-font shrink-0 mt-0.5 shadow-2xs">
+                        ${pkg.emoji || "🌹"}
+                    </div>
+                    <div class="flex-grow min-w-0">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-bold text-sm sm:text-base text-darkCocoa">
+                                ${pkg.name}
+                            </h3>
+                            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-white border border-dustyPink text-roseBrown shrink-0">
+                                ${formatRupiah(pkg.price)}
+                            </span>
+                        </div>
+                        ${pkg.tagline ? `<p class="text-xs italic text-darkCocoa/75 mt-1">“${pkg.tagline}”</p>` : ""}
+                        <p class="mt-2 text-xs text-darkCocoa/85 bg-white/90 px-3 py-1.5 rounded-xl border border-dustyPink/50">
+                            <span class="font-bold text-roseBrown">Isi paket:</span> ${pkg.contents || "-"}
+                        </p>
+                    </div>
+                `;
+
+                btn.addEventListener("click", () => {
+                    orderState.selectedPackageId = pkg.id;
+                    renderPackagesSection();
+                    updateLivePreviewAndTotals();
+                });
+
+                container.appendChild(btn);
+            });
+        }
+
+        function setLetterMode(isAddonCustom) {
+            orderState.isCustomLetter = Boolean(isAddonCustom);
+
+            const btnStd = document.getElementById("btnSelectStandardLetter");
+            const btnCust = document.getElementById("btnSelectCustomLetter");
+            const badgeStd = document.getElementById("badgeStandardCheck");
+            const badgeCust = document.getElementById("badgeCustomCheck");
+            const infoStd = document.getElementById("standardLetterInfoBox");
+            const studioCust = document.getElementById("customLetterStudioBox");
+            const previewStd = document.getElementById("standardCardPreview");
+            const previewCust = document.getElementById("customCardPreviewWrapper");
+            const titleBadge = document.getElementById("previewTitleBadge");
+
+            if (orderState.isCustomLetter) {
+                btnCust.className = "text-left p-4 rounded-2xl border-2 border-roseBrown bg-softBlush/80 transition flex items-start justify-between gap-2.5 cursor-pointer";
+                btnStd.className = "text-left p-4 rounded-2xl border-2 border-dustyPink/75 bg-creamBg hover:border-roseBrown transition flex items-start justify-between gap-2.5 cursor-pointer";
+                badgeCust.className = "w-5 h-5 rounded-full bg-roseBrown text-creamBg text-xs flex items-center justify-center font-bold shrink-0";
+                badgeStd.className = "w-5 h-5 rounded-full border border-dustyPink bg-white text-transparent text-xs flex items-center justify-center font-bold shrink-0";
+
+                infoStd.classList.add("hidden");
+                studioCust.classList.remove("hidden");
+                previewStd.classList.add("hidden");
+                previewCust.classList.remove("hidden");
+                titleBadge.textContent = "Custom Letter Studio";
+            } else {
+                btnStd.className = "text-left p-4 rounded-2xl border-2 border-roseBrown bg-softBlush/80 transition flex items-start justify-between gap-2.5 cursor-pointer";
+                btnCust.className = "text-left p-4 rounded-2xl border-2 border-dustyPink/75 bg-creamBg hover:border-roseBrown transition flex items-start justify-between gap-2.5 cursor-pointer";
+                badgeStd.className = "w-5 h-5 rounded-full bg-roseBrown text-creamBg text-xs flex items-center justify-center font-bold shrink-0";
+                badgeCust.className = "w-5 h-5 rounded-full border border-dustyPink bg-white text-transparent text-xs flex items-center justify-center font-bold shrink-0";
+
+                studioCust.classList.add("hidden");
+                infoStd.classList.remove("hidden");
+                previewCust.classList.add("hidden");
+                previewStd.classList.remove("hidden");
+                document.getElementById("errLetterBody").classList.add("hidden");
+                titleBadge.textContent = "Pratinjau Label Standar";
+            }
+
+            updateLivePreviewAndTotals();
+        }
+
+        function updateLivePreviewAndTotals() {
+            const pkg = getCurrentPackage();
+            const addonPrice = getCurrentAddonPrice();
+            const totalPrice = getGrandTotal();
+
+            const toName = String(orderState.recipientName || "").trim() || "Nama Penerima";
+            const toClass = String(orderState.recipientClass || "").trim() ? `(${orderState.recipientClass.trim()})` : "(Kelas)";
+            const fromName = getDisplaySenderName("Pengirim");
+
+            document.getElementById("addonPriceTag").textContent = `+${formatRupiah(addonPrice)}`;
+            document.getElementById("previewActivePackagePill").innerHTML = `<span class="emoji-font">${pkg.emoji || "🌹"}</span> ${pkg.name}`;
+
+            // Pratinjau A: Label Kertas Standar
+            document.getElementById("stdCardEmoji").textContent = pkg.emoji || "🌹";
+            document.getElementById("stdCardRecipient").textContent = toName;
+            document.getElementById("stdCardClass").textContent = toClass;
+            document.getElementById("stdCardSender").textContent = fromName;
+            document.getElementById("stdCardPackage").textContent = pkg.name;
+
+            // Pratinjau B: Custom Letter Studio
+            const surfaceEl = document.getElementById("customCardSurface");
+            surfaceEl.className = `${orderState.paperThemeClass} relative w-full min-h-[370px] sm:min-h-[400px] rounded-2xl p-6 flex flex-col justify-between overflow-hidden transition-all duration-300`;
+
+            document.getElementById("custCardRecipient").textContent = toName;
+            document.getElementById("custCardClass").textContent = toClass;
+            document.getElementById("custCardEmoji").textContent = pkg.emoji || "🌹";
+            document.getElementById("custCardSender").textContent = fromName;
+            document.getElementById("custCardPackageFooter").textContent = `${pkg.emoji || "🌹"} ${pkg.name}`;
+
+            const headingEl = document.getElementById("custCardHeading");
+            const cleanHeading = String(orderState.letterTitle || "").trim();
+            if (cleanHeading) {
+                headingEl.textContent = cleanHeading;
+                headingEl.classList.remove("hidden");
+            } else {
+                headingEl.textContent = "";
+                headingEl.classList.add("hidden");
+            }
+
+            const bodyEl = document.getElementById("custCardBody");
+            bodyEl.className = `${orderState.fontStyleClass} text-center leading-relaxed break-words w-full whitespace-pre-line`;
+            bodyEl.textContent = String(orderState.letterBody || "").trim() || "Semoga harimu selalu dipenuhi senyum dan hal-hal baik ya! ✨";
+
+            // Ringkasan Biaya Step 1
+            document.getElementById("summaryStep1PkgName").textContent = `Paket ${pkg.name}`;
+            document.getElementById("summaryStep1PkgPrice").textContent = formatRupiah(pkg.price);
+
+            const letterPriceEl = document.getElementById("summaryStep1LetterPrice");
+            if (orderState.isCustomLetter) {
+                letterPriceEl.textContent = `Custom Surat (+${formatRupiah(addonPrice)})`;
+                letterPriceEl.className = "font-bold text-roseBrown bg-white px-2.5 py-0.5 rounded-full border border-dustyPink text-xs";
+            } else {
+                letterPriceEl.textContent = "Standar (Rp 0)";
+                letterPriceEl.className = "font-semibold text-darkCocoa/65";
+            }
+
+            document.getElementById("summaryStep1Total").textContent = formatRupiah(totalPrice);
+        }
+
+        // =========================================================================
+        // 6. HTML5 CANVAS RENDERER UNTUK SURAT CUSTOM + POSISI STIKER TEMPEL
+        // =========================================================================
+        function wrapCanvasText(ctx, text, maxWidth) {
+            const paragraphs = String(text || "").split("\n");
+            const lines = [];
+            paragraphs.forEach(para => {
+                const words = para.split(" ");
+                let currentLine = "";
+                words.forEach(word => {
+                    const testLine = currentLine ? `${currentLine} ${word}` : word;
+                    if (ctx.measureText(testLine).width > maxWidth && currentLine) {
+                        lines.push(currentLine);
+                        currentLine = word;
+                    } else {
+                        currentLine = testLine;
+                    }
+                });
+                lines.push(currentLine);
+            });
+            return lines;
+        }
+
+        function generateCustomLetterPngDataUrl() {
+            if (!orderState.isCustomLetter) return "";
+            try {
+                const canvas = document.createElement("canvas");
+                canvas.width = 900;
+                canvas.height = 1120;
+                const ctx = canvas.getContext("2d");
+                if (!ctx) return "";
+
+                const palettes = {
+                    "cream-klasik": { bg: "#FBF7F2", border: "#D3BFA9", text: "#3B282A", accent: "#9E5A63" },
+                    "blush-rose": { bg: "#F9EBEF", border: "#D6A5AC", text: "#3B282A", accent: "#9E5A63" },
+                    "sage-mist": { bg: "#EFF4EF", border: "#A3BBA6", text: "#2A3A2E", accent: "#4E6E54" },
+                    "midnight-velvet": { bg: "#2B1B20", border: "#9E5A63", text: "#FBF7F2", accent: "#E5C3C6" },
+                    "lavender-dream": { bg: "#F4EFFA", border: "#B8A2D1", text: "#332742", accent: "#6B4E8E" }
+                };
+
+                const emojiStack = '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+                const theme = palettes[orderState.paperThemeId] || palettes["cream-klasik"];
+                const pkg = getCurrentPackage();
+
+                // Latar kertas & bingkai ganda
+                ctx.fillStyle = theme.bg;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.strokeStyle = theme.border;
+                ctx.lineWidth = 6;
+                ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
+                ctx.lineWidth = 2;
+                ctx.strokeRect(44, 44, canvas.width - 88, canvas.height - 88);
+
+                // Header
+                ctx.fillStyle = theme.accent;
+                ctx.font = `700 22px 'Plus Jakarta Sans', ${emojiStack}`;
+                ctx.textAlign = "left";
+                ctx.fillText("TIGER NETZ FLOWERFESS", 78, 102);
+
+                ctx.fillStyle = theme.text;
+                ctx.font = `700 32px 'Plus Jakarta Sans', ${emojiStack}`;
+                const recipientLine = `Kepada: ${orderState.recipientName.trim()} (${orderState.recipientClass.trim()})`;
+                ctx.fillText(recipientLine, 78, 152);
+
+                ctx.font = `48px ${emojiStack}`;
+                ctx.textAlign = "right";
+                ctx.fillText(pkg.emoji || "🌹", canvas.width - 78, 146);
+
+                // Garis pemisah atas
+                ctx.strokeStyle = theme.border;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(78, 184);
+                ctx.lineTo(canvas.width - 78, 184);
+                ctx.stroke();
+
+                // Judul / Sapaan opsional & Isi Pesan
+                ctx.textAlign = "center";
+                let cursorY = 290;
+                const cleanTitle = String(orderState.letterTitle || "").trim();
+                if (cleanTitle) {
+                    ctx.fillStyle = theme.accent;
+                    ctx.font = `700 26px 'Plus Jakarta Sans', ${emojiStack}`;
+                    ctx.fillText(cleanTitle, canvas.width / 2, cursorY);
+                    cursorY += 72;
+                }
+
+                ctx.fillStyle = theme.text;
+                if (orderState.fontStyleId === "tulisan-tangan") {
+                    ctx.font = `700 46px 'Dancing Script', ${emojiStack}`;
+                } else if (orderState.fontStyleId === "modern-rapi") {
+                    ctx.font = `500 32px 'Plus Jakarta Sans', ${emojiStack}`;
+                } else {
+                    ctx.font = `600 35px 'Playfair Display', ${emojiStack}`;
+                }
+
+                const lines = wrapCanvasText(ctx, orderState.letterBody.trim(), canvas.width - 176);
+                const lineHeight = orderState.fontStyleId === "tulisan-tangan" ? 68 : 54;
+                const totalTextHeight = lines.length * lineHeight;
+                let startY = Math.max(cursorY, (canvas.height - totalTextHeight) / 2);
+
+                lines.forEach(line => {
+                    ctx.fillText(line, canvas.width / 2, startY);
+                    startY += lineHeight;
+                });
+
+                // Garis pemisah bawah
+                ctx.beginPath();
+                ctx.moveTo(78, canvas.height - 170);
+                ctx.lineTo(canvas.width - 78, canvas.height - 170);
+                ctx.stroke();
+
+                // Footer Kartu
+                ctx.textAlign = "left";
+                ctx.fillStyle = theme.accent;
+                ctx.font = `700 20px 'Plus Jakarta Sans', ${emojiStack}`;
+                ctx.fillText("PAKET PILIHAN", 78, canvas.height - 122);
+
+                ctx.fillStyle = theme.text;
+                ctx.font = `700 26px 'Plus Jakarta Sans', ${emojiStack}`;
+                ctx.fillText(`${pkg.emoji || "🌹"} ${pkg.name}`, 78, canvas.height - 84);
+
+                ctx.textAlign = "right";
+                ctx.fillStyle = theme.accent;
+                ctx.font = `700 20px 'Plus Jakarta Sans', ${emojiStack}`;
+                ctx.fillText("DARI", canvas.width - 78, canvas.height - 122);
+
+                ctx.fillStyle = theme.text;
+                ctx.font = `700 28px 'Plus Jakarta Sans', ${emojiStack}`;
+                ctx.fillText(getDisplaySenderName("Pengirim"), canvas.width - 78, canvas.height - 84);
+
+                // Gambar semua stiker draggable sesuai koordinat persentase di kartu
+                if (Array.isArray(orderState.placedStickers) && orderState.placedStickers.length > 0) {
+                    ctx.save();
+                    ctx.font = `76px ${emojiStack}`;
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "middle";
+                    orderState.placedStickers.forEach(stk => {
+                        const px = (Number(stk.xPct || 50) / 100) * canvas.width;
+                        const py = (Number(stk.yPct || 50) / 100) * canvas.height;
+                        ctx.fillText(stk.emoji, px, py);
+                    });
+                    ctx.restore();
+                }
+
+                return canvas.toDataURL("image/png");
+            } catch (e) {
+                return "";
+            }
+        }
+
+        // =========================================================================
+        // 7. NAVIGASI TAHAP 1 -> TAHAP 2 -> TAHAP 3
+        // =========================================================================
+        function updateStepperBadges(stepNum) {
+            const n1 = document.getElementById("stepNav1");
+            const n2 = document.getElementById("stepNav2");
+            const n3 = document.getElementById("stepNav3");
+
+            const activeCls = "flex items-center justify-center gap-1.5 py-2.5 px-2 sm:px-3 rounded-xl bg-roseBrown text-creamBg text-[11px] sm:text-sm font-bold transition min-w-0";
+            const doneCls = "flex items-center justify-center gap-1.5 py-2.5 px-2 sm:px-3 rounded-xl bg-softBlush text-roseBrown text-[11px] sm:text-sm font-bold transition min-w-0";
+            const idleCls = "flex items-center justify-center gap-1.5 py-2.5 px-2 sm:px-3 rounded-xl text-darkCocoa/60 text-[11px] sm:text-sm font-semibold transition min-w-0";
+
+            n1.className = stepNum === 1 ? activeCls : doneCls;
+            n2.className = stepNum === 2 ? activeCls : (stepNum > 2 ? doneCls : idleCls);
+            n3.className = stepNum === 3 ? activeCls : idleCls;
+        }
+
+        function renderQrisDisplay() {
+            const box = document.getElementById("qrisGraphicBox");
+            if (!box) return;
+
+            const qrisUrl = String(configState.qrisImageUrl || "").trim();
+            if (qrisUrl) {
+                box.innerHTML = `<img src="${qrisUrl}" alt="Barcode QRIS" class="w-full h-full object-contain rounded-lg" onerror="this.onerror=null;this.src='https://placehold.co/240x240/F7ECE8/3B282A?text=QRIS+FLOWERFESS';">`;
+                return;
+            }
+
+            box.innerHTML = `
+                <svg viewBox="0 0 200 200" class="w-full h-full">
+                    <rect width="200" height="200" fill="#FFFFFF"/>
+                    <rect x="10" y="10" width="52" height="52" fill="#3B282A"/>
+                    <rect x="18" y="18" width="36" height="36" fill="#FFFFFF"/>
+                    <rect x="26" y="26" width="20" height="20" fill="#3B282A"/>
+                    <rect x="138" y="10" width="52" height="52" fill="#3B282A"/>
+                    <rect x="146" y="18" width="36" height="36" fill="#FFFFFF"/>
+                    <rect x="154" y="26" width="20" height="20" fill="#3B282A"/>
+                    <rect x="10" y="138" width="52" height="52" fill="#3B282A"/>
+                    <rect x="18" y="146" width="36" height="36" fill="#FFFFFF"/>
+                    <rect x="26" y="154" width="20" height="20" fill="#3B282A"/>
+                    <rect x="76" y="18" width="12" height="12" fill="#3B282A"/>
+                    <rect x="102" y="30" width="12" height="12" fill="#3B282A"/>
+                    <rect x="22" y="82" width="12" height="12" fill="#3B282A"/>
+                    <rect x="46" y="104" width="12" height="12" fill="#3B282A"/>
+                    <rect x="144" y="82" width="12" height="12" fill="#3B282A"/>
+                    <rect x="168" y="108" width="12" height="12" fill="#3B282A"/>
+                    <rect x="82" y="148" width="12" height="12" fill="#3B282A"/>
+                    <rect x="112" y="168" width="12" height="12" fill="#3B282A"/>
+                    <rect x="150" y="152" width="12" height="12" fill="#3B282A"/>
+                    <rect x="70" y="70" width="60" height="60" rx="10" fill="#F7ECE8" stroke="#9E5A63" stroke-width="3"/>
+                    <text x="100" y="105" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="14" fill="#9E5A63">QRIS</text>
+                </svg>
+            `;
+        }
+
+        function setPaymentMethod(method) {
+            orderState.paymentMethod = method;
+            const btnQris = document.getElementById("btnMethodQris");
+            const btnCod = document.getElementById("btnMethodCod");
+            const radQris = document.getElementById("radioQrisIndicator");
+            const radCod = document.getElementById("radioCodIndicator");
+            const panelQris = document.getElementById("panelQrisPayment");
+            const panelCod = document.getElementById("panelCodPayment");
+
+            if (method === "QRIS") {
+                btnQris.className = "text-left p-5 rounded-2xl border-2 border-roseBrown bg-softBlush/75 transition flex items-start justify-between gap-3 cursor-pointer";
+                btnCod.className = "text-left p-5 rounded-2xl border-2 border-dustyPink/75 bg-creamBg hover:border-roseBrown transition flex items-start justify-between gap-3 cursor-pointer";
+                radQris.className = "w-5 h-5 rounded-full bg-roseBrown text-creamBg text-xs flex items-center justify-center font-bold shrink-0";
+                radCod.className = "w-5 h-5 rounded-full border border-dustyPink bg-white text-transparent text-xs flex items-center justify-center font-bold shrink-0";
+                panelQris.classList.remove("hidden");
+                panelCod.classList.add("hidden");
+            } else {
+                btnCod.className = "text-left p-5 rounded-2xl border-2 border-roseBrown bg-softBlush/75 transition flex items-start justify-between gap-3 cursor-pointer";
+                btnQris.className = "text-left p-5 rounded-2xl border-2 border-dustyPink/75 bg-creamBg hover:border-roseBrown transition flex items-start justify-between gap-3 cursor-pointer";
+                radCod.className = "w-5 h-5 rounded-full bg-roseBrown text-creamBg text-xs flex items-center justify-center font-bold shrink-0";
+                radQris.className = "w-5 h-5 rounded-full border border-dustyPink bg-white text-transparent text-xs flex items-center justify-center font-bold shrink-0";
+                panelCod.classList.remove("hidden");
+                panelQris.classList.add("hidden");
+            }
+        }
+
+        function validateStep1Form() {
+            let isValid = true;
+            const elRecipName = document.getElementById("inputRecipientName");
+            const elRecipClass = document.getElementById("inputRecipientClass");
+            const elRecipIg = document.getElementById("inputRecipientIg");
+            const elLetterBody = document.getElementById("inputLetterBody");
+
+            if (!String(orderState.recipientName || "").trim()) {
+                document.getElementById("errRecipientName").classList.remove("hidden");
+                elRecipName.classList.add("border-rose-500");
+                if (isValid) elRecipName.focus();
+                isValid = false;
+            }
+
+            if (!String(orderState.recipientClass || "").trim()) {
+                document.getElementById("errRecipientClass").classList.remove("hidden");
+                elRecipClass.classList.add("border-rose-500");
+                if (isValid) elRecipClass.focus();
+                isValid = false;
+            }
+
+            if (!String(orderState.recipientIg || "").trim()) {
+                document.getElementById("errRecipientIg").classList.remove("hidden");
+                elRecipIg.classList.add("border-rose-500");
+                if (isValid) elRecipIg.focus();
+                isValid = false;
+            }
+
+            if (orderState.isCustomLetter && !String(orderState.letterBody || "").trim()) {
+                document.getElementById("errLetterBody").classList.remove("hidden");
+                elLetterBody.classList.add("border-rose-500");
+                if (isValid) elLetterBody.focus();
+                isValid = false;
+            }
+
+            if (!isValid) {
+                showToast("Mohon lengkapi kolom wajib (*) sebelum melanjutkan.", "⚠️");
+            }
+            return isValid;
+        }
+
+        function goToStep2Payment() {
+            if (!validateStep1Form()) return;
+
+            orderState.step = 2;
+            const pkg = getCurrentPackage();
+            const addon = getCurrentAddonPrice();
+            const total = getGrandTotal();
+            const codDeadline = getCodDeadlineLabel();
+
+            document.getElementById("payHeaderOrderCode").textContent = orderState.orderId;
+            document.getElementById("paySummaryPackage").textContent = `${pkg.emoji || "🌹"} ${pkg.name}`;
+            document.getElementById("paySummaryTotal").textContent = formatRupiah(total);
+            document.getElementById("paySummarySender").textContent = getDisplaySenderName("-");
+            const formattedIg = orderState.recipientIg.trim().startsWith("@")
+                ? orderState.recipientIg.trim()
+                : `@${orderState.recipientIg.trim()}`;
+            document.getElementById("paySummaryRecipient").textContent = `${orderState.recipientName.trim()} (${orderState.recipientClass.trim()}) • ${formattedIg}`;
+            document.getElementById("paySummaryLetterType").textContent = orderState.isCustomLetter
+                ? `💌 Add-On Custom Surat (${orderState.paperThemeLabel})`
+                : "🏷️ Label Kertas Standar (Gratis)";
+            document.getElementById("paySummaryBreakdown").textContent = orderState.isCustomLetter
+                ? `${formatRupiah(pkg.price)} + ${formatRupiah(addon)}`
+                : `${formatRupiah(pkg.price)} + Rp 0`;
+
+            document.getElementById("qrisNominalDisplay").textContent = formatRupiah(total);
+            document.getElementById("codNominalDisplay").textContent = formatRupiah(total);
+            document.getElementById("codOptionSubtitle").textContent = `Bayar tunai paling lambat ${codDeadline}`;
+            document.getElementById("codDeadlineTitle").textContent = codDeadline;
+            document.getElementById("codLocationDisplay").textContent = configState.codLocation || "Stand Pengumpulan Flowerfess";
+
+            renderQrisDisplay();
+            setPaymentMethod(orderState.paymentMethod);
+
+            document.getElementById("step1Container").classList.add("hidden");
+            document.getElementById("step3Container").classList.add("hidden");
+            document.getElementById("step2Container").classList.remove("hidden");
+            updateStepperBadges(2);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function goToStep1Form() {
+            orderState.step = 1;
+            document.getElementById("step2Container").classList.add("hidden");
+            document.getElementById("step3Container").classList.add("hidden");
+            document.getElementById("step1Container").classList.remove("hidden");
+            updateStepperBadges(1);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        async function confirmAndSubmitOrder() {
+            const isQris = orderState.paymentMethod === "QRIS";
+            if (isQris && !orderState.proofDataUrl) {
+                document.getElementById("errProofMissing").classList.remove("hidden");
+                document.getElementById("proofUploadZone").scrollIntoView({ behavior: "smooth", block: "center" });
+                showToast("Unggah foto bukti transfer QRIS terlebih dahulu ya!", "⚠️");
+                return;
+            }
+
+            const now = Date.now();
+            const pkg = getCurrentPackage();
+            const total = getGrandTotal();
+            const senderLabel = getDisplaySenderName("-");
+            const deadlineInfo = isQris ? "Maksimal 12 Jam setelah pemesanan" : getCodDeadlineLabel();
+
+            // Render otomatis PNG surat custom + posisi stiker di latar belakang jika Add-On dipilih
+            const customCardPng = orderState.isCustomLetter ? generateCustomLetterPngDataUrl() : "";
+            const formattedRecipientIg = orderState.recipientIg.trim().startsWith("@")
+                ? orderState.recipientIg.trim()
+                : `@${orderState.recipientIg.trim()}`;
+
+            const orderRecord = {
+                orderId: orderState.orderId,
+                createdAt: now,
+                deadlineTimestamp: isQris ? (now + 12 * 60 * 60 * 1000) : (now + 72 * 60 * 60 * 1000),
+                deadlineText: deadlineInfo,
+                paymentMethod: orderState.paymentMethod,
+                paymentStatus: isQris ? "QRIS_SUBMITTED" : "PENDING",
+                status: isQris ? "QRIS_SUBMITTED" : "Menunggu Konfirmasi",
+                senderMode: orderState.isSecretAdmirer ? "Secret Admirer" : "Normal",
+                senderName: senderLabel,
+                isAnonymous: orderState.isSecretAdmirer,
+                recipientName: orderState.recipientName.trim(),
+                recipientClass: orderState.recipientClass.trim(),
+                recipientIg: formattedRecipientIg,
+                receiverIg: formattedRecipientIg,
+                recipientPhone: formattedRecipientIg,
+                packageId: pkg.id,
+                packageName: `${pkg.emoji || "🌹"} ${pkg.name}`,
+                packagePrice: total,
+                hasLetterAddon: orderState.isCustomLetter,
+                letterType: orderState.isCustomLetter ? "Custom Surat" : "Standar",
+                letterTitle: orderState.isCustomLetter ? (String(orderState.letterTitle || "").trim() || "-") : "-",
+                letterMessage: orderState.isCustomLetter ? orderState.letterBody.trim() : "-",
+                stickers: orderState.isCustomLetter ? orderState.placedStickers : [],
+                paperTheme: orderState.isCustomLetter ? orderState.paperThemeLabel : "Label Standar",
+                fontStyle: orderState.isCustomLetter ? orderState.fontStyleLabel : "Label Standar",
+                totalPrice: total,
+                paymentProofBase64: isQris ? orderState.proofDataUrl : "",
+                customCardImage: customCardPng,
+                letterImageBase64: customCardPng,
+                customLetterPngBase64: customCardPng
+            };
+
+            // Simpan ke localStorage ('tnf_orders' dan kunci kompatibilitas moderator)
+            COMPAT_ORDERS_KEYS.forEach(storageKey => {
+                try {
+                    const existing = JSON.parse(localStorage.getItem(storageKey) || "[]");
+                    existing.unshift(orderRecord);
+                    localStorage.setItem(storageKey, JSON.stringify(existing));
+                } catch (e) {}
+            });
+
+            // Kirim ke Google Apps Script Web App jika tersedia
+            const gasUrl = String(configState.gasWebAppUrl || "").trim();
+            if (gasUrl) {
+                try {
+                    await fetch(gasUrl, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify({
+                            action: "createOrder",
+                            order: orderRecord,
+                            ...orderRecord
+                        })
+                    });
+                } catch (e) {}
+            }
+
+            renderStep3TicketView(orderRecord);
+            updateStepperBadges(3);
+            document.getElementById("step1Container").classList.add("hidden");
+            document.getElementById("step2Container").classList.add("hidden");
+            document.getElementById("step3Container").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            showToast("Pesanan berhasil dibuat!", "🎉");
+        }
+
+        function renderStep3TicketView(order) {
+            document.getElementById("ticketCodeDisplay").textContent = order.orderId;
+            document.getElementById("ticketSenderDisplay").textContent = order.senderName;
+            document.getElementById("ticketRecipientDisplay").textContent = `${order.recipientName} (${order.recipientClass}) • ${order.receiverIg || order.recipientIg || ""}`;
+            document.getElementById("ticketPackageLetterDisplay").textContent = `${order.packageName} • ${order.hasLetterAddon ? "Add-On Custom Surat" : "Label Kertas Standar"}`;
+            document.getElementById("ticketPaymentTotalDisplay").textContent = `${order.paymentMethod} • ${formatRupiah(order.totalPrice)}`;
+            document.getElementById("ticketDeadlineDisplay").textContent = order.deadlineText;
+
+            const statusPill = document.getElementById("ticketStatusPill");
+            if (order.paymentMethod === "QRIS") {
+                statusPill.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-800 border border-sky-200";
+                statusPill.textContent = "🧾 BUKTI QRIS TERKIRIM";
+            } else {
+                statusPill.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-200";
+                statusPill.textContent = "⏳ MENUNGGU PEMBAYARAN COD";
+            }
+
+            const customNotice = document.getElementById("ticketCustomNotice");
+            if (order.hasLetterAddon) {
+                customNotice.classList.remove("hidden");
+            } else {
+                customNotice.classList.add("hidden");
+            }
+
+            // 2 Tombol WhatsApp Panitia Dinamis
+            const waNumber = String(configState.panitiaWa || "6281234567890").replace(/[^0-9]/g, "") || "6281234567890";
+            const cleanPkgName = order.packageName.replace(/^[^\w\s]+\s*/, "");
+
+            const confirmMsg = `Halo Kak, saya ingin konfirmasi pembayaran Tiger Netz Flowerfess:\n• Kode Pesanan: ${order.orderId}\n• Pengirim: ${order.senderName}\n• Penerima: ${order.recipientName} (${order.recipientClass})\n• Paket: ${cleanPkgName}\n• Metode Bayar: ${order.paymentMethod}\n• Total: ${formatRupiah(order.totalPrice)}`;
+            const askMsg = `Halo Kak, saya ingin bertanya seputar pesanan Tiger Netz Flowerfess dengan kode ${order.orderId}...`;
+
+            document.getElementById("btnWaConfirmPayment").href = `https://wa.me/${waNumber}?text=${encodeURIComponent(confirmMsg)}`;
+            document.getElementById("btnWaAskQuestion").href = `https://wa.me/${waNumber}?text=${encodeURIComponent(askMsg)}`;
+        }
+
+        function resetForNewOrder() {
+            orderState.step = 1;
+            orderState.orderId = createUniqueOrderCode();
+            orderState.letterTitle = "";
+            orderState.letterBody = "";
+            orderState.placedStickers = [];
+            orderState.proofDataUrl = "";
+            orderState.proofFileName = "";
+
+            document.getElementById("inputLetterTitle").value = "";
+            document.getElementById("inputLetterBody").value = "";
+            document.getElementById("letterCharCount").textContent = "0 / 280 karakter";
+            document.getElementById("inputPaymentProof").value = "";
+            document.getElementById("proofPreviewWrapper").classList.add("hidden");
+            document.getElementById("proofUploadZone").classList.remove("hidden");
+
+            renderCardStickers();
+            updateStickerControlsUI();
+            setLetterMode(false);
+            goToStep1Form();
+        }
+
+        // =========================================================================
+        // 8. PASANG EVENT LISTENER SECARA AMAN
+        // =========================================================================
+        function setupEventListeners() {
+            // Bagian 1: Identitas Pengirim & Secret Admirer
+            const secretToggle = document.getElementById("secretAdmirerToggle");
+            const senderInput = document.getElementById("inputSenderName");
+
+            secretToggle.addEventListener("change", (e) => {
+                orderState.isSecretAdmirer = e.target.checked;
+                if (orderState.isSecretAdmirer) {
+                    senderInput.value = "Secret Admirer";
+                    senderInput.disabled = true;
+                } else {
+                    senderInput.disabled = false;
+                    senderInput.value = orderState.senderName;
+                    senderInput.focus();
+                }
+                updateLivePreviewAndTotals();
+            });
+
+            senderInput.addEventListener("input", (e) => {
+                if (!orderState.isSecretAdmirer) {
+                    orderState.senderName = e.target.value;
+                    updateLivePreviewAndTotals();
+                }
+            });
+
+            // Bagian 1: Identitas Penerima
+            const recipNameEl = document.getElementById("inputRecipientName");
+            const recipClassEl = document.getElementById("inputRecipientClass");
+            const recipIgEl = document.getElementById("inputRecipientIg");
+
+            recipNameEl.addEventListener("input", (e) => {
+                orderState.recipientName = e.target.value;
+                if (orderState.recipientName.trim()) {
+                    document.getElementById("errRecipientName").classList.add("hidden");
+                    recipNameEl.classList.remove("border-rose-500");
+                }
+                updateLivePreviewAndTotals();
+            });
+
+            recipClassEl.addEventListener("input", (e) => {
+                orderState.recipientClass = e.target.value;
+                if (orderState.recipientClass.trim()) {
+                    document.getElementById("errRecipientClass").classList.add("hidden");
+                    recipClassEl.classList.remove("border-rose-500");
+                }
+                updateLivePreviewAndTotals();
+            });
+
+            recipIgEl.addEventListener("input", (e) => {
+                orderState.recipientIg = e.target.value;
+                if (orderState.recipientIg.trim()) {
+                    document.getElementById("errRecipientIg").classList.add("hidden");
+                    recipIgEl.classList.remove("border-rose-500");
+                }
+            });
+
+            // Bagian 3: Jenis Surat (Standar vs Add-On Custom)
+            document.getElementById("btnSelectStandardLetter").addEventListener("click", () => {
+                setLetterMode(false);
+            });
+
+            document.getElementById("btnSelectCustomLetter").addEventListener("click", () => {
+                setLetterMode(true);
+                document.getElementById("inputLetterBody").focus();
+            });
+
+            // Custom Letter Studio: Judul, Isi Pesan, Stiker Draggable, Tema Kertas, Jenis Font
+            document.getElementById("inputLetterTitle").addEventListener("input", (e) => {
+                orderState.letterTitle = e.target.value;
+                updateLivePreviewAndTotals();
+            });
+
+            const letterBodyEl = document.getElementById("inputLetterBody");
+            letterBodyEl.addEventListener("input", (e) => {
+                orderState.letterBody = e.target.value;
+                document.getElementById("letterCharCount").textContent = `${orderState.letterBody.length} / 280 karakter`;
+                if (orderState.letterBody.trim()) {
+                    document.getElementById("errLetterBody").classList.add("hidden");
+                    letterBodyEl.classList.remove("border-rose-500");
+                }
+                updateLivePreviewAndTotals();
+            });
+
+            document.querySelectorAll(".sticker-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const sticker = btn.dataset.sticker || "";
+                    if (sticker) addDraggableStickerToCard(sticker);
+                });
+            });
+
+            document.getElementById("btnClearStickers").addEventListener("click", () => {
+                orderState.placedStickers = [];
+                renderCardStickers();
+                updateStickerControlsUI();
+            });
+
+            document.querySelectorAll(".theme-option-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".theme-option-btn").forEach(b => {
+                        b.classList.remove("border-2", "border-roseBrown");
+                        b.classList.add("border", "border-dustyPink");
+                    });
+                    btn.classList.remove("border", "border-dustyPink");
+                    btn.classList.add("border-2", "border-roseBrown");
+
+                    orderState.paperThemeId = btn.dataset.themeId;
+                    orderState.paperThemeLabel = btn.dataset.themeLabel;
+                    orderState.paperThemeClass = btn.dataset.themeClass;
+                    updateLivePreviewAndTotals();
+                });
+            });
+
+            document.querySelectorAll(".font-option-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".font-option-btn").forEach(b => {
+                        b.classList.remove("border-2", "border-roseBrown", "bg-softBlush/75");
+                        b.classList.add("border", "border-dustyPink", "bg-white");
+                    });
+                    btn.classList.remove("border", "border-dustyPink", "bg-white");
+                    btn.classList.add("border-2", "border-roseBrown", "bg-softBlush/75");
+
+                    orderState.fontStyleId = btn.dataset.fontId;
+                    orderState.fontStyleLabel = btn.dataset.fontLabel;
+                    orderState.fontStyleClass = btn.dataset.fontClass;
+                    updateLivePreviewAndTotals();
+                });
+            });
+
+            // Navigasi Step 1 <-> Step 2 <-> Step 3
+            document.getElementById("btnProceedToPayment").addEventListener("click", goToStep2Payment);
+            document.getElementById("btnBackToStep1").addEventListener("click", goToStep1Form);
+            document.getElementById("btnConfirmCreateOrder").addEventListener("click", confirmAndSubmitOrder);
+            document.getElementById("btnStartNewOrder").addEventListener("click", resetForNewOrder);
+
+            // Metode Pembayaran
+            document.getElementById("btnMethodQris").addEventListener("click", () => setPaymentMethod("QRIS"));
+            document.getElementById("btnMethodCod").addEventListener("click", () => setPaymentMethod("COD"));
+
+            // Upload Bukti Transfer QRIS
+            const fileInput = document.getElementById("inputPaymentProof");
+            const uploadZone = document.getElementById("proofUploadZone");
+
+            uploadZone.addEventListener("click", () => fileInput.click());
+            document.getElementById("btnReplaceProof").addEventListener("click", () => fileInput.click());
+            document.getElementById("btnClearProof").addEventListener("click", () => {
+                orderState.proofDataUrl = "";
+                orderState.proofFileName = "";
+                fileInput.value = "";
+                document.getElementById("proofPreviewWrapper").classList.add("hidden");
+                uploadZone.classList.remove("hidden");
+            });
+
+            fileInput.addEventListener("change", (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const scale = Math.min(1, 850 / img.width);
+                        const canvas = document.createElement("canvas");
+                        canvas.width = Math.round(img.width * scale);
+                        canvas.height = Math.round(img.height * scale);
+                        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                        orderState.proofDataUrl = canvas.toDataURL("image/jpeg", 0.82);
+                        orderState.proofFileName = file.name;
+
+                        document.getElementById("proofFileLabel").textContent = `✅ ${file.name}`;
+                        document.getElementById("proofImagePreview").src = orderState.proofDataUrl;
+                        uploadZone.classList.add("hidden");
+                        document.getElementById("proofPreviewWrapper").classList.remove("hidden");
+                        document.getElementById("errProofMissing").classList.add("hidden");
+                        showToast("Bukti transfer berhasil dilampirkan!", "🧾");
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // =========================================================================
+        // 9. INISIALISASI APLIKASI
+        // =========================================================================
+        document.addEventListener("DOMContentLoaded", () => {
+            loadConfiguration();
+            renderPackagesSection();
+            setupEventListeners();
+            setLetterMode(false);
+            updateStickerControlsUI();
+            updateLivePreviewAndTotals();
+            syncRemoteConfiguration();
+        });
+    </script>
+</body>
+</html>
