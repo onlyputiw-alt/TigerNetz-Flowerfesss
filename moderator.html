@@ -63,152 +63,189 @@
         <span id="toastText" class="leading-snug">Notifikasi</span>
     </div>
 
-    <!-- Header -->
-    <header class="w-full pt-6 pb-4 px-4 sm:px-6 lg:px-8 border-b border-dustyPink/60 bg-white/85 backdrop-blur-xs">
-        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+    <!-- ========================================================= -->
+    <!-- LOGIN / KUNCI MASUK MODERATOR (DEFAULT PIN 1234)          -->
+    <!-- ========================================================= -->
+    <section id="loginGateSection" class="min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white/95 rounded-3xl max-w-sm w-full p-6 sm:p-7 border-2 border-dustyPink shadow-xl space-y-5 text-center">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-softBlush border border-dustyPink text-roseBrown text-[11px] font-extrabold tracking-wider uppercase">
+                <span class="emoji-font">🔐</span>
+                <span>AKSES MODERATOR</span>
+            </div>
+
             <div>
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-softBlush border border-dustyPink text-roseBrown text-[11px] font-extrabold tracking-wider uppercase mb-1">
-                    <span class="emoji-font">🛡️</span>
-                    <span>PANEL MODERATOR • TIGER NETZ FLOWERFESS</span>
-                </div>
-                <h1 class="font-display text-2xl sm:text-3xl font-bold text-darkCocoa">
-                    Manajemen Pesanan &amp; Surat
-                </h1>
+                <h1 class="font-display text-2xl font-bold text-darkCocoa">Tiger Netz Flowerfess</h1>
+                <p class="text-xs text-darkCocoa/70 mt-1">Masukkan PIN akses untuk membuka panel moderator</p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2.5">
-                <button type="button" id="btnRefreshData"
-                    class="px-4 py-2.5 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-xs font-extrabold text-darkCocoa transition cursor-pointer">
-                    🔄 Muat Ulang Data
-                </button>
-                <button type="button" id="btnOpenDatabaseSection"
-                    class="px-4 py-2.5 rounded-xl bg-softBlush hover:bg-dustyPink/60 border border-roseBrown/40 text-xs font-extrabold text-roseBrown transition cursor-pointer">
-                    📊 Database Flowerfess
-                </button>
-                <button type="button" id="btnOpenSettingsModal"
-                    class="px-4 py-2.5 rounded-xl bg-roseBrown hover:bg-roseBrownDark text-creamBg text-xs font-extrabold transition cursor-pointer">
-                    ⚙️ Pengaturan
-                </button>
+            <div class="space-y-2 text-left">
+                <label for="inputLoginPin" class="block text-xs font-extrabold text-darkCocoa">PIN Masuk Moderator</label>
+                <input type="password" id="inputLoginPin" inputmode="numeric" maxlength="10" placeholder="••••"
+                    class="w-full px-4 py-3 rounded-xl bg-creamBg border border-dustyPink focus:bg-white focus:border-roseBrown outline-none text-center text-lg font-mono tracking-widest">
+                <p id="errLoginPin" class="hidden text-xs text-rose-600 font-bold text-center">
+                    <span class="emoji-font">⚠️</span> PIN masuk salah! Silakan coba lagi.
+                </p>
             </div>
+
+            <button type="button" id="btnSubmitLoginPin"
+                class="w-full py-3.5 px-5 rounded-2xl bg-roseBrown hover:bg-roseBrownDark text-creamBg text-sm font-extrabold transition cursor-pointer">
+                Masuk Panel Moderator →
+            </button>
         </div>
-    </header>
+    </section>
 
-    <!-- Main -->
-    <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow space-y-6">
+    <!-- ========================================================= -->
+    <!-- KONTEN UTAMA MODERATOR                                    -->
+    <!-- ========================================================= -->
+    <div id="moderatorWorkspace" class="hidden min-h-screen flex flex-col justify-between">
 
-        <!-- ========================================================= -->
-        <!-- DATABASE PEMBELI (GAYA LIST / SPREADSHEET 3 VERSI PAKET) -->
-        <!-- ========================================================= -->
-        <section id="databaseFlowerfessSection" class="hidden bg-white/95 rounded-3xl p-5 sm:p-6 border-2 border-dustyPink shadow-sm space-y-4">
-            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-softBlush pb-4">
+        <!-- Header -->
+        <header class="w-full pt-6 pb-4 px-4 sm:px-6 lg:px-8 border-b border-dustyPink/60 bg-white/85 backdrop-blur-xs">
+            <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-roseBrown block">REKAP DATA PEMBELI (LIST / TABEL)</span>
-                    <h2 class="font-display text-xl sm:text-2xl font-bold text-darkCocoa">Database Flowerfess</h2>
-                    <p class="text-xs text-darkCocoa/65 mt-0.5">Pilih versi tampilan paket di bawah untuk melihat daftar pembeli per paket secara terpisah.</p>
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-softBlush border border-dustyPink text-roseBrown text-[11px] font-extrabold tracking-wider uppercase mb-1">
+                        <span class="emoji-font">🛡️</span>
+                        <span>PANEL MODERATOR • TIGER NETZ FLOWERFESS</span>
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-darkCocoa">
+                        Manajemen Pesanan &amp; Surat
+                    </h2>
                 </div>
 
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" id="btnRefreshData"
+                        class="px-4 py-2.5 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-xs font-extrabold text-darkCocoa transition cursor-pointer">
+                        🔄 Muat Ulang Data
+                    </button>
+                    <button type="button" id="btnOpenDatabaseSection"
+                        class="px-4 py-2.5 rounded-xl bg-softBlush hover:bg-dustyPink/60 border border-roseBrown/40 text-xs font-extrabold text-roseBrown transition cursor-pointer">
+                        📊 Database Flowerfess
+                    </button>
+                    <button type="button" id="btnOpenSettingsModal"
+                        class="px-4 py-2.5 rounded-xl bg-roseBrown hover:bg-roseBrownDark text-creamBg text-xs font-extrabold transition cursor-pointer">
+                        ⚙️ Pengaturan
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main -->
+        <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow space-y-6">
+
+            <!-- ========================================================= -->
+            <!-- DATABASE PEMBELI (GAYA LIST / SPREADSHEET 3 VERSI PAKET) -->
+            <!-- ========================================================= -->
+            <section id="databaseFlowerfessSection" class="hidden bg-white/95 rounded-3xl p-5 sm:p-6 border-2 border-dustyPink shadow-sm space-y-4">
+                <div class="flex flex-wrap items-start justify-between gap-3 border-b border-softBlush pb-4">
+                    <div>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-roseBrown block">REKAP DATA PEMBELI (LIST / TABEL)</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-darkCocoa">Database Flowerfess</h3>
+                        <p class="text-xs text-darkCocoa/65 mt-0.5">Pilih versi tampilan paket di bawah untuk melihat daftar pembeli per paket secara terpisah.</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="btnExportCsv"
+                            class="px-3.5 py-2 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-xs font-extrabold text-darkCocoa cursor-pointer">
+                            📥 Export CSV
+                        </button>
+                        <button type="button" id="btnCloseDatabaseSection"
+                            class="px-3.5 py-2 rounded-xl bg-softBlush hover:bg-dustyPink/60 border border-dustyPink text-xs font-extrabold text-roseBrown cursor-pointer">
+                            Tutup Database ×
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3 Versi Paket + Semua -->
                 <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" id="btnExportCsv"
-                        class="px-3.5 py-2 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-xs font-extrabold text-darkCocoa cursor-pointer">
-                        📥 Export CSV
+                    <button type="button" data-pkg-version="ALL"
+                        class="pkg-version-btn px-3.5 py-2 rounded-xl bg-roseBrown text-creamBg text-xs font-extrabold cursor-pointer">
+                        Semua Paket
                     </button>
-                    <button type="button" id="btnCloseDatabaseSection"
-                        class="px-3.5 py-2 rounded-xl bg-softBlush hover:bg-dustyPink/60 border border-dustyPink text-xs font-extrabold text-roseBrown cursor-pointer">
-                        Tutup Database ×
+                    <button type="button" data-pkg-version="A" id="btnPkgVersionA"
+                        class="pkg-version-btn px-3.5 py-2 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-darkCocoa text-xs font-bold cursor-pointer">
+                        Versi Paket A
                     </button>
+                    <button type="button" data-pkg-version="B" id="btnPkgVersionB"
+                        class="pkg-version-btn px-3.5 py-2 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-darkCocoa text-xs font-bold cursor-pointer">
+                        Versi Paket B
+                    </button>
+                    <button type="button" data-pkg-version="C" id="btnPkgVersionC"
+                        class="pkg-version-btn px-3.5 py-2 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-darkCocoa text-xs font-bold cursor-pointer">
+                        Versi Paket C
+                    </button>
+                    <span id="dbActiveVersionInfo" class="ml-auto text-xs font-bold text-roseBrown bg-softBlush px-3 py-1 rounded-full border border-dustyPink/70">
+                        Menampilkan: Semua Paket (0 pembeli)
+                    </span>
+                </div>
+
+                <!-- Tabel / List Mirip Google Sheets -->
+                <div class="overflow-x-auto rounded-2xl border border-dustyPink">
+                    <table class="sheet-table w-full text-left border-collapse text-xs">
+                        <thead class="bg-softBlush text-darkCocoa font-extrabold">
+                            <tr>
+                                <th class="py-2.5 px-3 text-center">No</th>
+                                <th class="py-2.5 px-3">Kode</th>
+                                <th class="py-2.5 px-3">Pengirim</th>
+                                <th class="py-2.5 px-3">Penerima</th>
+                                <th class="py-2.5 px-3">Kelas</th>
+                                <th class="py-2.5 px-3">IG Penerima</th>
+                                <th class="py-2.5 px-3">Paket</th>
+                                <th class="py-2.5 px-3">Surat</th>
+                                <th class="py-2.5 px-3">Bayar</th>
+                                <th class="py-2.5 px-3">Status</th>
+                                <th class="py-2.5 px-3 text-right">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="databaseSheetBody" class="bg-white divide-y divide-softBlush">
+                            <!-- Baris dirender via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Statistik Ringkas -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <div class="bg-white/95 rounded-2xl p-4 border border-dustyPink/80">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-darkCocoa/60 block">Total Pesanan</span>
+                    <b id="statTotalOrders" class="text-2xl font-extrabold text-darkCocoa mt-1 block">0</b>
+                </div>
+                <div class="bg-white/95 rounded-2xl p-4 border border-dustyPink/80">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800/80 block">Belum Lunas</span>
+                    <b id="statUnpaidOrders" class="text-2xl font-extrabold text-amber-700 mt-1 block">0</b>
+                </div>
+                <div class="bg-white/95 rounded-2xl p-4 border border-dustyPink/80">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800/80 block">Sudah Lunas</span>
+                    <b id="statPaidOrders" class="text-2xl font-extrabold text-emerald-700 mt-1 block">0</b>
+                </div>
+                <div class="bg-white/95 rounded-2xl p-4 border border-dustyPink/80">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-roseBrown block">Custom Surat</span>
+                    <b id="statCustomLetters" class="text-2xl font-extrabold text-roseBrown mt-1 block">0</b>
                 </div>
             </div>
 
-            <!-- 3 Versi Paket + Semua -->
-            <div class="flex flex-wrap items-center gap-2">
-                <button type="button" data-pkg-version="ALL"
-                    class="pkg-version-btn px-3.5 py-2 rounded-xl bg-roseBrown text-creamBg text-xs font-extrabold cursor-pointer">
-                    Semua Paket
-                </button>
-                <button type="button" data-pkg-version="A" id="btnPkgVersionA"
-                    class="pkg-version-btn px-3.5 py-2 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-darkCocoa text-xs font-bold cursor-pointer">
-                    Versi Paket A
-                </button>
-                <button type="button" data-pkg-version="B" id="btnPkgVersionB"
-                    class="pkg-version-btn px-3.5 py-2 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-darkCocoa text-xs font-bold cursor-pointer">
-                    Versi Paket B
-                </button>
-                <button type="button" data-pkg-version="C" id="btnPkgVersionC"
-                    class="pkg-version-btn px-3.5 py-2 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-darkCocoa text-xs font-bold cursor-pointer">
-                    Versi Paket C
-                </button>
-                <span id="dbActiveVersionInfo" class="ml-auto text-xs font-bold text-roseBrown bg-softBlush px-3 py-1 rounded-full border border-dustyPink/70">
-                    Menampilkan: Semua Paket (0 pembeli)
-                </span>
+            <!-- Filter & Pencarian -->
+            <div class="bg-white/95 rounded-2xl p-4 border border-dustyPink/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <input type="text" id="searchOrderInput" placeholder="Cari kode pesanan (TNF-...), pengirim, penerima, atau paket..."
+                    class="w-full sm:max-w-md px-4 py-2.5 rounded-xl bg-creamBg border border-dustyPink focus:bg-white focus:border-roseBrown outline-none text-xs sm:text-sm">
+
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-filter="ALL" class="filter-btn px-3.5 py-2 rounded-xl bg-roseBrown text-creamBg text-xs font-extrabold cursor-pointer">Semua</button>
+                    <button type="button" data-filter="UNPAID" class="filter-btn px-3.5 py-2 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-darkCocoa text-xs font-bold cursor-pointer">Belum Lunas</button>
+                    <button type="button" data-filter="PAID" class="filter-btn px-3.5 py-2 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-darkCocoa text-xs font-bold cursor-pointer">Sudah Lunas</button>
+                </div>
             </div>
 
-            <!-- Tabel / List Mirip Google Sheets -->
-            <div class="overflow-x-auto rounded-2xl border border-dustyPink">
-                <table class="sheet-table w-full text-left border-collapse text-xs">
-                    <thead class="bg-softBlush text-darkCocoa font-extrabold">
-                        <tr>
-                            <th class="py-2.5 px-3 text-center">No</th>
-                            <th class="py-2.5 px-3">Kode</th>
-                            <th class="py-2.5 px-3">Pengirim</th>
-                            <th class="py-2.5 px-3">Penerima</th>
-                            <th class="py-2.5 px-3">Kelas</th>
-                            <th class="py-2.5 px-3">IG Penerima</th>
-                            <th class="py-2.5 px-3">Paket</th>
-                            <th class="py-2.5 px-3">Surat</th>
-                            <th class="py-2.5 px-3">Bayar</th>
-                            <th class="py-2.5 px-3">Status</th>
-                            <th class="py-2.5 px-3 text-right">Total</th>
-                        </tr>
-                    </thead>
-                    <tbody id="databaseSheetBody" class="bg-white divide-y divide-softBlush">
-                        <!-- Baris dirender via JavaScript -->
-                    </tbody>
-                </table>
+            <!-- Daftar Pesanan -->
+            <div id="ordersListContainer" class="space-y-4">
+                <!-- Dirender via JavaScript -->
             </div>
-        </section>
+        </main>
 
-        <!-- Statistik Ringkas -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <div class="bg-white/95 rounded-2xl p-4 border border-dustyPink/80">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-darkCocoa/60 block">Total Pesanan</span>
-                <b id="statTotalOrders" class="text-2xl font-extrabold text-darkCocoa mt-1 block">0</b>
-            </div>
-            <div class="bg-white/95 rounded-2xl p-4 border border-dustyPink/80">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800/80 block">Belum Lunas</span>
-                <b id="statUnpaidOrders" class="text-2xl font-extrabold text-amber-700 mt-1 block">0</b>
-            </div>
-            <div class="bg-white/95 rounded-2xl p-4 border border-dustyPink/80">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800/80 block">Sudah Lunas</span>
-                <b id="statPaidOrders" class="text-2xl font-extrabold text-emerald-700 mt-1 block">0</b>
-            </div>
-            <div class="bg-white/95 rounded-2xl p-4 border border-dustyPink/80">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-roseBrown block">Custom Surat</span>
-                <b id="statCustomLetters" class="text-2xl font-extrabold text-roseBrown mt-1 block">0</b>
-            </div>
-        </div>
-
-        <!-- Filter & Pencarian -->
-        <div class="bg-white/95 rounded-2xl p-4 border border-dustyPink/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-            <input type="text" id="searchOrderInput" placeholder="Cari kode pesanan (TNF-...), pengirim, penerima, atau paket..."
-                class="w-full sm:max-w-md px-4 py-2.5 rounded-xl bg-creamBg border border-dustyPink focus:bg-white focus:border-roseBrown outline-none text-xs sm:text-sm">
-
-            <div class="flex flex-wrap gap-1.5">
-                <button type="button" data-filter="ALL" class="filter-btn px-3.5 py-2 rounded-xl bg-roseBrown text-creamBg text-xs font-extrabold cursor-pointer">Semua</button>
-                <button type="button" data-filter="UNPAID" class="filter-btn px-3.5 py-2 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-darkCocoa text-xs font-bold cursor-pointer">Belum Lunas</button>
-                <button type="button" data-filter="PAID" class="filter-btn px-3.5 py-2 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-darkCocoa text-xs font-bold cursor-pointer">Sudah Lunas</button>
-            </div>
-        </div>
-
-        <!-- Daftar Pesanan -->
-        <div id="ordersListContainer" class="space-y-4">
-            <!-- Dirender via JavaScript -->
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="w-full py-5 px-4 border-t border-dustyPink/60 bg-white/85 text-center text-xs text-darkCocoa/70">
-        <p><b>Tiger Netz Flowerfess • Moderator Panel</b> <span class="emoji-font">🌸</span></p>
-    </footer>
+        <!-- Footer -->
+        <footer class="w-full py-5 px-4 border-t border-dustyPink/60 bg-white/85 text-center text-xs text-darkCocoa/70">
+            <p><b>Tiger Netz Flowerfess • Moderator Panel</b> <span class="emoji-font">🌸</span></p>
+        </footer>
+    </div>
 
     <!-- ========================================================= -->
     <!-- MODAL 1: VERIFIKASI KONFIRMASI + PIN (HAPUS & LUNAS)      -->
@@ -288,28 +325,98 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- MODAL 3: PENGATURAN API & PIN MODERATOR                   -->
+    <!-- MODAL 3: PENGATURAN LENGKAP (API, PIN, QRIS, PAKET-PAKET) -->
     <!-- ========================================================= -->
     <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-darkCocoa/55 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-dustyPink shadow-2xl space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-lg font-bold text-darkCocoa">Pengaturan Moderator</h3>
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 border-2 border-dustyPink shadow-2xl space-y-5 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-softBlush pb-3">
+                <h3 class="text-lg sm:text-xl font-bold text-darkCocoa">Pengaturan Moderator</h3>
                 <button type="button" id="btnCloseSettingsModal" class="w-8 h-8 rounded-full bg-creamBg text-darkCocoa font-bold text-sm cursor-pointer">×</button>
             </div>
 
-            <div>
-                <label for="inputGasUrl" class="block text-xs font-bold text-darkCocoa mb-1">URL Web App Google Apps Script (/exec)</label>
-                <input type="url" id="inputGasUrl" placeholder="https://script.google.com/macros/s/.../exec"
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-creamBg border border-dustyPink text-xs">
+            <!-- Koneksi & WA -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                    <label for="inputGasUrl" class="block text-xs font-bold text-darkCocoa mb-1">URL Web App Google Apps Script (/exec)</label>
+                    <input type="url" id="inputGasUrl" placeholder="https://script.google.com/macros/s/.../exec"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-creamBg border border-dustyPink text-xs">
+                </div>
+                <div>
+                    <label for="inputPanitiaWa" class="block text-xs font-bold text-darkCocoa mb-1">Nomor WhatsApp Panitia (628...)</label>
+                    <input type="text" id="inputPanitiaWa" placeholder="6281234567890"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-creamBg border border-dustyPink text-xs font-mono">
+                </div>
             </div>
 
-            <div>
-                <label for="inputModPinSetting" class="block text-xs font-bold text-darkCocoa mb-1">PIN Konfirmasi Lunas &amp; Hapus</label>
-                <input type="password" id="inputModPinSetting" maxlength="10" placeholder="••••"
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-creamBg border border-dustyPink text-xs font-mono">
+            <!-- PIN Masuk & PIN Aksi -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                    <label for="inputLoginPinSetting" class="block text-xs font-bold text-darkCocoa mb-1">PIN Masuk Halaman Moderator</label>
+                    <input type="password" id="inputLoginPinSetting" maxlength="10" placeholder="••••"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-creamBg border border-dustyPink text-xs font-mono">
+                </div>
+                <div>
+                    <label for="inputModPinSetting" class="block text-xs font-bold text-darkCocoa mb-1">PIN Konfirmasi Lunas &amp; Hapus</label>
+                    <input type="password" id="inputModPinSetting" maxlength="10" placeholder="••••"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-creamBg border border-dustyPink text-xs font-mono">
+                </div>
             </div>
 
-            <div class="flex justify-end gap-2 pt-2">
+            <!-- Harga Add-On & COD -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <div>
+                    <label for="inputAddonPrice" class="block text-xs font-bold text-darkCocoa mb-1">Biaya Add-On Custom Surat (Rp)</label>
+                    <input type="number" id="inputAddonPrice" min="0" step="500"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-creamBg border border-dustyPink text-xs font-mono">
+                </div>
+                <div>
+                    <label for="inputCodDay" class="block text-xs font-bold text-darkCocoa mb-1">Hari Tenggat COD</label>
+                    <input type="text" id="inputCodDay" placeholder="Senin"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-creamBg border border-dustyPink text-xs">
+                </div>
+                <div>
+                    <label for="inputCodTime" class="block text-xs font-bold text-darkCocoa mb-1">Jam Tenggat COD</label>
+                    <input type="text" id="inputCodTime" placeholder="15:00"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-creamBg border border-dustyPink text-xs">
+                </div>
+            </div>
+
+            <!-- Pengaturan QRIS -->
+            <div class="bg-softBlush/60 rounded-2xl p-4 border border-dustyPink space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-roseBrown">Pengaturan Gambar QRIS</span>
+                    <label class="px-3 py-1.5 rounded-xl bg-white hover:bg-creamBg border border-dustyPink text-xs font-bold text-darkCocoa cursor-pointer">
+                        📷 Upload Gambar QRIS
+                        <input type="file" id="inputQrisFile" accept="image/*" class="hidden">
+                    </label>
+                </div>
+                <input type="text" id="inputQrisImageUrl" placeholder="Tempel URL gambar QRIS atau upload file gambar di samping"
+                    class="w-full px-3.5 py-2 rounded-xl bg-white border border-dustyPink text-xs">
+                <div id="qrisSettingPreviewBox" class="hidden flex items-center gap-3 bg-white p-2.5 rounded-xl border border-dustyPink/70">
+                    <img id="qrisSettingPreviewImg" src="" alt="Preview QRIS" class="w-16 h-16 object-contain rounded-lg border border-dustyPink/50">
+                    <span class="text-xs text-darkCocoa/75">Pratinjau QRIS aktif</span>
+                </div>
+            </div>
+
+            <!-- Pengaturan Paket-Paket -->
+            <div class="bg-creamBg rounded-2xl p-4 border border-dustyPink space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-roseBrown">Pengaturan Paket-Paket</span>
+                    <button type="button" id="btnAddPackageRow"
+                        class="px-3 py-1.5 rounded-xl bg-roseBrown hover:bg-roseBrownDark text-creamBg text-xs font-bold cursor-pointer">
+                        + Tambah Paket
+                    </button>
+                </div>
+                <div id="packagesEditorList" class="space-y-2.5">
+                    <!-- Editor paket dirender via JS -->
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2 border-t border-softBlush">
+                <button type="button" id="btnCancelSettingsModal"
+                    class="px-4 py-2.5 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-xs font-bold text-darkCocoa cursor-pointer">
+                    Batal
+                </button>
                 <button type="button" id="btnSaveSettingsModal"
                     class="px-5 py-2.5 rounded-xl bg-roseBrown hover:bg-roseBrownDark text-creamBg text-xs font-extrabold cursor-pointer">
                     Simpan Pengaturan
@@ -321,15 +428,51 @@
     <script>
         const COMPAT_ORDERS_KEYS = ["tnf_orders", "flowerfest_orders", "tiger_netz_flowerfess_orders_v1"];
         const COMPAT_SETTINGS_KEYS = ["tnf_settings", "flowerfest_settings", "tiger_netz_flowerfess_settings_v1"];
-        const DEFAULT_PIN = "9999";
+        const DEFAULT_LOGIN_PIN = "1234";
+        const DEFAULT_ACTION_PIN = "9999";
+
+        const DEFAULT_PACKAGES = [
+            {
+                id: "memori-manis",
+                emoji: "🌹",
+                name: "Memori Manis",
+                price: 15000,
+                tagline: "Perasaan yang selalu singgah",
+                contents: "Bunga mawar palsu, cokelat, dan gantungan kunci"
+            },
+            {
+                id: "binar-hangat",
+                emoji: "🌻",
+                name: "Binar Hangat",
+                price: 25000,
+                tagline: "Senyum yang diam-diam bikin hari terasa lebih ringan",
+                contents: "Bunga matahari palsu, cokelat premium, dan stiker lucu"
+            },
+            {
+                id: "jejak-rindu",
+                emoji: "🌷",
+                name: "Jejak Rindu",
+                price: 35000,
+                tagline: "Ungkapan tulus untuk dia yang selalu jadi alasan pulang",
+                contents: "Buket tulip & baby’s breath palsu, cokelat premium, dan gantungan akrilik"
+            }
+        ];
 
         let modState = {
             orders: [],
             filter: "ALL",
-            pkgVersion: "ALL", // 'ALL' | 'A' | 'B' | 'C'
+            pkgVersion: "ALL",
             search: "",
             gasWebAppUrl: "https://script.google.com/macros/s/AKfycbwlChthdbbFcFDTy6huR6AmI4IOwa2pp-PfaTYneWPmW_detUMVn5obuOSd-vWCDaE-/exec",
-            modPin: DEFAULT_PIN,
+            panitiaWa: "6281234567890",
+            loginPin: DEFAULT_LOGIN_PIN,
+            modPin: DEFAULT_ACTION_PIN,
+            addonLetterPrice: 1000,
+            codDay: "Senin",
+            codTime: "15:00",
+            qrisImageUrl: "",
+            packages: JSON.parse(JSON.stringify(DEFAULT_PACKAGES)),
+            draftPackages: [],
             pendingAction: null,
             activeLetterOrder: null
         };
@@ -371,129 +514,6 @@
             return String(pkgStr || "").replace(/^(\p{Extended_Pictographic}|\p{Emoji_Presentation})+\s*/u, "").trim() || "Paket";
         }
 
-        // Pemetaan 3 Versi Paket (A, B, C) berdasarkan urutan paket unik atau nama paket
-        function getDistinctPackageNames() {
-            const seen = [];
-            modState.orders.forEach(o => {
-                const clean = stripEmojiFromPackage(o.packageName);
-                if (clean && !seen.includes(clean)) seen.push(clean);
-            });
-            if (!seen.includes("Memori Manis")) seen.push("Memori Manis");
-            if (!seen.includes("Binar Hangat")) seen.push("Binar Hangat");
-            if (!seen.includes("Jejak Rindu")) seen.push("Jejak Rindu");
-            return seen;
-        }
-
-        function matchesPackageVersion(order, versionKey) {
-            if (!versionKey || versionKey === "ALL") return true;
-            const cleanName = stripEmojiFromPackage(order.packageName).toLowerCase();
-            const rawName = String(order.packageName || "").toLowerCase();
-
-            if (versionKey === "A" && (rawName.includes("paket a") || cleanName.includes("memori manis"))) return true;
-            if (versionKey === "B" && (rawName.includes("paket b") || cleanName.includes("binar hangat"))) return true;
-            if (versionKey === "C" && (rawName.includes("paket c") || cleanName.includes("jejak rindu"))) return true;
-
-            const distinct = getDistinctPackageNames();
-            const idx = distinct.findIndex(n => n.toLowerCase() === cleanName);
-            if (versionKey === "A" && idx === 0) return true;
-            if (versionKey === "B" && idx === 1) return true;
-            if (versionKey === "C" && idx === 2) return true;
-
-            return false;
-        }
-
-        function updatePackageVersionLabels() {
-            const distinct = getDistinctPackageNames();
-            const aName = distinct[0] || "Paket A";
-            const bName = distinct[1] || "Paket B";
-            const cName = distinct[2] || "Paket C";
-
-            document.getElementById("btnPkgVersionA").textContent = `Versi Paket A (${aName})`;
-            document.getElementById("btnPkgVersionB").textContent = `Versi Paket B (${bName})`;
-            document.getElementById("btnPkgVersionC").textContent = `Versi Paket C (${cName})`;
-        }
-
-        function renderDatabaseSheet() {
-            updatePackageVersionLabels();
-            const rows = modState.orders.filter(o => matchesPackageVersion(o, modState.pkgVersion));
-            const tbody = document.getElementById("databaseSheetBody");
-            tbody.innerHTML = "";
-
-            const versionLabelMap = {
-                ALL: "Semua Paket",
-                A: `Versi Paket A (${document.getElementById("btnPkgVersionA").textContent.replace(/^Versi Paket A\s*\(|\)$/g, "")})`,
-                B: `Versi Paket B (${document.getElementById("btnPkgVersionB").textContent.replace(/^Versi Paket B\s*\(|\)$/g, "")})`,
-                C: `Versi Paket C (${document.getElementById("btnPkgVersionC").textContent.replace(/^Versi Paket C\s*\(|\)$/g, "")})`
-            };
-            document.getElementById("dbActiveVersionInfo").textContent =
-                `Menampilkan: ${versionLabelMap[modState.pkgVersion] || "Semua Paket"} (${rows.length} pembeli)`;
-
-            if (rows.length === 0) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="11" class="py-8 px-4 text-center text-darkCocoa/60">
-                            Belum ada data pembeli pada versi paket ini.
-                        </td>
-                    </tr>
-                `;
-                return;
-            }
-
-            rows.forEach((o, i) => {
-                const paid = isOrderPaid(o);
-                const custom = isCustomLetterOrder(o);
-                const tr = document.createElement("tr");
-                tr.className = "hover:bg-softBlush/40 transition";
-                tr.innerHTML = `
-                    <td class="py-2 px-3 text-center font-mono text-darkCocoa/65">${i + 1}</td>
-                    <td class="py-2 px-3 font-mono font-bold text-roseBrown">${o.orderId}</td>
-                    <td class="py-2 px-3 font-semibold">${o.senderName}</td>
-                    <td class="py-2 px-3 font-bold">${o.recipientName}</td>
-                    <td class="py-2 px-3">${o.recipientClass}</td>
-                    <td class="py-2 px-3">${o.recipientIg}</td>
-                    <td class="py-2 px-3 font-semibold">${o.packageName}</td>
-                    <td class="py-2 px-3">${custom ? "Custom" : "Standar"}</td>
-                    <td class="py-2 px-3">${o.paymentMethod}</td>
-                    <td class="py-2 px-3 font-bold ${paid ? "text-emerald-700" : "text-amber-700"}">${paid ? "LUNAS" : "BELUM LUNAS"}</td>
-                    <td class="py-2 px-3 text-right font-bold">${formatRupiah(o.totalPrice)}</td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        function exportDatabaseCsv() {
-            const rows = modState.orders.filter(o => matchesPackageVersion(o, modState.pkgVersion));
-            const headers = ["No", "Kode Pesanan", "Pengirim", "Penerima", "Kelas", "IG Penerima", "Paket", "Jenis Surat", "Metode Bayar", "Status Bayar", "Total"];
-            const lines = [headers.join(",")];
-            rows.forEach((o, idx) => {
-                const vals = [
-                    idx + 1,
-                    o.orderId,
-                    o.senderName,
-                    o.recipientName,
-                    o.recipientClass,
-                    o.recipientIg,
-                    o.packageName,
-                    isCustomLetterOrder(o) ? "Custom" : "Standar",
-                    o.paymentMethod,
-                    isOrderPaid(o) ? "LUNAS" : "BELUM LUNAS",
-                    o.totalPrice
-                ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`);
-                lines.push(vals.join(","));
-            });
-
-            const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = `database_flowerfess_paket_${modState.pkgVersion.toLowerCase()}.csv`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(url), 2000);
-            showToast("Database CSV berhasil diunduh!", "📥");
-        }
-
         function loadModConfig() {
             for (const k of COMPAT_SETTINGS_KEYS) {
                 try {
@@ -501,8 +521,15 @@
                     if (raw) {
                         const parsed = JSON.parse(raw);
                         if (parsed && typeof parsed === "object") {
-                            if (parsed.gasWebAppUrl) modState.gasWebAppUrl = parsed.gasWebAppUrl;
-                            if (parsed.modPin) modState.modPin = String(parsed.modPin);
+                            modState = {
+                                ...modState,
+                                ...parsed,
+                                loginPin: parsed.loginPin ? String(parsed.loginPin) : DEFAULT_LOGIN_PIN,
+                                modPin: parsed.modPin ? String(parsed.modPin) : DEFAULT_ACTION_PIN,
+                                packages: Array.isArray(parsed.packages) && parsed.packages.length > 0
+                                    ? parsed.packages
+                                    : modState.packages
+                            };
                             break;
                         }
                     }
@@ -513,6 +540,26 @@
             if (apiParam && apiParam.trim()) {
                 modState.gasWebAppUrl = apiParam.trim();
             }
+        }
+
+        function persistModConfig() {
+            const payload = {
+                gasWebAppUrl: modState.gasWebAppUrl,
+                panitiaWa: modState.panitiaWa,
+                loginPin: modState.loginPin,
+                modPin: modState.modPin,
+                addonLetterPrice: modState.addonLetterPrice,
+                codDay: modState.codDay,
+                codTime: modState.codTime,
+                qrisImageUrl: modState.qrisImageUrl,
+                packages: modState.packages
+            };
+            COMPAT_SETTINGS_KEYS.forEach(k => {
+                try {
+                    const prev = JSON.parse(localStorage.getItem(k) || "{}");
+                    localStorage.setItem(k, JSON.stringify({ ...prev, ...payload }));
+                } catch (e) {}
+            });
         }
 
         function saveLocalOrders(list) {
@@ -601,7 +648,133 @@
         }
 
         // =========================================================
-        // RENDER GAMBAR PNG PERSIS SEPERTI KARTU PEMBELI
+        // DATABASE 3 VERSI PAKET (A, B, C)
+        // =========================================================
+        function getDistinctPackageNames() {
+            const seen = [];
+            (modState.packages || []).forEach(p => {
+                const clean = stripEmojiFromPackage(p.name);
+                if (clean && !seen.includes(clean)) seen.push(clean);
+            });
+            modState.orders.forEach(o => {
+                const clean = stripEmojiFromPackage(o.packageName);
+                if (clean && !seen.includes(clean)) seen.push(clean);
+            });
+            return seen;
+        }
+
+        function matchesPackageVersion(order, versionKey) {
+            if (!versionKey || versionKey === "ALL") return true;
+            const cleanName = stripEmojiFromPackage(order.packageName).toLowerCase();
+            const rawName = String(order.packageName || "").toLowerCase();
+
+            if (versionKey === "A" && (rawName.includes("paket a") || cleanName.includes("memori manis"))) return true;
+            if (versionKey === "B" && (rawName.includes("paket b") || cleanName.includes("binar hangat"))) return true;
+            if (versionKey === "C" && (rawName.includes("paket c") || cleanName.includes("jejak rindu"))) return true;
+
+            const distinct = getDistinctPackageNames();
+            const idx = distinct.findIndex(n => n.toLowerCase() === cleanName);
+            if (versionKey === "A" && idx === 0) return true;
+            if (versionKey === "B" && idx === 1) return true;
+            if (versionKey === "C" && idx === 2) return true;
+
+            return false;
+        }
+
+        function updatePackageVersionLabels() {
+            const distinct = getDistinctPackageNames();
+            const aName = distinct[0] || "Paket A";
+            const bName = distinct[1] || "Paket B";
+            const cName = distinct[2] || "Paket C";
+
+            document.getElementById("btnPkgVersionA").textContent = `Versi Paket A (${aName})`;
+            document.getElementById("btnPkgVersionB").textContent = `Versi Paket B (${bName})`;
+            document.getElementById("btnPkgVersionC").textContent = `Versi Paket C (${cName})`;
+        }
+
+        function renderDatabaseSheet() {
+            updatePackageVersionLabels();
+            const rows = modState.orders.filter(o => matchesPackageVersion(o, modState.pkgVersion));
+            const tbody = document.getElementById("databaseSheetBody");
+            tbody.innerHTML = "";
+
+            const versionLabelMap = {
+                ALL: "Semua Paket",
+                A: document.getElementById("btnPkgVersionA").textContent,
+                B: document.getElementById("btnPkgVersionB").textContent,
+                C: document.getElementById("btnPkgVersionC").textContent
+            };
+            document.getElementById("dbActiveVersionInfo").textContent =
+                `Menampilkan: ${versionLabelMap[modState.pkgVersion] || "Semua Paket"} (${rows.length} pembeli)`;
+
+            if (rows.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="11" class="py-8 px-4 text-center text-darkCocoa/60">
+                            Belum ada data pembeli pada versi paket ini.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            rows.forEach((o, i) => {
+                const paid = isOrderPaid(o);
+                const custom = isCustomLetterOrder(o);
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-softBlush/40 transition";
+                tr.innerHTML = `
+                    <td class="py-2 px-3 text-center font-mono text-darkCocoa/65">${i + 1}</td>
+                    <td class="py-2 px-3 font-mono font-bold text-roseBrown">${o.orderId}</td>
+                    <td class="py-2 px-3 font-semibold">${o.senderName}</td>
+                    <td class="py-2 px-3 font-bold">${o.recipientName}</td>
+                    <td class="py-2 px-3">${o.recipientClass}</td>
+                    <td class="py-2 px-3">${o.recipientIg}</td>
+                    <td class="py-2 px-3 font-semibold">${o.packageName}</td>
+                    <td class="py-2 px-3">${custom ? "Custom" : "Standar"}</td>
+                    <td class="py-2 px-3">${o.paymentMethod}</td>
+                    <td class="py-2 px-3 font-bold ${paid ? "text-emerald-700" : "text-amber-700"}">${paid ? "LUNAS" : "BELUM LUNAS"}</td>
+                    <td class="py-2 px-3 text-right font-bold">${formatRupiah(o.totalPrice)}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function exportDatabaseCsv() {
+            const rows = modState.orders.filter(o => matchesPackageVersion(o, modState.pkgVersion));
+            const headers = ["No", "Kode Pesanan", "Pengirim", "Penerima", "Kelas", "IG Penerima", "Paket", "Jenis Surat", "Metode Bayar", "Status Bayar", "Total"];
+            const lines = [headers.join(",")];
+            rows.forEach((o, idx) => {
+                const vals = [
+                    idx + 1,
+                    o.orderId,
+                    o.senderName,
+                    o.recipientName,
+                    o.recipientClass,
+                    o.recipientIg,
+                    o.packageName,
+                    isCustomLetterOrder(o) ? "Custom" : "Standar",
+                    o.paymentMethod,
+                    isOrderPaid(o) ? "LUNAS" : "BELUM LUNAS",
+                    o.totalPrice
+                ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`);
+                lines.push(vals.join(","));
+            });
+
+            const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `database_flowerfess_paket_${modState.pkgVersion.toLowerCase()}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 2000);
+            showToast("Database CSV berhasil diunduh!", "📥");
+        }
+
+        // =========================================================
+        // RENDER GAMBAR PNG SURAT (SAMA DENGAN PEMBELI)
         // =========================================================
         function wrapTextCanvas(ctx, text, maxWidth) {
             const paras = String(text || "").split("\n");
@@ -912,7 +1085,7 @@
 
         async function executeVerifiedPinAction() {
             const enteredPin = String(document.getElementById("inputActionPin").value || "").trim();
-            const expectedPin = String(modState.modPin || DEFAULT_PIN).trim();
+            const expectedPin = String(modState.modPin || DEFAULT_ACTION_PIN).trim();
 
             if (enteredPin !== expectedPin) {
                 document.getElementById("errActionPin").classList.remove("hidden");
@@ -972,6 +1145,96 @@
                     } catch (e) {}
                 }
             }
+        }
+
+        // =========================================================
+        // EDITOR PAKET & QRIS DI MODAL PENGATURAN
+        // =========================================================
+        function renderPackagesEditor() {
+            const box = document.getElementById("packagesEditorList");
+            box.innerHTML = "";
+
+            modState.draftPackages.forEach((pkg, idx) => {
+                const row = document.createElement("div");
+                row.className = "bg-white p-3 rounded-xl border border-dustyPink/80 space-y-2";
+                row.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-roseBrown">Paket ${idx + 1}</span>
+                        ${modState.draftPackages.length > 1
+                            ? `<button type="button" data-rm-pkg="${idx}" class="btn-rm-pkg text-xs font-bold text-rose-600 hover:underline cursor-pointer">Hapus Paket</button>`
+                            : ""}
+                    </div>
+                    <div class="grid grid-cols-3 sm:grid-cols-12 gap-2">
+                        <input type="text" value="${pkg.emoji || "🌹"}" data-idx="${idx}" data-field="emoji" placeholder="Emoji"
+                            class="pkg-input sm:col-span-2 px-2.5 py-1.5 rounded-lg bg-creamBg border border-dustyPink text-xs text-center emoji-font">
+                        <input type="text" value="${pkg.name || ""}" data-idx="${idx}" data-field="name" placeholder="Nama Paket"
+                            class="pkg-input sm:col-span-6 px-2.5 py-1.5 rounded-lg bg-creamBg border border-dustyPink text-xs font-semibold">
+                        <input type="number" value="${pkg.price || 0}" data-idx="${idx}" data-field="price" min="0" step="500" placeholder="Harga"
+                            class="pkg-input sm:col-span-4 px-2.5 py-1.5 rounded-lg bg-creamBg border border-dustyPink text-xs font-mono">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input type="text" value="${pkg.tagline || ""}" data-idx="${idx}" data-field="tagline" placeholder="Tagline / deskripsi singkat"
+                            class="pkg-input px-2.5 py-1.5 rounded-lg bg-creamBg border border-dustyPink text-xs">
+                        <input type="text" value="${pkg.contents || ""}" data-idx="${idx}" data-field="contents" placeholder="Isi paket"
+                            class="pkg-input px-2.5 py-1.5 rounded-lg bg-creamBg border border-dustyPink text-xs">
+                    </div>
+                `;
+                box.appendChild(row);
+            });
+
+            box.querySelectorAll(".pkg-input").forEach(inp => {
+                inp.addEventListener("input", (e) => {
+                    const i = Number(e.target.dataset.idx);
+                    const f = e.target.dataset.field;
+                    if (!modState.draftPackages[i]) return;
+                    if (f === "price") {
+                        modState.draftPackages[i][f] = Number(e.target.value || 0);
+                    } else if (f === "name") {
+                        modState.draftPackages[i][f] = e.target.value;
+                        modState.draftPackages[i].id = e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "-") || `paket-${i + 1}`;
+                    } else {
+                        modState.draftPackages[i][f] = e.target.value;
+                    }
+                });
+            });
+
+            box.querySelectorAll(".btn-rm-pkg").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const i = Number(btn.dataset.rmPkg);
+                    modState.draftPackages.splice(i, 1);
+                    renderPackagesEditor();
+                });
+            });
+        }
+
+        function updateQrisSettingPreview() {
+            const url = String(document.getElementById("inputQrisImageUrl").value || "").trim();
+            const box = document.getElementById("qrisSettingPreviewBox");
+            const img = document.getElementById("qrisSettingPreviewImg");
+            if (url) {
+                img.src = url;
+                box.classList.remove("hidden");
+            } else {
+                img.src = "";
+                box.classList.add("hidden");
+            }
+        }
+
+        function openSettingsModal() {
+            document.getElementById("inputGasUrl").value = modState.gasWebAppUrl || "";
+            document.getElementById("inputPanitiaWa").value = modState.panitiaWa || "";
+            document.getElementById("inputLoginPinSetting").value = modState.loginPin || DEFAULT_LOGIN_PIN;
+            document.getElementById("inputModPinSetting").value = modState.modPin || DEFAULT_ACTION_PIN;
+            document.getElementById("inputAddonPrice").value = Number(modState.addonLetterPrice ?? 1000);
+            document.getElementById("inputCodDay").value = modState.codDay || "Senin";
+            document.getElementById("inputCodTime").value = modState.codTime || "15:00";
+            document.getElementById("inputQrisImageUrl").value = modState.qrisImageUrl || "";
+            updateQrisSettingPreview();
+
+            modState.draftPackages = JSON.parse(JSON.stringify(modState.packages || DEFAULT_PACKAGES));
+            renderPackagesEditor();
+
+            document.getElementById("settingsModal").classList.remove("hidden");
         }
 
         // =========================================================
@@ -1091,14 +1354,35 @@
         // =========================================================
         document.addEventListener("DOMContentLoaded", () => {
             loadModConfig();
-            loadAllOrders();
+
+            const unlockWorkspace = () => {
+                document.getElementById("loginGateSection").classList.add("hidden");
+                document.getElementById("moderatorWorkspace").classList.remove("hidden");
+                loadAllOrders();
+            };
+
+            // Login PIN (default 1234)
+            const submitLogin = () => {
+                const entered = String(document.getElementById("inputLoginPin").value || "").trim();
+                const expected = String(modState.loginPin || DEFAULT_LOGIN_PIN).trim();
+                if (entered === expected) {
+                    document.getElementById("errLoginPin").classList.add("hidden");
+                    unlockWorkspace();
+                } else {
+                    document.getElementById("errLoginPin").classList.remove("hidden");
+                }
+            };
+            document.getElementById("btnSubmitLoginPin").addEventListener("click", submitLogin);
+            document.getElementById("inputLoginPin").addEventListener("keydown", (e) => {
+                if (e.key === "Enter") submitLogin();
+            });
 
             document.getElementById("btnRefreshData").addEventListener("click", () => {
                 loadAllOrders();
                 showToast("Data pesanan diperbarui", "🔄");
             });
 
-            // Toggle Database Flowerfess (sebelum Pengaturan)
+            // Database Flowerfess (sebelum Pengaturan)
             const dbSection = document.getElementById("databaseFlowerfessSection");
             document.getElementById("btnOpenDatabaseSection").addEventListener("click", () => {
                 dbSection.classList.toggle("hidden");
@@ -1140,6 +1424,7 @@
                 });
             });
 
+            // Modal PIN (Lunas & Hapus)
             document.getElementById("btnClosePinModal").addEventListener("click", () => {
                 document.getElementById("pinActionModal").classList.add("hidden");
             });
@@ -1151,6 +1436,7 @@
                 if (e.key === "Enter") executeVerifiedPinAction();
             });
 
+            // Modal Surat
             const closeLetter = () => document.getElementById("letterPreviewModal").classList.add("hidden");
             document.getElementById("btnCloseLetterModal").addEventListener("click", closeLetter);
             document.getElementById("btnCloseLetterModalFooter").addEventListener("click", closeLetter);
@@ -1158,30 +1444,56 @@
                 if (modState.activeLetterOrder) triggerDownloadPng(modState.activeLetterOrder);
             });
 
-            document.getElementById("btnOpenSettingsModal").addEventListener("click", () => {
-                document.getElementById("inputGasUrl").value = modState.gasWebAppUrl || "";
-                document.getElementById("inputModPinSetting").value = modState.modPin || DEFAULT_PIN;
-                document.getElementById("settingsModal").classList.remove("hidden");
-            });
+            // Modal Pengaturan Lengkap
+            document.getElementById("btnOpenSettingsModal").addEventListener("click", openSettingsModal);
             document.getElementById("btnCloseSettingsModal").addEventListener("click", () => {
                 document.getElementById("settingsModal").classList.add("hidden");
             });
+            document.getElementById("btnCancelSettingsModal").addEventListener("click", () => {
+                document.getElementById("settingsModal").classList.add("hidden");
+            });
+            document.getElementById("btnAddPackageRow").addEventListener("click", () => {
+                modState.draftPackages.push({
+                    id: `paket-${Date.now()}`,
+                    emoji: "🌸",
+                    name: "Paket Baru",
+                    price: 20000,
+                    tagline: "",
+                    contents: ""
+                });
+                renderPackagesEditor();
+            });
+            document.getElementById("inputQrisImageUrl").addEventListener("input", updateQrisSettingPreview);
+            document.getElementById("inputQrisFile").addEventListener("change", (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    document.getElementById("inputQrisImageUrl").value = ev.target.result;
+                    updateQrisSettingPreview();
+                };
+                reader.readAsDataURL(file);
+            });
+
             document.getElementById("btnSaveSettingsModal").addEventListener("click", () => {
                 modState.gasWebAppUrl = document.getElementById("inputGasUrl").value.trim();
-                modState.modPin = document.getElementById("inputModPinSetting").value.trim() || DEFAULT_PIN;
-                COMPAT_SETTINGS_KEYS.forEach(k => {
-                    try {
-                        const prev = JSON.parse(localStorage.getItem(k) || "{}");
-                        localStorage.setItem(k, JSON.stringify({
-                            ...prev,
-                            gasWebAppUrl: modState.gasWebAppUrl,
-                            modPin: modState.modPin
-                        }));
-                    } catch (e) {}
-                });
+                modState.panitiaWa = document.getElementById("inputPanitiaWa").value.trim() || "6281234567890";
+                modState.loginPin = document.getElementById("inputLoginPinSetting").value.trim() || DEFAULT_LOGIN_PIN;
+                modState.modPin = document.getElementById("inputModPinSetting").value.trim() || DEFAULT_ACTION_PIN;
+                modState.addonLetterPrice = Math.max(0, Number(document.getElementById("inputAddonPrice").value || 0));
+                modState.codDay = document.getElementById("inputCodDay").value.trim() || "Senin";
+                modState.codTime = document.getElementById("inputCodTime").value.trim() || "15:00";
+                modState.qrisImageUrl = document.getElementById("inputQrisImageUrl").value.trim();
+                modState.packages = modState.draftPackages.filter(p => String(p.name || "").trim());
+                if (modState.packages.length === 0) {
+                    modState.packages = JSON.parse(JSON.stringify(DEFAULT_PACKAGES));
+                }
+
+                persistModConfig();
                 document.getElementById("settingsModal").classList.add("hidden");
+                renderDatabaseSheet();
                 loadAllOrders();
-                showToast("Pengaturan moderator disimpan!", "✅");
+                showToast("Semua pengaturan moderator disimpan!", "✅");
             });
         });
     </script>
