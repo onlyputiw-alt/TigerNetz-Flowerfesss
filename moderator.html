@@ -454,6 +454,126 @@
             );
         }
 
+        function getStandardLabelData(ord) {
+            const orderedPkgs = getOrderedPackages();
+            const pkgName = String(ord.packageName || "").trim();
+            const matchedPkg = orderedPkgs.find(p =>
+                p.name.toLowerCase() === pkgName.toLowerCase() ||
+                p.name.toLowerCase().includes(pkgName.toLowerCase()) ||
+                pkgName.toLowerCase().includes(p.name.toLowerCase())
+            );
+            const emoji = ord.packageEmoji || (matchedPkg ? matchedPkg.emoji : "💐");
+            const recipientName = ord.recipientName || "-";
+            const recipientClass = ord.recipientClass ? `(${ord.recipientClass})` : "";
+            const isSecret = Boolean(
+                ord.isAnonymous ||
+                String(ord.senderMode || "").toLowerCase().includes("secret") ||
+                String(ord.senderMode || "").toLowerCase().includes("anon")
+            );
+            const senderDisplay = isSecret ? "Secret Admirer" : (ord.senderName || "-");
+
+            return {
+                emoji,
+                recipientLine: `${recipientName} ${recipientClass}`.trim(),
+                senderDisplay,
+                packageDisplay: pkgName || (matchedPkg ? matchedPkg.name : "-")
+            };
+        }
+
+        function renderStandardLabelHtml(ord) {
+            const d = getStandardLabelData(ord);
+            return `
+                <div class="rounded-2xl border-2 border-[#E5C3C6]/80 bg-[#FBF7F2] p-4 sm:p-5 text-[#3B282A] space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-display italic text-lg sm:text-xl text-[#9E5A63]">Tiger Netz Flowerfess</span>
+                        <span class="text-xl emoji-font">${d.emoji}</span>
+                    </div>
+                    <div class="rounded-xl bg-[#F7ECE8]/75 border border-[#E5C3C6]/60 px-4 py-3 space-y-2.5 text-xs sm:text-sm">
+                        <div class="flex items-baseline justify-between gap-3 border-b border-[#E5C3C6]/60 pb-2">
+                            <span class="text-[#7F444C]/80 shrink-0">Kepada:</span>
+                            <span class="font-bold text-[#9E5A63] text-right">${d.recipientLine}</span>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <span class="text-[#7F444C]/80 shrink-0">Dari:</span>
+                            <span class="font-extrabold text-[#3B282A] text-right">${d.senderDisplay}</span>
+                        </div>
+                        <div class="text-right font-bold text-[#3B282A] pt-1">
+                            ${d.packageDisplay}
+                        </div>
+                    </div>
+                    <div class="text-center font-display italic text-xs text-[#9E5A63]/80">
+                        Specially delivered with warmth <span class="emoji-font">✨</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function buildStandardLetterCanvasDataUrl(ord) {
+            const d = getStandardLabelData(ord);
+            const canvas = document.createElement("canvas");
+            canvas.width = 760;
+            canvas.height = 500;
+            const ctx = canvas.getContext("2d");
+
+            ctx.fillStyle = "#FBF7F2";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.strokeStyle = "#E5C3C6";
+            ctx.lineWidth = 6;
+            ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+
+            ctx.fillStyle = "#9E5A63";
+            ctx.font = "italic bold 32px Georgia, serif";
+            ctx.fillText("Tiger Netz Flowerfess", 64, 92);
+
+            ctx.font = "34px serif";
+            ctx.fillText(d.emoji, canvas.width - 104, 94);
+
+            ctx.fillStyle = "#F7ECE8";
+            ctx.fillRect(64, 126, canvas.width - 128, 224);
+            ctx.strokeStyle = "#E5C3C6";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(64, 126, canvas.width - 128, 224);
+
+            ctx.fillStyle = "#7F444C";
+            ctx.font = "22px sans-serif";
+            ctx.textAlign = "left";
+            ctx.fillText("Kepada:", 92, 178);
+
+            ctx.fillStyle = "#9E5A63";
+            ctx.font = "bold 24px sans-serif";
+            ctx.textAlign = "right";
+            ctx.fillText(d.recipientLine, canvas.width - 92, 178);
+
+            ctx.strokeStyle = "#E5C3C6";
+            ctx.beginPath();
+            ctx.moveTo(92, 202);
+            ctx.lineTo(canvas.width - 92, 202);
+            ctx.stroke();
+
+            ctx.fillStyle = "#7F444C";
+            ctx.font = "22px sans-serif";
+            ctx.textAlign = "left";
+            ctx.fillText("Dari:", 92, 248);
+
+            ctx.fillStyle = "#3B282A";
+            ctx.font = "bold 24px sans-serif";
+            ctx.textAlign = "right";
+            ctx.fillText(d.senderDisplay, canvas.width - 92, 248);
+
+            ctx.fillStyle = "#3B282A";
+            ctx.font = "bold 22px sans-serif";
+            ctx.textAlign = "right";
+            ctx.fillText(d.packageDisplay, canvas.width - 92, 316);
+
+            ctx.fillStyle = "#9E5A63";
+            ctx.font = "italic 20px Georgia, serif";
+            ctx.textAlign = "center";
+            ctx.fillText("Specially delivered with warmth ✨", canvas.width / 2, 418);
+
+            return canvas.toDataURL("image/png");
+        }
+
         function getLetterDetailsForOrder(ord) {
             const custom = isOrderCustomLetter(ord);
             if (custom) {
@@ -475,70 +595,15 @@
                     ord.defaultLetterImage ||
                     modState.defaultLetterImage ||
                     ""
-                ),
-                theme: ord.paperTheme || ord.letterTheme || modState.defaultLetterTheme || "Standar Panitia",
-                font: ord.fontStyle || ord.letterFont || modState.defaultLetterFont || "Playfair Display",
-                title: ord.letterTitle || modState.defaultLetterTitle || "Surat Standar Flowerfess",
-                message: ord.letterMessage || modState.defaultLetterMessage || "Pesan standar dari pengaturan panitia."
+                )
             };
-        }
-
-        function buildStandardLetterCanvasDataUrl(ord, letterInfo) {
-            const canvas = document.createElement("canvas");
-            canvas.width = 900;
-            canvas.height = 600;
-            const ctx = canvas.getContext("2d");
-
-            ctx.fillStyle = "#FBF7F2";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.strokeStyle = "#E5C3C6";
-            ctx.lineWidth = 8;
-            ctx.strokeRect(32, 32, canvas.width - 64, canvas.height - 64);
-
-            ctx.fillStyle = "#9E5A63";
-            ctx.font = "bold 22px sans-serif";
-            ctx.fillText(`TIGER NETZ FLOWERFESS • ${ord.orderId || "-"}`, 68, 86);
-
-            ctx.fillStyle = "#3B282A";
-            ctx.font = "bold 34px serif";
-            ctx.fillText(String(letterInfo.title || "Surat Flowerfess").slice(0, 46), 68, 145);
-
-            ctx.font = "20px sans-serif";
-            ctx.fillStyle = "#7F444C";
-            ctx.fillText(`Kepada: ${ord.recipientName || "-"} (${ord.recipientClass || "-"}) • Dari: ${ord.senderName || "-"}`, 68, 192);
-
-            ctx.fillStyle = "#3B282A";
-            ctx.font = "24px sans-serif";
-            const words = String(letterInfo.message || "").split(/\s+/);
-            let line = "";
-            let y = 255;
-            for (const w of words) {
-                const testLine = line ? `${line} ${w}` : w;
-                if (ctx.measureText(testLine).width > canvas.width - 136) {
-                    ctx.fillText(line, 68, y);
-                    line = w;
-                    y += 36;
-                    if (y > 490) break;
-                } else {
-                    line = testLine;
-                }
-            }
-            if (line && y <= 500) {
-                ctx.fillText(line, 68, y);
-            }
-
-            ctx.fillStyle = "#9E5A63";
-            ctx.font = "18px sans-serif";
-            ctx.fillText(`Tema: ${letterInfo.theme} • Font: ${letterInfo.font}`, 68, 540);
-
-            return canvas.toDataURL("image/png");
         }
 
         function getCustomCardImageSrc(ord) {
             const info = getLetterDetailsForOrder(ord);
             if (info.imageSrc) return info.imageSrc;
-            return buildStandardLetterCanvasDataUrl(ord, info);
+            if (!info.isCustom) return buildStandardLetterCanvasDataUrl(ord);
+            return "";
         }
 
         async function downloadCustomLetterPhoto(ord) {
@@ -981,11 +1046,26 @@
                     : `<p class="text-darkCocoa/70 bg-creamBg p-4 rounded-xl">Tidak ada foto bukti QRIS tersimpan pada pesanan ini.</p>`;
             } else {
                 const info = getLetterDetailsForOrder(ord);
-                titleEl.textContent = `${info.isCustom ? "Desain Surat Custom" : "Surat Standar Panitia"} • ${ord.orderId}`;
+                titleEl.textContent = `${info.isCustom ? "Desain Surat Custom" : "Pratinjau Label Standar"} • ${ord.orderId}`;
                 const cardImg = getCustomCardImageSrc(ord);
                 const paid = isOrderPaid(ord);
+
+                const previewBlock = info.isCustom
+                    ? (cardImg
+                        ? `<img src="${cardImg}" alt="Surat" class="w-full max-h-96 object-contain rounded-2xl border border-dustyPink bg-creamBg">`
+                        : `<p class="text-darkCocoa/70 bg-creamBg p-4 rounded-xl">Belum ada foto surat pada pesanan ini.</p>`)
+                    : renderStandardLabelHtml(ord);
+
+                const customMetaBlock = info.isCustom
+                    ? `<div class="bg-creamBg p-3.5 rounded-xl border border-dustyPink space-y-1 text-xs">
+                            <p><b>Tema:</b> ${info.theme} • <b>Font:</b> ${info.font}</p>
+                            <p><b>Judul:</b> ${info.title}</p>
+                            <p><b>Isi Pesan:</b> ${info.message}</p>
+                       </div>`
+                    : "";
+
                 bodyEl.innerHTML = `
-                    ${cardImg ? `<img src="${cardImg}" alt="Surat" class="w-full max-h-96 object-contain rounded-2xl border border-dustyPink bg-creamBg">` : `<p class="text-darkCocoa/70 bg-creamBg p-4 rounded-xl">Belum ada foto surat pada pesanan ini.</p>`}
+                    ${previewBlock}
                     <div class="flex flex-wrap items-center justify-between gap-2 bg-softBlush/60 px-3.5 py-2.5 rounded-xl border border-dustyPink/80">
                         <span class="text-xs font-bold ${paid ? "text-emerald-800" : "text-amber-800"}">
                             ${paid ? "✅ Status Lunas — Foto surat bisa didownload ke galeri" : "⏳ Belum Lunas — Konfirmasi lunas dulu untuk download"}
@@ -997,12 +1077,7 @@
                             ⬇ Download ke Galeri
                         </button>
                     </div>
-                    <div class="bg-creamBg p-3.5 rounded-xl border border-dustyPink space-y-1 text-xs">
-                        <p><b>Tipe:</b> ${info.isCustom ? "Custom (Add-On)" : "Standar (Settingan Panitia)"}</p>
-                        <p><b>Tema:</b> ${info.theme} • <b>Font:</b> ${info.font}</p>
-                        <p><b>Judul:</b> ${info.title}</p>
-                        <p><b>Isi Pesan:</b> ${info.message}</p>
-                    </div>
+                    ${customMetaBlock}
                 `;
 
                 const dlBtn = document.getElementById("btnDownloadCustomCard");
