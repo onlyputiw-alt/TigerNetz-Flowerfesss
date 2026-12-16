@@ -189,7 +189,9 @@
                             <tr>
                                 <th class="py-2.5 px-3 text-center">No</th>
                                 <th class="py-2.5 px-3">Kode</th>
+                                <th class="py-2.5 px-3">Email Pengirim</th>
                                 <th class="py-2.5 px-3">Pengirim</th>
+                                <th class="py-2.5 px-3">Kontak Pengirim (HP/IG)</th>
                                 <th class="py-2.5 px-3">Penerima</th>
                                 <th class="py-2.5 px-3">Kelas</th>
                                 <th class="py-2.5 px-3">IG Penerima</th>
@@ -229,7 +231,7 @@
 
             <!-- Filter & Pencarian -->
             <div class="bg-white/95 rounded-2xl p-4 border border-dustyPink/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                <input type="text" id="searchOrderInput" placeholder="Cari kode pesanan (TNF-...), pengirim, penerima, atau paket..."
+                <input type="text" id="searchOrderInput" placeholder="Cari kode pesanan, email pengirim, pengirim, penerima, atau paket..."
                     class="w-full sm:max-w-md px-4 py-2.5 rounded-xl bg-creamBg border border-dustyPink focus:bg-white focus:border-roseBrown outline-none text-xs sm:text-sm">
 
                 <div class="flex flex-wrap gap-1.5">
@@ -324,6 +326,41 @@
                     class="px-5 py-2.5 rounded-xl bg-roseBrown hover:bg-roseBrownDark text-creamBg text-xs font-extrabold transition cursor-pointer disabled:bg-stone-300 disabled:text-stone-600 disabled:cursor-not-allowed">
                     ⬇️ Download Surat (PNG)
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 2B: PRATINJAU BUKTI PEMBAYARAN QRIS (KHUSUS QRIS)   -->
+    <!-- ========================================================= -->
+    <div id="qrisProofModal" class="hidden fixed inset-0 z-50 bg-darkCocoa/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 border-2 border-sky-200 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between gap-2 border-b border-softBlush pb-3">
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-800 block">BUKTI TRANSFER QRIS</span>
+                    <h3 id="qrisProofModalTitle" class="text-lg font-bold text-darkCocoa">Bukti Pembayaran</h3>
+                </div>
+                <button type="button" id="btnCloseQrisProofModal" class="w-8 h-8 rounded-full bg-creamBg hover:bg-softBlush text-darkCocoa font-bold text-sm cursor-pointer">×</button>
+            </div>
+
+            <div id="qrisProofMetaInfo" class="bg-softBlush/60 rounded-2xl p-3.5 border border-dustyPink/70 text-xs text-darkCocoa/85 space-y-1"></div>
+
+            <div class="bg-creamBg/70 rounded-2xl p-3 border border-dustyPink/60 flex items-center justify-center min-h-[240px]">
+                <img id="qrisProofModalImg" src="" alt="Bukti Transfer QRIS" class="hidden max-h-[430px] w-auto rounded-xl shadow-md object-contain bg-white">
+                <p id="qrisProofEmptyText" class="hidden text-xs font-bold text-rose-700 text-center px-4">
+                    Bukti transfer QRIS belum tersimpan atau belum terkirim dari server.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+                <button type="button" id="btnCloseQrisProofModalFooter"
+                    class="px-4 py-2.5 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-xs font-bold text-darkCocoa cursor-pointer">
+                    Tutup
+                </button>
+                <a id="btnDownloadQrisProof" href="#" download="bukti_qris.jpg"
+                    class="hidden px-5 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-extrabold transition cursor-pointer">
+                    ⬇️ Unduh Bukti QRIS
+                </a>
             </div>
         </div>
     </div>
@@ -487,7 +524,7 @@
             qrisImageUrl: "",
             packages: JSON.parse(JSON.stringify(DEFAULT_PACKAGES)),
             draftPackages: [],
-            pendingAction: null, // { type: 'PAY' | 'DELETE' | 'OPEN_DB' | 'OPEN_SETTINGS', orderId?: string }
+            pendingAction: null,
             activeLetterOrder: null
         };
 
@@ -536,6 +573,10 @@
             return st === "PAID" || st === "LUNAS" || st.includes("LUNAS");
         }
 
+        function isQrisOrder(order) {
+            return String(order.paymentMethod || "").toUpperCase() === "QRIS";
+        }
+
         function isCustomLetterOrder(order) {
             if (Boolean(order.hasLetterAddon)) return true;
             const lt = String(order.letterType || "").toLowerCase();
@@ -543,6 +584,13 @@
             if (order.letterMessage && order.letterMessage !== "-") return true;
             if (Array.isArray(order.stickers) && order.stickers.length > 0) return true;
             return false;
+        }
+
+        function formatSenderContact(order) {
+            const parts = [];
+            if (order.senderPhone && order.senderPhone !== "-") parts.push(`HP/WA: ${order.senderPhone}`);
+            if (order.senderIg && order.senderIg !== "-") parts.push(`IG: ${order.senderIg}`);
+            return parts.length > 0 ? parts.join(" • ") : "-";
         }
 
         function extractEmojiFromPackage(pkgStr) {
@@ -619,11 +667,15 @@
             const orderId = String(raw.orderId || raw.OrderId || `TNF-ITEM-${idx + 1}`);
             const statusRaw = String(raw.paymentStatus || raw.status || raw.Status || "PENDING");
             const paid = ["PAID", "LUNAS"].includes(statusRaw.toUpperCase()) || statusRaw.toUpperCase().includes("LUNAS");
+            const payMethod = String(raw.paymentMethod || raw.PaymentMethod || (statusRaw.toUpperCase().includes("QRIS") ? "QRIS" : "COD"));
 
             return {
                 orderId,
                 createdAt: raw.createdAt || raw.Timestamp || Date.now(),
+                buyerEmail: String(raw.buyerEmail || raw.BuyerEmail || raw.senderEmail || raw.email || "-"),
                 senderName: String(raw.senderName || raw.SenderName || "-"),
+                senderPhone: String(raw.senderPhone || raw.SenderPhone || raw.senderWa || ""),
+                senderIg: String(raw.senderIg || raw.SenderIg || ""),
                 senderMode: String(raw.senderMode || raw.SenderMode || "Normal"),
                 recipientName: String(raw.recipientName || raw.RecipientName || "-"),
                 recipientClass: String(raw.recipientClass || raw.RecipientClass || "-"),
@@ -632,16 +684,17 @@
                 totalPrice: Number(raw.totalPrice ?? raw.packagePrice ?? raw.PackagePrice ?? 0),
                 hasLetterAddon: Boolean(raw.hasLetterAddon || String(raw.letterType || raw.LetterType || "").toLowerCase().includes("custom")),
                 letterType: String(raw.letterType || raw.LetterType || (raw.hasLetterAddon ? "Custom Surat" : "Standar")),
-                letterTitle: String(raw.letterTitle || ""),
-                letterMessage: String(raw.letterMessage || ""),
-                paperTheme: String(raw.paperTheme || "Cream Klasik"),
-                fontStyle: String(raw.fontStyle || "Klasik Elegan"),
+                letterTitle: String(raw.letterTitle || raw.LetterTitle || ""),
+                letterMessage: String(raw.letterMessage || raw.LetterMessage || ""),
+                paperTheme: String(raw.paperTheme || raw.PaperTheme || "Cream Klasik"),
+                fontStyle: String(raw.fontStyle || raw.FontStyle || "Klasik Elegan"),
                 stickers: Array.isArray(raw.stickers) ? raw.stickers : [],
-                paymentMethod: String(raw.paymentMethod || (statusRaw.includes("QRIS") ? "QRIS" : "COD")),
+                paymentMethod: payMethod,
                 paymentStatus: paid ? "PAID" : statusRaw,
                 status: paid ? "LUNAS" : statusRaw,
                 customCardImage: String(raw.customCardImage || raw.letterImageBase64 || raw.customLetterPngBase64 || ""),
-                paymentProofBase64: String(raw.paymentProofBase64 || "")
+                paymentProofBase64: String(raw.paymentProofBase64 || raw.qrisProofBase64 || raw.paymentProof || ""),
+                qrisProofFileName: String(raw.qrisProofFileName || "")
             };
         }
 
@@ -664,26 +717,50 @@
 
             const url = String(modState.gasWebAppUrl || "").trim();
             if (url) {
-                try {
-                    const sep = url.includes("?") ? "&" : "?";
-                    const res = await fetch(`${url}${sep}action=orders`);
-                    if (res.ok) {
+                const sep = url.includes("?") ? "&" : "?";
+                const endpoints = [`${url}${sep}action=getAll`, `${url}${sep}action=orders`];
+
+                for (const endpoint of endpoints) {
+                    try {
+                        const res = await fetch(endpoint);
+                        if (!res.ok) continue;
                         const data = await res.json();
-                        if (data && data.ok && Array.isArray(data.orders)) {
-                            data.orders.forEach((remoteItem, idx) => {
+
+                        const remoteSettings = data.settings || data.config;
+                        if (remoteSettings && typeof remoteSettings === "object") {
+                            modState = {
+                                ...modState,
+                                ...remoteSettings,
+                                loginPin: modState.loginPin,
+                                modPin: modState.modPin,
+                                packages: Array.isArray(remoteSettings.packages) && remoteSettings.packages.length > 0
+                                    ? remoteSettings.packages
+                                    : modState.packages
+                            };
+                            persistModConfig();
+                        }
+
+                        const remoteList = Array.isArray(data.orders) ? data.orders : (Array.isArray(data.data) ? data.data : null);
+                        if (remoteList) {
+                            remoteList.forEach((remoteItem, idx) => {
                                 const norm = normalizeOrder(remoteItem, idx);
                                 const prev = mapById.get(norm.orderId) || {};
                                 mapById.set(norm.orderId, {
                                     ...prev,
                                     ...norm,
+                                    buyerEmail: (norm.buyerEmail && norm.buyerEmail !== "-") ? norm.buyerEmail : (prev.buyerEmail || "-"),
+                                    senderPhone: norm.senderPhone || prev.senderPhone || "",
+                                    senderIg: norm.senderIg || prev.senderIg || "",
                                     customCardImage: norm.customCardImage || prev.customCardImage || "",
+                                    paymentProofBase64: norm.paymentProofBase64 || prev.paymentProofBase64 || "",
                                     letterMessage: norm.letterMessage || prev.letterMessage || "",
                                     stickers: (norm.stickers && norm.stickers.length) ? norm.stickers : (prev.stickers || [])
                                 });
                             });
+                            break;
                         }
-                    }
-                } catch (e) {}
+                    } catch (e) {}
+                }
             }
 
             modState.orders = Array.from(mapById.values());
@@ -755,7 +832,7 @@
             if (rows.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="11" class="py-8 px-4 text-center text-darkCocoa/60">
+                        <td colspan="13" class="py-8 px-4 text-center text-darkCocoa/60">
                             Belum ada data pembeli pada versi paket ini.
                         </td>
                     </tr>
@@ -771,7 +848,9 @@
                 tr.innerHTML = `
                     <td class="py-2 px-3 text-center font-mono text-darkCocoa/65">${i + 1}</td>
                     <td class="py-2 px-3 font-mono font-bold text-roseBrown">${o.orderId}</td>
+                    <td class="py-2 px-3 text-darkCocoa/85">${o.buyerEmail || "-"}</td>
                     <td class="py-2 px-3 font-semibold">${o.senderName}</td>
+                    <td class="py-2 px-3 text-darkCocoa/85">${formatSenderContact(o)}</td>
                     <td class="py-2 px-3 font-bold">${o.recipientName}</td>
                     <td class="py-2 px-3">${o.recipientClass}</td>
                     <td class="py-2 px-3">${o.recipientIg}</td>
@@ -787,13 +866,15 @@
 
         function exportDatabaseCsv() {
             const rows = modState.orders.filter(o => matchesPackageVersion(o, modState.pkgVersion));
-            const headers = ["No", "Kode Pesanan", "Pengirim", "Penerima", "Kelas", "IG Penerima", "Paket", "Jenis Surat", "Metode Bayar", "Status Bayar", "Total"];
+            const headers = ["No", "Kode Pesanan", "Email Pengirim", "Pengirim", "Kontak Pengirim (HP/IG)", "Penerima", "Kelas", "IG Penerima", "Paket", "Jenis Surat", "Metode Bayar", "Status Bayar", "Total"];
             const lines = [headers.join(",")];
             rows.forEach((o, idx) => {
                 const vals = [
                     idx + 1,
                     o.orderId,
+                    o.buyerEmail || "-",
                     o.senderName,
+                    formatSenderContact(o),
                     o.recipientName,
                     o.recipientClass,
                     o.recipientIg,
@@ -1091,6 +1172,39 @@
             document.getElementById("letterPreviewModal").classList.remove("hidden");
         }
 
+        function openQrisProofModal(orderId) {
+            const order = modState.orders.find(o => o.orderId === orderId);
+            if (!order || !isQrisOrder(order)) return;
+
+            document.getElementById("qrisProofModalTitle").textContent = `${order.orderId} • ${formatRupiah(order.totalPrice)}`;
+            document.getElementById("qrisProofMetaInfo").innerHTML = `
+                <p><b>Email Pengirim:</b> ${order.buyerEmail || "-"}</p>
+                <p><b>Pengirim:</b> ${order.senderName} (${formatSenderContact(order)})</p>
+                <p><b>Penerima:</b> ${order.recipientName} (${order.recipientClass}) • ${order.recipientIg}</p>
+            `;
+
+            const imgEl = document.getElementById("qrisProofModalImg");
+            const emptyEl = document.getElementById("qrisProofEmptyText");
+            const dlLink = document.getElementById("btnDownloadQrisProof");
+            const proofSrc = String(order.paymentProofBase64 || "").trim();
+
+            if (proofSrc) {
+                imgEl.src = proofSrc;
+                imgEl.classList.remove("hidden");
+                emptyEl.classList.add("hidden");
+                dlLink.href = proofSrc;
+                dlLink.download = `bukti_qris_${order.orderId}.jpg`;
+                dlLink.classList.remove("hidden");
+            } else {
+                imgEl.src = "";
+                imgEl.classList.add("hidden");
+                emptyEl.classList.remove("hidden");
+                dlLink.classList.add("hidden");
+            }
+
+            document.getElementById("qrisProofModal").classList.remove("hidden");
+        }
+
         // =========================================================
         // VERIFIKASI PIN (DATABASE, PENGATURAN, LUNAS & HAPUS)
         // =========================================================
@@ -1328,7 +1442,7 @@
                 if (modState.filter === "PAID" && !paid) return false;
                 if (modState.filter === "UNPAID" && paid) return false;
                 if (!q) return true;
-                return [o.orderId, o.senderName, o.recipientName, o.recipientClass, o.packageName]
+                return [o.orderId, o.buyerEmail, o.senderName, o.senderPhone, o.senderIg, o.recipientName, o.recipientClass, o.packageName]
                     .some(v => String(v || "").toLowerCase().includes(q));
             });
 
@@ -1347,6 +1461,8 @@
             filtered.forEach(order => {
                 const paid = isOrderPaid(order);
                 const custom = isCustomLetterOrder(order);
+                const qris = isQrisOrder(order);
+                const hasProof = qris && Boolean(String(order.paymentProofBase64 || "").trim());
 
                 const card = document.createElement("div");
                 card.className = "bg-white/95 rounded-3xl p-5 border border-dustyPink/85 shadow-2xs space-y-4";
@@ -1362,16 +1478,31 @@
                                 <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-softBlush border border-dustyPink text-darkCocoa">
                                     ${custom ? "💌 Custom" : "🏷️ Standar"}
                                 </span>
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${qris ? "bg-sky-100 text-sky-800" : "bg-stone-100 text-stone-700"}">
+                                    ${qris ? "📱 QRIS" : "💵 COD"}
+                                </span>
                             </div>
                             <h3 class="text-base sm:text-lg font-bold text-darkCocoa mt-1">
                                 ${order.recipientName} <span class="text-xs font-normal text-darkCocoa/65">(${order.recipientClass})</span>
                             </h3>
-                            <p class="text-xs text-darkCocoa/70">
-                                Dari: <b>${order.senderName}</b> • IG: <b>${order.recipientIg}</b> • Paket: <b>${order.packageName}</b> (${formatRupiah(order.totalPrice)})
+                            <p class="text-xs text-darkCocoa/75 mt-0.5">
+                                Dari: <b>${order.senderName}</b> • Kontak Pengirim: <b>${formatSenderContact(order)}</b> • Email: <b>${order.buyerEmail || "-"}</b>
+                            </p>
+                            <p class="text-xs text-darkCocoa/70 mt-0.5">
+                                IG Penerima: <b>${order.recipientIg}</b> • Paket: <b>${order.packageName}</b> (${formatRupiah(order.totalPrice)})
                             </p>
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2">
+                            ${qris ? `
+                                <button type="button" data-view-qris="${order.orderId}"
+                                    class="btn-view-qris px-3.5 py-2 rounded-xl border text-xs font-extrabold cursor-pointer ${hasProof
+                                        ? "bg-sky-50 hover:bg-sky-100 border-sky-200 text-sky-800"
+                                        : "bg-amber-50 hover:bg-amber-100 border-amber-200 text-amber-800"}">
+                                    ${hasProof ? "🧾 Bukti QRIS" : "🧾 Bukti QRIS (Kosong)"}
+                                </button>
+                            ` : ""}
+
                             <button type="button" data-view-letter="${order.orderId}"
                                 class="btn-view-letter px-3.5 py-2 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-xs font-extrabold text-darkCocoa cursor-pointer">
                                 👁️ Lihat Surat
@@ -1403,6 +1534,9 @@
                 container.appendChild(card);
             });
 
+            container.querySelectorAll(".btn-view-qris").forEach(b => {
+                b.addEventListener("click", () => openQrisProofModal(b.dataset.viewQris));
+            });
             container.querySelectorAll(".btn-view-letter").forEach(b => {
                 b.addEventListener("click", () => openLetterModal(b.dataset.viewLetter));
             });
@@ -1446,13 +1580,13 @@
                 document.getElementById("databaseFlowerfessSection").classList.add("hidden");
                 document.getElementById("settingsModal").classList.add("hidden");
                 document.getElementById("pinActionModal").classList.add("hidden");
+                document.getElementById("qrisProofModal").classList.add("hidden");
                 document.getElementById("moderatorWorkspace").classList.add("hidden");
                 document.getElementById("loginGateSection").classList.remove("hidden");
                 document.getElementById("inputLoginPin").value = "";
                 showToast("Kamu telah keluar dari panel moderator.", "🚪");
             };
 
-            // Jika sudah login sebelumnya, refresh halaman tetap di panel moderator
             let alreadyAuthed = false;
             try {
                 alreadyAuthed = sessionStorage.getItem(SESSION_AUTH_KEY) === "1" || localStorage.getItem(SESSION_AUTH_KEY) === "1";
@@ -1483,7 +1617,6 @@
                 showToast("Data pesanan diperbarui", "🔄");
             });
 
-            // Database Flowerfess (wajib PIN)
             const dbSection = document.getElementById("databaseFlowerfessSection");
             document.getElementById("btnOpenDatabaseSection").addEventListener("click", () => {
                 if (!dbSection.classList.contains("hidden")) {
@@ -1497,7 +1630,6 @@
             });
             document.getElementById("btnExportCsv").addEventListener("click", exportDatabaseCsv);
 
-            // 3 Versi Paket di Database
             document.querySelectorAll(".pkg-version-btn").forEach(btn => {
                 btn.addEventListener("click", () => {
                     modState.pkgVersion = btn.dataset.pkgVersion;
@@ -1525,7 +1657,6 @@
                 });
             });
 
-            // Modal PIN
             document.getElementById("btnClosePinModal").addEventListener("click", () => {
                 document.getElementById("pinActionModal").classList.add("hidden");
             });
@@ -1537,7 +1668,6 @@
                 if (e.key === "Enter") executeVerifiedPinAction();
             });
 
-            // Modal Surat
             const closeLetter = () => document.getElementById("letterPreviewModal").classList.add("hidden");
             document.getElementById("btnCloseLetterModal").addEventListener("click", closeLetter);
             document.getElementById("btnCloseLetterModalFooter").addEventListener("click", closeLetter);
@@ -1545,7 +1675,10 @@
                 if (modState.activeLetterOrder) triggerDownloadPng(modState.activeLetterOrder);
             });
 
-            // Pengaturan (wajib PIN)
+            const closeQrisProof = () => document.getElementById("qrisProofModal").classList.add("hidden");
+            document.getElementById("btnCloseQrisProofModal").addEventListener("click", closeQrisProof);
+            document.getElementById("btnCloseQrisProofModalFooter").addEventListener("click", closeQrisProof);
+
             document.getElementById("btnOpenSettingsModal").addEventListener("click", () => {
                 openPinModal("OPEN_SETTINGS");
             });
