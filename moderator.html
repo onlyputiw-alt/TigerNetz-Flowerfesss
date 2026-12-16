@@ -48,13 +48,11 @@
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col justify-between text-darkCocoa">
 
-    <!-- Toast -->
     <div id="toast" class="fixed top-4 right-4 left-4 sm:left-auto z-50 transform transition-all duration-300 -translate-y-32 opacity-0 bg-darkCocoa text-creamBg px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm font-medium max-w-md ml-auto pointer-events-none">
         <span id="toastIcon" class="text-base shrink-0 emoji-font">🛡️</span>
         <span id="toastText" class="leading-snug">Notifikasi</span>
     </div>
 
-    <!-- Modal Kode 9999 untuk Masuk Mode Pengaturan -->
     <div id="settingsPinModal" class="hidden fixed inset-0 z-50 bg-darkCocoa/50 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-dustyPink shadow-xl max-w-sm w-full space-y-4">
             <div class="text-center space-y-1">
@@ -83,7 +81,6 @@
         </div>
     </div>
 
-    <!-- Modal Lihat Bukti QRIS / Surat Custom -->
     <div id="detailPreviewModal" class="hidden fixed inset-0 z-50 bg-darkCocoa/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-dustyPink shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto space-y-4">
             <div class="flex items-center justify-between gap-2 border-b border-softBlush pb-3">
@@ -97,9 +94,6 @@
         </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- LAYAR LOGIN MODERATOR (KODE 1234)                         -->
-    <!-- ========================================================= -->
     <section id="moderatorLoginGate" class="max-w-md w-full mx-auto my-auto px-4 py-12">
         <div class="bg-white/95 rounded-3xl p-6 sm:p-8 border-2 border-dustyPink shadow-lg space-y-5">
             <div class="text-center space-y-2">
@@ -135,9 +129,6 @@
         </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- DASHBOARD MODERATOR UTAMA                                -->
-    <!-- ========================================================= -->
     <div id="moderatorDashboardApp" class="hidden flex-grow flex flex-col justify-between">
         <header class="w-full pt-6 pb-4 px-4 sm:px-6 lg:px-8">
             <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 bg-white/95 border border-dustyPink rounded-3xl p-5 shadow-2xs">
@@ -167,7 +158,6 @@
                 </div>
             </div>
 
-            <!-- Navigasi Tab Utama -->
             <div class="max-w-7xl mx-auto mt-4">
                 <div class="bg-white/95 border border-dustyPink/80 rounded-2xl p-1.5 grid grid-cols-3 gap-1.5 shadow-2xs">
                     <button type="button" id="tabBtnOrders"
@@ -189,9 +179,6 @@
 
         <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-6 flex-grow">
 
-            <!-- ================================================= -->
-            <!-- TAB 1: PEMESANAN (LUNAS & BELUM LUNAS)            -->
-            <!-- ================================================= -->
             <section id="panelOrdersSection" class="space-y-5">
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div class="bg-white/95 border border-dustyPink rounded-2xl p-4 shadow-2xs">
@@ -232,9 +219,6 @@
                 </div>
             </section>
 
-            <!-- ================================================= -->
-            <!-- TAB 2: DATABASE FLOWERFESS (SPREADSHEET VIEW)     -->
-            <!-- ================================================= -->
             <section id="panelDatabaseSection" class="hidden bg-white/95 rounded-3xl p-5 sm:p-7 border border-dustyPink/80 shadow-2xs space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-softBlush pb-3.5">
                     <div>
@@ -273,16 +257,11 @@
                                 <th class="py-3 px-3 whitespace-nowrap">Tenggat</th>
                             </tr>
                         </thead>
-                        <tbody id="flowerfessSpreadsheetBody" class="divide-y divide-dustyPink/50 bg-white">
-                            <!-- Baris spreadsheet diisi via JS -->
-                        </tbody>
+                        <tbody id="flowerfessSpreadsheetBody" class="divide-y divide-dustyPink/50 bg-white"></tbody>
                     </table>
                 </div>
             </section>
 
-            <!-- ================================================= -->
-            <!-- TAB 3: MODE PENGATURAN (TERKUNCI KODE 9999)       -->
-            <!-- ================================================= -->
             <section id="panelSettingsSection" class="hidden space-y-6">
                 <div class="flex flex-wrap items-center justify-between gap-2 bg-softBlush/80 border border-dustyPink rounded-2xl px-4 py-3 text-xs">
                     <span class="font-bold text-roseBrown">
@@ -294,7 +273,6 @@
                     </button>
                 </div>
 
-                <!-- Pengaturan Umum & Pembayaran -->
                 <div class="bg-white/95 rounded-3xl p-5 sm:p-7 border border-dustyPink/80 shadow-2xs space-y-5">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-softBlush pb-3.5">
                         <div>
@@ -358,7 +336,6 @@
                     </div>
                 </div>
 
-                <!-- Pengaturan Semua Paket -->
                 <div class="bg-white/95 rounded-3xl p-5 sm:p-7 border border-dustyPink/80 shadow-2xs space-y-5">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-softBlush pb-3.5">
                         <div>
@@ -382,7 +359,7 @@
     </footer>
 
     <script>
-        const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwxxu1uAVp0UsZRedLDxtZcePrQ_N1ZpV3TUZjljMG8gTdP4QuMxgib1ybg1fa434U2/exec";
+        const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxTwhKkFHrCQaGNwHb5KyP9uqIIkvthDrBt8I8OPYndtSk6AK7jL4ncDxzIwi0teBIk/exec";
         const MODERATOR_LOGIN_CODE = "1234";
         const SETTINGS_ACCESS_CODE = "9999";
 
@@ -432,7 +409,8 @@
             dbSearch: "",
             activeTab: "ORDERS",
             settingsUnlocked: false,
-            pendingSettingsOpen: false
+            pendingSettingsOpen: false,
+            updatedAt: 0
         };
 
         function formatRupiah(num) {
@@ -459,9 +437,6 @@
             return st === "PAID" || st === "LUNAS" || st.includes("LUNAS");
         }
 
-        // =========================================================================
-        // AUTENTIKASI MODERATOR (1234) & KUNCI PENGATURAN (9999)
-        // =========================================================================
         function isModeratorAuthenticated() {
             return sessionStorage.getItem(STORAGE_MOD_LOGGED_IN) === "1" || localStorage.getItem(STORAGE_MOD_LOGGED_IN) === "1";
         }
@@ -564,9 +539,6 @@
             }
         }
 
-        // =========================================================================
-        // DATA CACHE & SINKRONISASI GOOGLE APPS SCRIPT
-        // =========================================================================
         function loadLocalCache() {
             for (const key of COMPAT_SETTINGS_KEYS) {
                 try {
@@ -577,10 +549,12 @@
                             modState = {
                                 ...modState,
                                 ...parsed,
+                                panitiaWa: parsed.panitiaWa !== undefined ? String(parsed.panitiaWa) : modState.panitiaWa,
                                 gasWebAppUrl: GAS_WEB_APP_URL,
                                 packages: Array.isArray(parsed.packages) && parsed.packages.length > 0
                                     ? parsed.packages
-                                    : modState.packages
+                                    : modState.packages,
+                                updatedAt: Number(parsed.updatedAt || modState.updatedAt || 0)
                             };
                             break;
                         }
@@ -600,15 +574,19 @@
         }
 
         function saveLocalCache() {
+            const nowTs = Number(modState.updatedAt || Date.now());
+            modState.updatedAt = nowTs;
+
             const payload = {
                 gasWebAppUrl: GAS_WEB_APP_URL,
-                panitiaWa: modState.panitiaWa,
-                codDay: modState.codDay,
-                codTime: modState.codTime,
-                codLocation: modState.codLocation,
-                qrisImageUrl: modState.qrisImageUrl,
+                panitiaWa: String(modState.panitiaWa || "").trim(),
+                codDay: String(modState.codDay || "").trim(),
+                codTime: String(modState.codTime || "").trim(),
+                codLocation: String(modState.codLocation || "").trim(),
+                qrisImageUrl: String(modState.qrisImageUrl || "").trim(),
                 addonLetterPrice: Number(modState.addonLetterPrice ?? 1000),
-                packages: modState.packages
+                packages: modState.packages,
+                updatedAt: nowTs
             };
             COMPAT_SETTINGS_KEYS.forEach(k => {
                 try {
@@ -633,16 +611,43 @@
                 if (!res.ok) throw new Error("HTTP " + res.status);
                 const data = await res.json();
 
-                if (data && data.settings && typeof data.settings === "object") {
+                const localTs = Number(modState.updatedAt || 0);
+                const remoteSettings = (data && data.settings && typeof data.settings === "object") ? data.settings : null;
+                const remoteTs = Number((remoteSettings && remoteSettings.updatedAt) || 0);
+
+                if (remoteSettings && (remoteTs >= localTs || localTs === 0)) {
                     modState = {
                         ...modState,
-                        ...data.settings,
+                        ...remoteSettings,
+                        panitiaWa: remoteSettings.panitiaWa !== undefined && String(remoteSettings.panitiaWa).trim() !== ""
+                            ? String(remoteSettings.panitiaWa)
+                            : modState.panitiaWa,
                         gasWebAppUrl: GAS_WEB_APP_URL,
-                        packages: Array.isArray(data.settings.packages) && data.settings.packages.length > 0
-                            ? data.settings.packages
-                            : modState.packages
+                        packages: Array.isArray(remoteSettings.packages) && remoteSettings.packages.length > 0
+                            ? remoteSettings.packages
+                            : modState.packages,
+                        updatedAt: remoteTs || localTs || Date.now()
                     };
                     saveLocalCache();
+                } else if (remoteSettings && localTs > remoteTs) {
+                    await fetch(GAS_WEB_APP_URL, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify({
+                            action: "saveSettings",
+                            settings: {
+                                panitiaWa: modState.panitiaWa,
+                                codDay: modState.codDay,
+                                codTime: modState.codTime,
+                                codLocation: modState.codLocation,
+                                qrisImageUrl: modState.qrisImageUrl,
+                                addonLetterPrice: Number(modState.addonLetterPrice ?? 1000),
+                                packages: modState.packages,
+                                updatedAt: localTs
+                            }
+                        })
+                    });
                 }
 
                 if (Array.isArray(data && data.orders)) {
@@ -660,13 +665,10 @@
                 renderFlowerfessSpreadsheet();
                 renderSettingsForm();
                 renderModeratorPackages();
-                setSyncStatus("Menampilkan data lokal (pastikan Web App Apps Script di-deploy dengan akses Anyone)");
+                setSyncStatus("Menampilkan data tersimpan di perangkat");
             }
         }
 
-        // =========================================================================
-        // RENDER PEMESANAN (LUNAS & BELUM LUNAS)
-        // =========================================================================
         async function toggleOrderPaidStatus(orderId) {
             const target = modState.orders.find(o => o.orderId === orderId);
             if (!target) return;
@@ -811,9 +813,6 @@
             });
         }
 
-        // =========================================================================
-        // RENDER DATABASE FLOWERFESS (SPREADSHEET) & CSV EXPORT
-        // =========================================================================
         function renderFlowerfessSpreadsheet() {
             const tbody = document.getElementById("flowerfessSpreadsheetBody");
             const query = String(modState.dbSearch || "").trim().toLowerCase();
@@ -907,9 +906,6 @@
             showToast("Database CSV berhasil diunduh!", "📊");
         }
 
-        // =========================================================================
-        // PENGATURAN & PAKET (TERSIMPAN KE LOKAL + APPS SCRIPT)
-        // =========================================================================
         function renderQrisPreview() {
             const img = document.getElementById("cfgQrisPreviewImg");
             const empty = document.getElementById("cfgQrisEmptyText");
@@ -935,12 +931,13 @@
         }
 
         function collectFormToState() {
-            modState.panitiaWa = String(document.getElementById("cfgPanitiaWa").value || "").trim() || "6281234567890";
+            modState.panitiaWa = String(document.getElementById("cfgPanitiaWa").value || "").trim();
             modState.addonLetterPrice = Math.max(0, Number(document.getElementById("cfgAddonPrice").value || 0));
             modState.codDay = String(document.getElementById("cfgCodDay").value || "").trim() || "Senin";
             modState.codTime = String(document.getElementById("cfgCodTime").value || "").trim() || "15:00";
             modState.codLocation = String(document.getElementById("cfgCodLocation").value || "").trim() || "Stand Pengumpulan Flowerfess";
             modState.qrisImageUrl = String(document.getElementById("cfgQrisUrl").value || "").trim();
+            modState.updatedAt = Date.now();
         }
 
         async function saveAllSettings() {
@@ -951,6 +948,7 @@
             }
 
             saveLocalCache();
+            renderSettingsForm();
             renderQrisPreview();
             setSyncStatus("Menyimpan pengaturan & semua paket ke database...");
 
@@ -962,8 +960,9 @@
                     codTime: modState.codTime,
                     codLocation: modState.codLocation,
                     qrisImageUrl: modState.qrisImageUrl,
-                    addonLetterPrice: Number(modState.addonLetterPrice || 1000),
-                    packages: modState.packages
+                    addonLetterPrice: Number(modState.addonLetterPrice ?? 1000),
+                    packages: modState.packages,
+                    updatedAt: modState.updatedAt
                 }
             };
 
@@ -975,9 +974,9 @@
                     body: JSON.stringify(payload)
                 });
                 showToast("Semua pengaturan & paket berhasil disimpan!", "✅");
-                setTimeout(fetchAllFromServer, 1200);
+                setSyncStatus("Tersimpan • Terakhir disimpan: " + new Date(modState.updatedAt).toLocaleTimeString("id-ID"));
             } catch (e) {
-                showToast("Tersimpan di perangkat, gagal kirim ke server.", "⚠️");
+                showToast("Tersimpan di perangkat lokal.", "⚠️");
             }
         }
 
@@ -1056,14 +1055,10 @@
             });
         }
 
-        // =========================================================================
-        // EVENT LISTENERS & INISIALISASI
-        // =========================================================================
         document.addEventListener("DOMContentLoaded", () => {
             loadLocalCache();
             loadSettingsUnlockState();
 
-            // Login Kode 1234
             document.getElementById("moderatorLoginForm").addEventListener("submit", (e) => {
                 e.preventDefault();
                 const code = String(document.getElementById("inputModLoginCode").value || "").trim();
@@ -1076,19 +1071,16 @@
                 }
             });
 
-            // Logout
             document.getElementById("btnModeratorLogout").addEventListener("click", () => {
                 setModeratorAuthenticated(false);
                 showToast("Kamu telah keluar dari Mode Moderator.", "👋");
                 showLoginGate();
             });
 
-            // Tab Navigation
             document.getElementById("tabBtnOrders").addEventListener("click", () => switchModeratorTab("ORDERS"));
             document.getElementById("tabBtnDatabase").addEventListener("click", () => switchModeratorTab("DATABASE"));
             document.getElementById("tabBtnSettings").addEventListener("click", () => switchModeratorTab("SETTINGS"));
 
-            // Modal Kode 9999 untuk Pengaturan
             document.getElementById("btnCancelSettingsPin").addEventListener("click", () => {
                 document.getElementById("settingsPinModal").classList.add("hidden");
                 modState.pendingSettingsOpen = false;
@@ -1113,7 +1105,6 @@
                 switchModeratorTab("ORDERS");
             });
 
-            // Filter Pemesanan
             document.querySelectorAll(".order-filter-btn").forEach(btn => {
                 btn.addEventListener("click", () => {
                     modState.orderFilter = btn.dataset.filter;
@@ -1121,14 +1112,12 @@
                 });
             });
 
-            // Pencarian & CSV Database Spreadsheet
             document.getElementById("dbSearchInput").addEventListener("input", (e) => {
                 modState.dbSearch = e.target.value;
                 renderFlowerfessSpreadsheet();
             });
             document.getElementById("btnExportCsv").addEventListener("click", exportOrdersToCsv);
 
-            // Tombol Simpan Pengaturan & Tambah Paket
             document.getElementById("btnSaveAllSettings").addEventListener("click", saveAllSettings);
             document.getElementById("btnRefreshFromServer").addEventListener("click", fetchAllFromServer);
 
@@ -1174,7 +1163,6 @@
                 reader.readAsDataURL(file);
             });
 
-            // Tutup Modal Lampiran
             document.getElementById("btnCloseDetailModal").addEventListener("click", () => {
                 document.getElementById("detailPreviewModal").classList.add("hidden");
             });
