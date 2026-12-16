@@ -405,6 +405,11 @@
             codLocation: "Stand Pengumpulan Flowerfess",
             qrisImageUrl: "",
             addonLetterPrice: 1000,
+            defaultLetterTheme: "Classic Blush",
+            defaultLetterFont: "Playfair Display",
+            defaultLetterTitle: "Untukmu di Flowerfess",
+            defaultLetterMessage: "Semoga hari-harimu selalu dipenuhi hal baik dan kehangatan.",
+            defaultLetterImage: "",
             packages: JSON.parse(JSON.stringify(DEFAULT_PACKAGES)),
             orders: [],
             orderFilter: "ALL",
@@ -441,8 +446,99 @@
             return st === "PAID" || st === "LUNAS" || st.includes("LUNAS");
         }
 
+        function isOrderCustomLetter(ord) {
+            return Boolean(
+                ord.hasLetterAddon ||
+                ord.isCustomLetter ||
+                String(ord.letterType || "").toLowerCase().includes("custom")
+            );
+        }
+
+        function getLetterDetailsForOrder(ord) {
+            const custom = isOrderCustomLetter(ord);
+            if (custom) {
+                return {
+                    isCustom: true,
+                    imageSrc: ord.customCardImage || ord.letterImageBase64 || ord.customLetterPngBase64 || "",
+                    theme: ord.paperTheme || ord.letterTheme || "-",
+                    font: ord.fontStyle || ord.letterFont || "-",
+                    title: ord.letterTitle || "-",
+                    message: ord.letterMessage || "-"
+                };
+            }
+            return {
+                isCustom: false,
+                imageSrc: (
+                    ord.customCardImage ||
+                    ord.letterImageBase64 ||
+                    ord.customLetterPngBase64 ||
+                    ord.defaultLetterImage ||
+                    modState.defaultLetterImage ||
+                    ""
+                ),
+                theme: ord.paperTheme || ord.letterTheme || modState.defaultLetterTheme || "Standar Panitia",
+                font: ord.fontStyle || ord.letterFont || modState.defaultLetterFont || "Playfair Display",
+                title: ord.letterTitle || modState.defaultLetterTitle || "Surat Standar Flowerfess",
+                message: ord.letterMessage || modState.defaultLetterMessage || "Pesan standar dari pengaturan panitia."
+            };
+        }
+
+        function buildStandardLetterCanvasDataUrl(ord, letterInfo) {
+            const canvas = document.createElement("canvas");
+            canvas.width = 900;
+            canvas.height = 600;
+            const ctx = canvas.getContext("2d");
+
+            ctx.fillStyle = "#FBF7F2";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.strokeStyle = "#E5C3C6";
+            ctx.lineWidth = 8;
+            ctx.strokeRect(32, 32, canvas.width - 64, canvas.height - 64);
+
+            ctx.fillStyle = "#9E5A63";
+            ctx.font = "bold 22px sans-serif";
+            ctx.fillText(`TIGER NETZ FLOWERFESS • ${ord.orderId || "-"}`, 68, 86);
+
+            ctx.fillStyle = "#3B282A";
+            ctx.font = "bold 34px serif";
+            ctx.fillText(String(letterInfo.title || "Surat Flowerfess").slice(0, 46), 68, 145);
+
+            ctx.font = "20px sans-serif";
+            ctx.fillStyle = "#7F444C";
+            ctx.fillText(`Kepada: ${ord.recipientName || "-"} (${ord.recipientClass || "-"}) • Dari: ${ord.senderName || "-"}`, 68, 192);
+
+            ctx.fillStyle = "#3B282A";
+            ctx.font = "24px sans-serif";
+            const words = String(letterInfo.message || "").split(/\s+/);
+            let line = "";
+            let y = 255;
+            for (const w of words) {
+                const testLine = line ? `${line} ${w}` : w;
+                if (ctx.measureText(testLine).width > canvas.width - 136) {
+                    ctx.fillText(line, 68, y);
+                    line = w;
+                    y += 36;
+                    if (y > 490) break;
+                } else {
+                    line = testLine;
+                }
+            }
+            if (line && y <= 500) {
+                ctx.fillText(line, 68, y);
+            }
+
+            ctx.fillStyle = "#9E5A63";
+            ctx.font = "18px sans-serif";
+            ctx.fillText(`Tema: ${letterInfo.theme} • Font: ${letterInfo.font}`, 68, 540);
+
+            return canvas.toDataURL("image/png");
+        }
+
         function getCustomCardImageSrc(ord) {
-            return ord.customCardImage || ord.letterImageBase64 || ord.customLetterPngBase64 || "";
+            const info = getLetterDetailsForOrder(ord);
+            if (info.imageSrc) return info.imageSrc;
+            return buildStandardLetterCanvasDataUrl(ord, info);
         }
 
         async function downloadCustomLetterPhoto(ord) {
@@ -463,13 +559,13 @@
                 const mimeType = blob.type || "image/png";
                 const ext = mimeType.split("/")[1] || "png";
                 const safeCode = String(ord.orderId || "kartu-custom").replace(/[^a-zA-Z0-9_-]/g, "_");
-                const fileName = `${safeCode}-kartu-custom.${ext}`;
+                const fileName = `${safeCode}-surat.${ext}`;
                 const file = new File([blob], fileName, { type: mimeType });
 
                 if (navigator.canShare && navigator.canShare({ files: [file] })) {
                     await navigator.share({
                         files: [file],
-                        title: `Kartu Custom ${ord.orderId || ""}`.trim()
+                        title: `Surat ${ord.orderId || ""}`.trim()
                     });
                     showToast("Menu simpan ke galeri dibuka!", "✅");
                     return;
@@ -483,9 +579,9 @@
                 link.click();
                 link.remove();
                 setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
-                showToast("Foto kartu custom berhasil didownload!", "✅");
+                showToast("Foto surat berhasil didownload!", "✅");
             } catch (err) {
-                showToast("Gagal mengunduh foto kartu custom.", "⚠️");
+                showToast("Gagal mengunduh foto surat.", "⚠️");
             }
         }
 
@@ -710,6 +806,11 @@
                 codLocation: String(modState.codLocation || "").trim(),
                 qrisImageUrl: String(modState.qrisImageUrl || "").trim(),
                 addonLetterPrice: Number(modState.addonLetterPrice ?? 1000),
+                defaultLetterTheme: modState.defaultLetterTheme,
+                defaultLetterFont: modState.defaultLetterFont,
+                defaultLetterTitle: modState.defaultLetterTitle,
+                defaultLetterMessage: modState.defaultLetterMessage,
+                defaultLetterImage: modState.defaultLetterImage,
                 packages: modState.packages,
                 updatedAt: nowTs
             };
@@ -879,14 +980,15 @@
                     ? `<img src="${imgSrc}" alt="Bukti QRIS" class="w-full max-h-96 object-contain rounded-2xl border border-dustyPink bg-creamBg">`
                     : `<p class="text-darkCocoa/70 bg-creamBg p-4 rounded-xl">Tidak ada foto bukti QRIS tersimpan pada pesanan ini.</p>`;
             } else {
-                titleEl.textContent = `Desain Surat Custom • ${ord.orderId}`;
+                const info = getLetterDetailsForOrder(ord);
+                titleEl.textContent = `${info.isCustom ? "Desain Surat Custom" : "Surat Standar Panitia"} • ${ord.orderId}`;
                 const cardImg = getCustomCardImageSrc(ord);
                 const paid = isOrderPaid(ord);
                 bodyEl.innerHTML = `
-                    ${cardImg ? `<img src="${cardImg}" alt="Surat Custom" class="w-full max-h-96 object-contain rounded-2xl border border-dustyPink bg-creamBg">` : `<p class="text-darkCocoa/70 bg-creamBg p-4 rounded-xl">Belum ada foto kartu custom pada pesanan ini.</p>`}
+                    ${cardImg ? `<img src="${cardImg}" alt="Surat" class="w-full max-h-96 object-contain rounded-2xl border border-dustyPink bg-creamBg">` : `<p class="text-darkCocoa/70 bg-creamBg p-4 rounded-xl">Belum ada foto surat pada pesanan ini.</p>`}
                     <div class="flex flex-wrap items-center justify-between gap-2 bg-softBlush/60 px-3.5 py-2.5 rounded-xl border border-dustyPink/80">
                         <span class="text-xs font-bold ${paid ? "text-emerald-800" : "text-amber-800"}">
-                            ${paid ? "✅ Status Lunas — Foto kartu custom bisa didownload ke galeri" : "⏳ Belum Lunas — Konfirmasi lunas dulu untuk download"}
+                            ${paid ? "✅ Status Lunas — Foto surat bisa didownload ke galeri" : "⏳ Belum Lunas — Konfirmasi lunas dulu untuk download"}
                         </span>
                         <button type="button" id="btnDownloadCustomCard" ${(!paid || !cardImg) ? "disabled" : ""}
                             class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition ${paid && cardImg
@@ -896,9 +998,10 @@
                         </button>
                     </div>
                     <div class="bg-creamBg p-3.5 rounded-xl border border-dustyPink space-y-1 text-xs">
-                        <p><b>Tema:</b> ${ord.paperTheme || "-"} • <b>Font:</b> ${ord.fontStyle || "-"}</p>
-                        <p><b>Judul:</b> ${ord.letterTitle || "-"}</p>
-                        <p><b>Isi Pesan:</b> ${ord.letterMessage || "-"}</p>
+                        <p><b>Tipe:</b> ${info.isCustom ? "Custom (Add-On)" : "Standar (Settingan Panitia)"}</p>
+                        <p><b>Tema:</b> ${info.theme} • <b>Font:</b> ${info.font}</p>
+                        <p><b>Judul:</b> ${info.title}</p>
+                        <p><b>Isi Pesan:</b> ${info.message}</p>
                     </div>
                 `;
 
@@ -945,7 +1048,8 @@
             filtered.forEach(ord => {
                 const paid = isOrderPaid(ord);
                 const hasProof = Boolean(ord.paymentProofBase64 || ord.qrisProofBase64);
-                const hasCustomLetter = Boolean(ord.hasLetterAddon || ord.letterType === "Custom Surat" || getCustomCardImageSrc(ord));
+                const custom = isOrderCustomLetter(ord);
+                const letterBtnLabel = custom ? "💌 Surat Custom" : "💌 Surat";
 
                 const div = document.createElement("div");
                 div.className = "bg-creamBg/90 border border-dustyPink rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs";
@@ -963,7 +1067,7 @@
                                 ${ord.paymentMethod || "-"} • ${formatRupiah(ord.totalPrice || ord.packagePrice || 0)}
                             </span>
                         </div>
-                        <p class="font-bold text-darkCocoa text-sm">${ord.packageName || "-"} (${ord.letterType || "Standar"})</p>
+                        <p class="font-bold text-darkCocoa text-sm">${ord.packageName || "-"} (${ord.letterType || (custom ? "Custom Surat" : "Standar")})</p>
                         <p class="text-darkCocoa/80">
                             <b>Pengirim:</b> ${ord.senderName || "-"} (${ord.senderMode || "Normal"}) •
                             <b>Penerima:</b> ${ord.recipientName || "-"} (${ord.recipientClass || "-"}) • ${ord.recipientIg || ord.receiverIg || "-"}
@@ -972,7 +1076,7 @@
 
                     <div class="flex flex-wrap items-center gap-2 shrink-0">
                         ${hasProof ? `<button type="button" data-attach-id="${ord.orderId}" data-attach-mode="QRIS" class="btn-attach px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 font-extrabold text-sky-800 cursor-pointer">🧾 Bukti QRIS</button>` : ""}
-                        ${hasCustomLetter ? `<button type="button" data-attach-id="${ord.orderId}" data-attach-mode="LETTER" class="btn-attach px-3 py-2 rounded-xl bg-softBlush hover:bg-dustyPink/60 border border-dustyPink font-extrabold text-roseBrown cursor-pointer">💌 Surat Custom</button>` : ""}
+                        <button type="button" data-attach-id="${ord.orderId}" data-attach-mode="LETTER" class="btn-attach px-3 py-2 rounded-xl bg-softBlush hover:bg-dustyPink/60 border border-dustyPink font-extrabold text-roseBrown cursor-pointer">${letterBtnLabel}</button>
                         <button type="button" data-toggle-id="${ord.orderId}"
                             class="btn-toggle-paid px-3.5 py-2 rounded-xl font-extrabold cursor-pointer transition ${paid
                                 ? "bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900"
@@ -1112,7 +1216,7 @@
                     <td class="py-2.5 px-3 whitespace-nowrap">${o.recipientClass || "-"}</td>
                     <td class="py-2.5 px-3 whitespace-nowrap">${o.recipientIg || o.receiverIg || "-"}</td>
                     <td class="py-2.5 px-3 whitespace-nowrap">${paketDisplay}</td>
-                    <td class="py-2.5 px-3 whitespace-nowrap">${o.letterType || (o.hasLetterAddon ? "Custom Surat" : "Standar")}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">${o.letterType || (isOrderCustomLetter(o) ? "Custom Surat" : "Standar")}</td>
                     <td class="py-2.5 px-3 whitespace-nowrap">${o.paymentMethod || "-"}</td>
                     <td class="py-2.5 px-3 font-bold whitespace-nowrap">${formatRupiah(o.totalPrice || o.packagePrice || 0)}</td>
                     <td class="py-2.5 px-3 whitespace-nowrap">
