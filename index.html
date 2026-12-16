@@ -569,175 +569,262 @@
         </section>
 
         <!-- ===================================================== -->
-        <!-- TAHAP 2: PEMBAYARAN                                   -->
+        <!-- TAHAP 2: PEMBAYARAN (LOGIN EMAIL + ANTREAN + QRIS 10M) -->
         <!-- ===================================================== -->
         <section id="step2Container" class="hidden max-w-4xl mx-auto space-y-6">
 
-            <!-- Navigasi Kembali -->
+            <!-- Navigasi Kembali & Status Email -->
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <button type="button" id="btnBackToStep1"
                     class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-softBlush border border-dustyPink text-darkCocoa font-bold text-xs sm:text-sm transition cursor-pointer">
                     <span>← Kembali ke Isi Form</span>
                 </button>
-                <span class="text-xs font-bold text-darkCocoa/80 bg-white px-3.5 py-1.5 rounded-full border border-dustyPink">
-                    Kode Pesanan: <b id="payHeaderOrderCode" class="font-mono text-roseBrown">TNF-XXXX</b>
-                </span>
+                <div class="flex flex-wrap items-center gap-2">
+                    <div id="emailLoggedInPill" class="hidden items-center gap-2 bg-white px-3 py-1.5 rounded-full border border-dustyPink text-xs font-bold text-darkCocoa">
+                        <span class="emoji-font">📧</span>
+                        <span id="loggedInEmailText" class="text-roseBrown">-</span>
+                        <button type="button" id="btnChangeEmail" class="text-[11px] text-rose-700 hover:underline font-extrabold cursor-pointer">Ganti</button>
+                    </div>
+                    <span class="text-xs font-bold text-darkCocoa/80 bg-white px-3.5 py-1.5 rounded-full border border-dustyPink">
+                        Kode Pesanan: <b id="payHeaderOrderCode" class="font-mono text-roseBrown">flowerfess-00</b>
+                    </span>
+                </div>
             </div>
 
-            <!-- Ringkasan Lengkap Pesanan -->
-            <div class="bg-white/95 rounded-3xl p-5 sm:p-6 border border-dustyPink/80 shadow-2xs space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-softBlush pb-3.5">
+            <!-- GATE A: LOGIN EMAIL WAJIB SEBELUM ANTREAN & PEMBAYARAN -->
+            <div id="gateEmailLoginBox" class="bg-white/95 rounded-3xl p-5 sm:p-7 border border-dustyPink/80 shadow-2xs space-y-4">
+                <div class="flex items-start gap-3">
+                    <span class="w-10 h-10 rounded-2xl bg-softBlush border border-dustyPink flex items-center justify-center text-xl emoji-font shrink-0">🔐</span>
                     <div>
-                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-roseBrown block">Ringkasan Pesanan</span>
-                        <h2 id="paySummaryPackage" class="text-lg sm:text-xl font-bold text-darkCocoa mt-0.5">🌹 Memori Manis</h2>
-                    </div>
-                    <div class="bg-softBlush px-4 py-2.5 rounded-2xl border border-dustyPink text-right">
-                        <span class="text-[11px] font-semibold text-darkCocoa/70 block">Total Harga</span>
-                        <span id="paySummaryTotal" class="text-xl sm:text-2xl font-extrabold text-roseBrown">Rp 15.000</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-darkCocoa">Login Email Wajib untuk Melanjutkan</h3>
+                        <p class="text-xs sm:text-sm text-darkCocoa/70 mt-0.5">
+                            Masukkan alamat email aktif kamu terlebih dahulu sebelum masuk ke antrean pembayaran.
+                        </p>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-                    <div class="bg-creamBg p-3 rounded-xl border border-dustyPink/50">
-                        <span class="text-darkCocoa/60 block">Pengirim:</span>
-                        <b id="paySummarySender" class="text-darkCocoa mt-0.5 block">-</b>
-                    </div>
-                    <div class="bg-creamBg p-3 rounded-xl border border-dustyPink/50">
-                        <span class="text-darkCocoa/60 block">Penerima:</span>
-                        <b id="paySummaryRecipient" class="text-roseBrown mt-0.5 block">-</b>
-                    </div>
-                    <div class="bg-creamBg p-3 rounded-xl border border-dustyPink/50">
-                        <span class="text-darkCocoa/60 block">Jenis Surat:</span>
-                        <b id="paySummaryLetterType" class="text-darkCocoa mt-0.5 block">-</b>
-                    </div>
-                    <div class="bg-creamBg p-3 rounded-xl border border-dustyPink/50">
-                        <span class="text-darkCocoa/60 block">Rincian Biaya:</span>
-                        <b id="paySummaryBreakdown" class="text-darkCocoa mt-0.5 block">-</b>
-                    </div>
-                </div>
+                <form id="emailLoginForm" class="flex flex-col sm:flex-row gap-3">
+                    <input type="email" id="inputBuyerEmail" required autocomplete="email"
+                        placeholder="Contoh: nama@gmail.com"
+                        class="flex-grow px-4 py-3 rounded-xl bg-creamBg border border-dustyPink focus:bg-white focus:border-roseBrown focus:ring-2 focus:ring-dustyPink/50 outline-none text-sm transition">
+                    <button type="submit"
+                        class="py-3 px-6 rounded-xl bg-roseBrown hover:bg-roseBrownDark text-creamBg font-extrabold text-sm transition shrink-0 cursor-pointer">
+                        Masuk &amp; Cek Antrean →
+                    </button>
+                </form>
+                <p id="errBuyerEmail" class="hidden text-xs text-rose-600 font-bold">
+                    <span class="emoji-font">⚠️</span> Masukkan alamat email yang valid terlebih dahulu.
+                </p>
             </div>
 
-            <!-- Pilihan Metode Pembayaran -->
-            <div class="bg-white/95 rounded-3xl p-5 sm:p-7 border border-dustyPink/80 shadow-2xs space-y-6">
-                <div>
-                    <h3 class="text-lg sm:text-xl font-bold text-darkCocoa">Pilih Metode Pembayaran</h3>
-                    <p class="text-xs sm:text-sm text-darkCocoa/65 mt-0.5">Pilih pembayaran melalui QRIS atau Cash on Delivery (COD)</p>
+            <!-- GATE B: RUANG TUNGGU ANTREAN PEMBAYARAN (MAKSIMAL 10 SLOT) -->
+            <div id="paymentQueueBox" class="hidden bg-white/95 rounded-3xl p-6 sm:p-8 border border-dustyPink/80 shadow-2xs text-center space-y-4">
+                <div class="text-4xl emoji-font">⏳</div>
+                <h3 class="text-lg sm:text-xl font-bold text-darkCocoa">Antrean Pembayaran Sedang Penuh</h3>
+                <p class="text-xs sm:text-sm text-darkCocoa/75 max-w-lg mx-auto leading-relaxed">
+                    Untuk mencegah server/koneksi lag saat ramai, akses pembayaran dibuka maksimal <b>10 orang</b> secara bersamaan.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4 bg-softBlush/70 border border-dustyPink rounded-2xl p-4 max-w-md mx-auto text-xs sm:text-sm">
+                    <div>Slot Aktif: <b id="queueActiveCountText" class="text-roseBrown">10 / 10</b></div>
+                    <div>Nomor Antrean Kamu: <b id="queuePositionText" class="text-roseBrown">#1</b></div>
+                </div>
+                <p class="text-[11px] text-darkCocoa/60">Biarkan halaman ini terbuka—kamu akan masuk otomatis begitu slot kosong.</p>
+                <button type="button" id="btnCancelQueue"
+                    class="px-4 py-2 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-xs font-bold text-darkCocoa transition cursor-pointer">
+                    Kembali ke Form
+                </button>
+            </div>
+
+            <!-- AREA PEMBAYARAN UTAMA (SETELAH LOGIN EMAIL & DAPAT SLOT) -->
+            <div id="paymentMainContent" class="hidden space-y-6">
+
+                <!-- Ringkasan Lengkap Pesanan -->
+                <div class="bg-white/95 rounded-3xl p-5 sm:p-6 border border-dustyPink/80 shadow-2xs space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-softBlush pb-3.5">
+                        <div>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-roseBrown block">Ringkasan Pesanan</span>
+                            <h2 id="paySummaryPackage" class="text-lg sm:text-xl font-bold text-darkCocoa mt-0.5">🌹 Memori Manis</h2>
+                        </div>
+                        <div class="bg-softBlush px-4 py-2.5 rounded-2xl border border-dustyPink text-right">
+                            <span class="text-[11px] font-semibold text-darkCocoa/70 block">Total Harga</span>
+                            <span id="paySummaryTotal" class="text-xl sm:text-2xl font-extrabold text-roseBrown">Rp 15.000</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                        <div class="bg-creamBg p-3 rounded-xl border border-dustyPink/50">
+                            <span class="text-darkCocoa/60 block">Pengirim:</span>
+                            <b id="paySummarySender" class="text-darkCocoa mt-0.5 block">-</b>
+                        </div>
+                        <div class="bg-creamBg p-3 rounded-xl border border-dustyPink/50">
+                            <span class="text-darkCocoa/60 block">Penerima:</span>
+                            <b id="paySummaryRecipient" class="text-roseBrown mt-0.5 block">-</b>
+                        </div>
+                        <div class="bg-creamBg p-3 rounded-xl border border-dustyPink/50">
+                            <span class="text-darkCocoa/60 block">Jenis Surat:</span>
+                            <b id="paySummaryLetterType" class="text-darkCocoa mt-0.5 block">-</b>
+                        </div>
+                        <div class="bg-creamBg p-3 rounded-xl border border-dustyPink/50">
+                            <span class="text-darkCocoa/60 block">Rincian Biaya:</span>
+                            <b id="paySummaryBreakdown" class="text-darkCocoa mt-0.5 block">-</b>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <!-- QRIS -->
-                    <button type="button" id="btnMethodQris"
-                        class="text-left p-5 rounded-2xl border-2 border-roseBrown bg-softBlush/75 transition flex items-start justify-between gap-3 cursor-pointer">
-                        <div class="flex items-start gap-3">
-                            <span class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-xl emoji-font border border-dustyPink shrink-0">📱</span>
-                            <div>
-                                <h4 class="font-bold text-sm sm:text-base text-darkCocoa">QRIS (Transfer Instan)</h4>
-                                <p class="text-xs text-darkCocoa/75 mt-0.5">Scan kode QRIS &amp; unggah bukti transfer</p>
-                            </div>
-                        </div>
-                        <span id="radioQrisIndicator" class="w-5 h-5 rounded-full bg-roseBrown text-creamBg text-xs flex items-center justify-center font-bold shrink-0">✓</span>
-                    </button>
+                <!-- Pilihan Metode Pembayaran -->
+                <div class="bg-white/95 rounded-3xl p-5 sm:p-7 border border-dustyPink/80 shadow-2xs space-y-6">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-darkCocoa">Pilih Metode Pembayaran</h3>
+                        <p class="text-xs sm:text-sm text-darkCocoa/65 mt-0.5">Pilih pembayaran melalui QRIS atau Cash on Delivery (COD)</p>
+                    </div>
 
-                    <!-- COD -->
-                    <button type="button" id="btnMethodCod"
-                        class="text-left p-5 rounded-2xl border-2 border-dustyPink/75 bg-creamBg hover:border-roseBrown transition flex items-start justify-between gap-3 cursor-pointer">
-                        <div class="flex items-start gap-3">
-                            <span class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-xl emoji-font border border-dustyPink shrink-0">💵</span>
-                            <div>
-                                <h4 class="font-bold text-sm sm:text-base text-darkCocoa">COD (Cash on Delivery)</h4>
-                                <p id="codOptionSubtitle" class="text-xs text-darkCocoa/75 mt-0.5">Bayar tunai sesuai tenggat hari Senin</p>
-                            </div>
-                        </div>
-                        <span id="radioCodIndicator" class="w-5 h-5 rounded-full border border-dustyPink bg-white text-transparent text-xs flex items-center justify-center font-bold shrink-0">✓</span>
-                    </button>
-                </div>
-
-                <!-- Panel Detail QRIS -->
-                <div id="panelQrisPayment" class="bg-softBlush/55 rounded-3xl p-5 sm:p-6 border border-dustyPink space-y-5">
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-                        <!-- Gambar QRIS Dinamis -->
-                        <div class="md:col-span-5 flex flex-col items-center">
-                            <div class="bg-white p-4 rounded-2xl border-2 border-dustyPink shadow-2xs w-full max-w-[260px] text-center space-y-2.5">
-                                <div class="flex items-center justify-between border-b border-softBlush pb-2">
-                                    <span class="font-extrabold text-sm text-darkCocoa">QRIS PEMBAYARAN</span>
-                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-softBlush text-roseBrown">FLOWERFESS</span>
-                                </div>
-                                <div id="qrisGraphicBox" class="bg-white p-2 rounded-xl border border-dustyPink/50 flex items-center justify-center mx-auto w-44 h-44 overflow-hidden">
-                                    <!-- Gambar QRIS dari pengaturan moderator atau SVG default -->
-                                </div>
-                                <p class="text-[11px] text-darkCocoa/70">Scan dengan DANA, GoPay, OVO, ShopeePay, atau Mobile Banking</p>
-                            </div>
-                        </div>
-
-                        <!-- Nominal & Upload Bukti Transfer Wajib -->
-                        <div class="md:col-span-7 space-y-4">
-                            <div class="bg-white p-4 rounded-2xl border border-dustyPink/70 flex flex-wrap items-center justify-between gap-2">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- QRIS -->
+                        <button type="button" id="btnMethodQris"
+                            class="text-left p-5 rounded-2xl border-2 border-roseBrown bg-softBlush/75 transition flex items-start justify-between gap-3 cursor-pointer">
+                            <div class="flex items-start gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-xl emoji-font border border-dustyPink shrink-0">📱</span>
                                 <div>
-                                    <span class="text-xs text-darkCocoa/65 block">Nominal Pembayaran:</span>
-                                    <span id="qrisNominalDisplay" class="text-2xl font-extrabold text-roseBrown">Rp 15.000</span>
+                                    <h4 class="font-bold text-sm sm:text-base text-darkCocoa">QRIS (Transfer Instan)</h4>
+                                    <p class="text-xs text-darkCocoa/75 mt-0.5">Scan kode QRIS &amp; unggah bukti transfer (10 menit)</p>
                                 </div>
-                                <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-softBlush text-roseBrown">Batas Bayar 12 Jam</span>
+                            </div>
+                            <span id="radioQrisIndicator" class="w-5 h-5 rounded-full bg-roseBrown text-creamBg text-xs flex items-center justify-center font-bold shrink-0">✓</span>
+                        </button>
+
+                        <!-- COD -->
+                        <button type="button" id="btnMethodCod"
+                            class="text-left p-5 rounded-2xl border-2 border-dustyPink/75 bg-creamBg hover:border-roseBrown transition flex items-start justify-between gap-3 cursor-pointer">
+                            <div class="flex items-start gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-xl emoji-font border border-dustyPink shrink-0">💵</span>
+                                <div>
+                                    <h4 class="font-bold text-sm sm:text-base text-darkCocoa">COD (Cash on Delivery)</h4>
+                                    <p id="codOptionSubtitle" class="text-xs text-darkCocoa/75 mt-0.5">Bayar tunai sesuai tenggat hari Senin</p>
+                                </div>
+                            </div>
+                            <span id="radioCodIndicator" class="w-5 h-5 rounded-full border border-dustyPink bg-white text-transparent text-xs flex items-center justify-center font-bold shrink-0">✓</span>
+                        </button>
+                    </div>
+
+                    <!-- FASE 2A-1: INFO PRA-LANJUT QRIS (QRIS & TIMER BARU MUNCUL SETELAH KLIK LANJUT) -->
+                    <div id="qrisPreProceedBox" class="bg-softBlush/55 rounded-3xl p-5 sm:p-6 border border-dustyPink space-y-4">
+                        <div class="bg-white p-4 rounded-2xl border border-dustyPink/70 text-xs sm:text-sm text-darkCocoa/85 leading-relaxed space-y-1">
+                            <p class="font-bold text-roseBrown"><span class="emoji-font">⏱️</span> Siap Bayar via QRIS (Batas Waktu 10 Menit)</p>
+                            <p>
+                                Kode QRIS, nominal pembayaran, unggah bukti transfer, tombol batalkan pesanan, dan <b>timer 10 menit</b> akan muncul setelah kamu menekan tombol <b>Lanjut Konfirmasi Pembayaran</b> di bawah.
+                            </p>
+                        </div>
+
+                        <button type="button" id="btnProceedQrisStep"
+                            class="w-full py-4 px-6 rounded-2xl bg-roseBrown hover:bg-roseBrownDark text-creamBg font-extrabold text-sm sm:text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Lanjut Konfirmasi Pembayaran QRIS (10 Menit) →</span>
+                        </button>
+                    </div>
+
+                    <!-- FASE 2A-2: PANEL DETAIL COD -->
+                    <div id="panelCodPayment" class="hidden bg-softBlush/55 rounded-3xl p-5 sm:p-6 border border-dustyPink space-y-4">
+                        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-dustyPink/80 space-y-1.5">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-roseBrown"><span class="emoji-font">📅</span> Tenggat Pembayaran COD</span>
+                            <h4 id="codDeadlineTitle" class="text-lg sm:text-xl font-extrabold text-darkCocoa">Hari Senin • Pukul 15:00 WIB</h4>
+                            <p class="text-xs sm:text-sm text-darkCocoa/80">
+                                Silakan lakukan pembayaran tunai sebesar <b id="codNominalDisplay" class="text-roseBrown">Rp 15.000</b> di <b id="codLocationDisplay">Stand Pengumpulan Flowerfess</b> sebelum batas waktu berakhir.
+                            </p>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900 flex items-start gap-2.5 leading-relaxed">
+                            <span class="text-base shrink-0 emoji-font">⏳</span>
+                            <p>
+                                <b>Catatan:</b> Pesanan COD yang belum dilunasi melewati batas hari &amp; jam tenggat di atas akan otomatis dibatalkan.
+                            </p>
+                        </div>
+
+                        <button type="button" id="btnConfirmCreateCodOrder"
+                            class="w-full py-4 px-6 rounded-2xl bg-roseBrown hover:bg-roseBrownDark text-creamBg font-extrabold text-sm sm:text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Konfirmasi &amp; Buat Pesanan ✓</span>
+                        </button>
+                    </div>
+
+                    <!-- FASE 2B: PANEL AKTIF QRIS 10 MENIT (ANTI-REFRESH) -->
+                    <div id="panelQrisPayment" class="hidden bg-softBlush/55 rounded-3xl p-5 sm:p-6 border border-dustyPink space-y-5">
+                        <div class="bg-rose-50 border border-rose-200 rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+                            <span class="text-xs sm:text-sm font-bold text-rose-800">
+                                <span class="emoji-font">⏳</span> Batas Waktu Pembayaran QRIS (10 Menit)
+                            </span>
+                            <span id="qrisCountdownDisplay" class="font-mono text-lg sm:text-xl font-extrabold text-rose-700 tabular-nums">10:00</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                            <!-- Gambar QRIS Dinamis -->
+                            <div class="md:col-span-5 flex flex-col items-center">
+                                <div class="bg-white p-4 rounded-2xl border-2 border-dustyPink shadow-2xs w-full max-w-[260px] text-center space-y-2.5">
+                                    <div class="flex items-center justify-between border-b border-softBlush pb-2">
+                                        <span class="font-extrabold text-sm text-darkCocoa">QRIS PEMBAYARAN</span>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-softBlush text-roseBrown">FLOWERFESS</span>
+                                    </div>
+                                    <div id="qrisGraphicBox" class="bg-white p-2 rounded-xl border border-dustyPink/50 flex items-center justify-center mx-auto w-44 h-44 overflow-hidden">
+                                        <!-- Gambar QRIS dari pengaturan moderator atau SVG default -->
+                                    </div>
+                                    <p class="text-[11px] text-darkCocoa/70">Scan dengan DANA, GoPay, OVO, ShopeePay, atau Mobile Banking</p>
+                                </div>
                             </div>
 
-                            <div class="bg-white p-4 rounded-2xl border-2 border-dashed border-roseBrown/60 space-y-3">
-                                <div class="flex items-center justify-between gap-2">
-                                    <label for="inputPaymentProof" class="text-xs sm:text-sm font-bold text-darkCocoa">
-                                        <span class="emoji-font">🧾</span> Upload Bukti Transfer (JPG / PNG) <span class="text-rose-600">*</span>
-                                    </label>
-                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-softBlush text-roseBrown">Wajib</span>
+                            <!-- Nominal & Upload Bukti Transfer Wajib -->
+                            <div class="md:col-span-7 space-y-4">
+                                <div class="bg-white p-4 rounded-2xl border border-dustyPink/70 flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <span class="text-xs text-darkCocoa/65 block">Nominal Pembayaran:</span>
+                                        <span id="qrisNominalDisplay" class="text-2xl font-extrabold text-roseBrown">Rp 15.000</span>
+                                    </div>
+                                    <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-softBlush text-roseBrown">Batas Bayar 10 Menit</span>
                                 </div>
 
-                                <input type="file" id="inputPaymentProof" accept="image/png, image/jpeg, image/jpg, image/webp" class="hidden">
-
-                                <div id="proofUploadZone" class="rounded-xl bg-creamBg hover:bg-softBlush/60 border border-dustyPink p-4 text-center cursor-pointer transition space-y-1">
-                                    <div class="text-2xl emoji-font">📸</div>
-                                    <p class="text-xs font-bold text-darkCocoa">Ketuk di sini untuk memilih foto bukti transfer</p>
-                                    <p class="text-[11px] text-darkCocoa/60">Format JPG atau PNG</p>
-                                </div>
-
-                                <div id="proofPreviewWrapper" class="hidden bg-creamBg rounded-xl p-3 border border-emerald-300 space-y-2.5">
+                                <div class="bg-white p-4 rounded-2xl border-2 border-dashed border-roseBrown/60 space-y-3">
                                     <div class="flex items-center justify-between gap-2">
-                                        <span id="proofFileLabel" class="text-xs font-bold text-emerald-800 truncate max-w-[190px] sm:max-w-[240px]">✅ bukti-transfer.jpg</span>
-                                        <div class="flex items-center gap-1.5">
-                                            <button type="button" id="btnReplaceProof" class="px-2.5 py-1 rounded-lg bg-white hover:bg-softBlush border border-dustyPink text-[11px] font-bold text-darkCocoa cursor-pointer">Ganti</button>
-                                            <button type="button" id="btnClearProof" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[11px] font-bold text-rose-700 cursor-pointer">Hapus</button>
+                                        <label for="inputPaymentProof" class="text-xs sm:text-sm font-bold text-darkCocoa">
+                                            <span class="emoji-font">🧾</span> Upload Bukti Transfer (JPG / PNG) <span class="text-rose-600">*</span>
+                                        </label>
+                                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-softBlush text-roseBrown">Wajib</span>
+                                    </div>
+
+                                    <input type="file" id="inputPaymentProof" accept="image/png, image/jpeg, image/jpg, image/webp" class="hidden">
+
+                                    <div id="proofUploadZone" class="rounded-xl bg-creamBg hover:bg-softBlush/60 border border-dustyPink p-4 text-center cursor-pointer transition space-y-1">
+                                        <div class="text-2xl emoji-font">📸</div>
+                                        <p class="text-xs font-bold text-darkCocoa">Ketuk di sini untuk memilih foto bukti transfer</p>
+                                        <p class="text-[11px] text-darkCocoa/60">Format JPG atau PNG</p>
+                                    </div>
+
+                                    <div id="proofPreviewWrapper" class="hidden bg-creamBg rounded-xl p-3 border border-emerald-300 space-y-2.5">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span id="proofFileLabel" class="text-xs font-bold text-emerald-800 truncate max-w-[190px] sm:max-w-[240px]">✅ bukti-transfer.jpg</span>
+                                            <div class="flex items-center gap-1.5">
+                                                <button type="button" id="btnReplaceProof" class="px-2.5 py-1 rounded-lg bg-white hover:bg-softBlush border border-dustyPink text-[11px] font-bold text-darkCocoa cursor-pointer">Ganti</button>
+                                                <button type="button" id="btnClearProof" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[11px] font-bold text-rose-700 cursor-pointer">Hapus</button>
+                                            </div>
+                                        </div>
+                                        <div class="rounded-lg overflow-hidden border border-dustyPink/60 bg-white max-h-48 flex items-center justify-center">
+                                            <img id="proofImagePreview" src="" alt="Pratinjau Bukti Transfer" class="max-h-48 w-auto object-contain">
                                         </div>
                                     </div>
-                                    <div class="rounded-lg overflow-hidden border border-dustyPink/60 bg-white max-h-48 flex items-center justify-center">
-                                        <img id="proofImagePreview" src="" alt="Pratinjau Bukti Transfer" class="max-h-48 w-auto object-contain">
-                                    </div>
-                                </div>
 
-                                <p id="errProofMissing" class="hidden text-xs text-rose-600 font-bold">
-                                    <span class="emoji-font">⚠️</span> Silakan unggah foto bukti transfer QRIS terlebih dahulu.
-                                </p>
+                                    <p id="errProofMissing" class="hidden text-xs text-rose-600 font-bold">
+                                        <span class="emoji-font">⚠️</span> Silakan unggah foto bukti transfer QRIS terlebih dahulu.
+                                    </p>
+                                </div>
                             </div>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <button type="button" id="btnConfirmCreateOrder"
+                                class="w-full py-4 px-6 rounded-2xl bg-roseBrown hover:bg-roseBrownDark text-creamBg font-extrabold text-sm sm:text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                                <span>Konfirmasi &amp; Buat Pesanan ✓</span>
+                            </button>
+                            <button type="button" id="btnCancelQrisOrder"
+                                class="w-full py-3 px-6 rounded-2xl bg-white hover:bg-rose-50 text-rose-700 font-extrabold text-xs sm:text-sm border border-rose-300 transition flex items-center justify-center gap-2 cursor-pointer">
+                                <span>Batalkan Pesanan</span>
+                            </button>
                         </div>
                     </div>
                 </div>
-
-                <!-- Panel Detail COD -->
-                <div id="panelCodPayment" class="hidden bg-softBlush/55 rounded-3xl p-5 sm:p-6 border border-dustyPink space-y-4">
-                    <div class="bg-white p-4 sm:p-5 rounded-2xl border border-dustyPink/80 space-y-1.5">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-roseBrown"><span class="emoji-font">📅</span> Tenggat Pembayaran COD</span>
-                        <h4 id="codDeadlineTitle" class="text-lg sm:text-xl font-extrabold text-darkCocoa">Hari Senin • Pukul 15:00 WIB</h4>
-                        <p class="text-xs sm:text-sm text-darkCocoa/80">
-                            Silakan lakukan pembayaran tunai sebesar <b id="codNominalDisplay" class="text-roseBrown">Rp 15.000</b> di <b id="codLocationDisplay">Stand Pengumpulan Flowerfess</b> sebelum batas waktu berakhir.
-                        </p>
-                    </div>
-                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900 flex items-start gap-2.5 leading-relaxed">
-                        <span class="text-base shrink-0 emoji-font">⏳</span>
-                        <p>
-                            <b>Catatan:</b> Pesanan COD yang belum dilunasi melewati batas hari &amp; jam tenggat di atas akan otomatis dibatalkan.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Tombol Konfirmasi & Buat Pesanan -->
-                <button type="button" id="btnConfirmCreateOrder"
-                    class="w-full py-4 px-6 rounded-2xl bg-roseBrown hover:bg-roseBrownDark text-creamBg font-extrabold text-sm sm:text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
-                    <span>Konfirmasi &amp; Buat Pesanan ✓</span>
-                </button>
             </div>
         </section>
 
@@ -761,7 +848,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-dustyPink pb-3">
                         <div>
                             <span class="text-[10px] uppercase tracking-wider text-darkCocoa/60 font-bold block">Kode Pesanan Unik</span>
-                            <span id="ticketCodeDisplay" class="font-mono text-xl font-extrabold text-roseBrown">TNF-XXXX</span>
+                            <span id="ticketCodeDisplay" class="font-mono text-xl font-extrabold text-roseBrown">flowerfess-00</span>
                         </div>
                         <span id="ticketStatusPill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-200">
                             ⏳ MENUNGGU KONFIRMASI
@@ -797,6 +884,14 @@
                         <span class="text-base shrink-0 emoji-font">💌</span>
                         <p>
                             <b>Desain Surat Custom Terkirim:</b> Desain surat custom kamu telah otomatis dikirimkan ke panitia untuk dicetak.
+                        </p>
+                    </div>
+
+                    <!-- Info Bukti QRIS Terkirim ke Mode Moderator (Khusus QRIS) -->
+                    <div id="ticketQrisModeratorNotice" class="hidden bg-white rounded-xl p-3.5 border border-sky-300 text-xs text-darkCocoa/85 flex items-start gap-2.5">
+                        <span class="text-base shrink-0 emoji-font">🧾</span>
+                        <p>
+                            <b>Bukti Pembayaran QRIS Masuk ke Moderator:</b> Bukti transfer QRIS kamu telah tersimpan dan dapat dilihat langsung oleh panitia di mode moderator.
                         </p>
                     </div>
                 </div>
@@ -845,6 +940,15 @@
         const COMPAT_SETTINGS_KEYS = ["tnf_settings", "flowerfest_settings", "tiger_netz_flowerfess_settings_v1"];
         const MAX_CARD_STICKERS = 12;
 
+        // Konfigurasi tambahan: Login Email, Antrean Pembayaran (10 slot), QRIS 10 Menit Anti-Refresh, Kode flowerfess-00
+        const STORAGE_AUTH_EMAIL = "tnf_buyer_email_v1";
+        const STORAGE_QRIS_SESSION = "tnf_qris_10m_session_v1";
+        const STORAGE_FLOWERFESS_SEQ = "tnf_flowerfess_order_seq_v1";
+        const STORAGE_QUEUE_SLOTS = "tnf_payment_queue_slots_v1";
+        const MAX_PAYMENT_QUEUE_SLOTS = 10;
+        const QRIS_DURATION_MS = 10 * 60 * 1000; // 10 menit
+        const QUEUE_HEARTBEAT_TTL_MS = 45 * 1000;
+
         const DEFAULT_PACKAGES = [
             {
                 id: "memori-manis",
@@ -885,7 +989,8 @@
 
         let orderState = {
             step: 1,
-            orderId: createUniqueOrderCode(),
+            orderId: "",
+            buyerEmail: "",
             isSecretAdmirer: false,
             senderName: "",
             recipientName: "",
@@ -903,20 +1008,23 @@
             fontStyleLabel: "Klasik Elegan",
             fontStyleClass: "font-display text-base sm:text-lg font-semibold",
             paymentMethod: "QRIS",
+            qrisSessionActive: false,
+            qrisExpiryTimestamp: 0,
             proofDataUrl: "",
             proofFileName: ""
         };
 
+        let qrisCountdownInterval = null;
+        let queuePollInterval = null;
+
         // =========================================================================
-        // 2. HELPER FUNCTIONS
+        // 2. HELPER FUNCTIONS & FORMAT KODE PESANAN flowerfess-00
         // =========================================================================
         function createUniqueOrderCode() {
-            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-            let suffix = "";
-            for (let i = 0; i < 5; i++) {
-                suffix += chars.charAt(Math.floor(Math.random() * chars.length));
-            }
-            return `TNF-${suffix}`;
+            const rawSeq = localStorage.getItem(STORAGE_FLOWERFESS_SEQ);
+            const nextNum = rawSeq === null ? 0 : parseInt(rawSeq, 10) + 1;
+            localStorage.setItem(STORAGE_FLOWERFESS_SEQ, String(nextNum));
+            return `flowerfess-${String(nextNum).padStart(2, "0")}`;
         }
 
         function formatRupiah(num) {
@@ -1068,7 +1176,6 @@
                 return;
             }
 
-            // Posisi awal agak bervariasi biar tidak numpuk tepat di 1 titik
             const presets = [
                 { x: 18, y: 26 }, { x: 82, y: 26 }, { x: 16, y: 74 }, { x: 84, y: 74 },
                 { x: 50, y: 23 }, { x: 24, y: 50 }, { x: 76, y: 50 }, { x: 50, y: 76 },
@@ -1127,7 +1234,6 @@
                 });
                 el.appendChild(delBtn);
 
-                // Pointer drag (mendukung sentuhan layar HP & mouse desktop)
                 el.addEventListener("pointerdown", (startEv) => {
                     if (startEv.target === delBtn) return;
                     startEv.preventDefault();
@@ -1268,14 +1374,12 @@
             document.getElementById("addonPriceTag").textContent = `+${formatRupiah(addonPrice)}`;
             document.getElementById("previewActivePackagePill").innerHTML = `<span class="emoji-font">${pkg.emoji || "🌹"}</span> ${pkg.name}`;
 
-            // Pratinjau A: Label Kertas Standar
             document.getElementById("stdCardEmoji").textContent = pkg.emoji || "🌹";
             document.getElementById("stdCardRecipient").textContent = toName;
             document.getElementById("stdCardClass").textContent = toClass;
             document.getElementById("stdCardSender").textContent = fromName;
             document.getElementById("stdCardPackage").textContent = pkg.name;
 
-            // Pratinjau B: Custom Letter Studio
             const surfaceEl = document.getElementById("customCardSurface");
             surfaceEl.className = `${orderState.paperThemeClass} relative w-full min-h-[370px] sm:min-h-[400px] rounded-2xl p-6 flex flex-col justify-between overflow-hidden transition-all duration-300`;
 
@@ -1299,7 +1403,6 @@
             bodyEl.className = `${orderState.fontStyleClass} text-center leading-relaxed break-words w-full whitespace-pre-line`;
             bodyEl.textContent = String(orderState.letterBody || "").trim() || "Semoga harimu selalu dipenuhi senyum dan hal-hal baik ya! ✨";
 
-            // Ringkasan Biaya Step 1
             document.getElementById("summaryStep1PkgName").textContent = `Paket ${pkg.name}`;
             document.getElementById("summaryStep1PkgPrice").textContent = formatRupiah(pkg.price);
 
@@ -1359,7 +1462,6 @@
                 const theme = palettes[orderState.paperThemeId] || palettes["cream-klasik"];
                 const pkg = getCurrentPackage();
 
-                // Latar kertas & bingkai ganda
                 ctx.fillStyle = theme.bg;
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -1369,7 +1471,6 @@
                 ctx.lineWidth = 2;
                 ctx.strokeRect(44, 44, canvas.width - 88, canvas.height - 88);
 
-                // Header
                 ctx.fillStyle = theme.accent;
                 ctx.font = `700 22px 'Plus Jakarta Sans', ${emojiStack}`;
                 ctx.textAlign = "left";
@@ -1384,7 +1485,6 @@
                 ctx.textAlign = "right";
                 ctx.fillText(pkg.emoji || "🌹", canvas.width - 78, 146);
 
-                // Garis pemisah atas
                 ctx.strokeStyle = theme.border;
                 ctx.lineWidth = 2;
                 ctx.beginPath();
@@ -1392,7 +1492,6 @@
                 ctx.lineTo(canvas.width - 78, 184);
                 ctx.stroke();
 
-                // Judul / Sapaan opsional & Isi Pesan
                 ctx.textAlign = "center";
                 let cursorY = 290;
                 const cleanTitle = String(orderState.letterTitle || "").trim();
@@ -1422,13 +1521,11 @@
                     startY += lineHeight;
                 });
 
-                // Garis pemisah bawah
                 ctx.beginPath();
                 ctx.moveTo(78, canvas.height - 170);
                 ctx.lineTo(canvas.width - 78, canvas.height - 170);
                 ctx.stroke();
 
-                // Footer Kartu
                 ctx.textAlign = "left";
                 ctx.fillStyle = theme.accent;
                 ctx.font = `700 20px 'Plus Jakarta Sans', ${emojiStack}`;
@@ -1447,7 +1544,6 @@
                 ctx.font = `700 28px 'Plus Jakarta Sans', ${emojiStack}`;
                 ctx.fillText(getDisplaySenderName("Pengirim"), canvas.width - 78, canvas.height - 84);
 
-                // Gambar semua stiker draggable sesuai koordinat persentase di kartu
                 if (Array.isArray(orderState.placedStickers) && orderState.placedStickers.length > 0) {
                     ctx.save();
                     ctx.font = `76px ${emojiStack}`;
@@ -1468,7 +1564,218 @@
         }
 
         // =========================================================================
-        // 7. NAVIGASI TAHAP 1 -> TAHAP 2 -> TAHAP 3
+        // 7. LOGIN EMAIL, ANTREAN 10 SLOT & TIMER QRIS 10 MENIT ANTI-REFRESH
+        // =========================================================================
+        function isValidEmailAddress(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || "").trim());
+        }
+
+        function syncEmailBadgeUI() {
+            const pill = document.getElementById("emailLoggedInPill");
+            const txt = document.getElementById("loggedInEmailText");
+            if (!pill || !txt) return;
+
+            if (orderState.buyerEmail && isValidEmailAddress(orderState.buyerEmail)) {
+                txt.textContent = orderState.buyerEmail;
+                pill.classList.remove("hidden");
+                pill.classList.add("flex");
+            } else {
+                pill.classList.add("hidden");
+                pill.classList.remove("flex");
+            }
+        }
+
+        function evaluatePaymentQueueSlot(email) {
+            const now = Date.now();
+            let slots = [];
+            try {
+                const raw = JSON.parse(localStorage.getItem(STORAGE_QUEUE_SLOTS) || "[]");
+                if (Array.isArray(raw)) {
+                    slots = raw.filter(item => item && item.email && (now - Number(item.lastSeen || 0) <= QUEUE_HEARTBEAT_TTL_MS));
+                }
+            } catch (e) {}
+
+            const existingIdx = slots.findIndex(item => item.email === email);
+            if (existingIdx >= 0) {
+                slots[existingIdx].lastSeen = now;
+                localStorage.setItem(STORAGE_QUEUE_SLOTS, JSON.stringify(slots));
+                return { canEnter: true, activeCount: slots.length, position: 0 };
+            }
+
+            if (slots.length < MAX_PAYMENT_QUEUE_SLOTS) {
+                slots.push({ email, lastSeen: now });
+                localStorage.setItem(STORAGE_QUEUE_SLOTS, JSON.stringify(slots));
+                return { canEnter: true, activeCount: slots.length, position: 0 };
+            }
+
+            localStorage.setItem(STORAGE_QUEUE_SLOTS, JSON.stringify(slots));
+            return {
+                canEnter: false,
+                activeCount: slots.length,
+                position: slots.length - MAX_PAYMENT_QUEUE_SLOTS + 1
+            };
+        }
+
+        function releasePaymentQueueSlot(email) {
+            try {
+                const raw = JSON.parse(localStorage.getItem(STORAGE_QUEUE_SLOTS) || "[]");
+                const filtered = Array.isArray(raw) ? raw.filter(item => item.email !== email) : [];
+                localStorage.setItem(STORAGE_QUEUE_SLOTS, JSON.stringify(filtered));
+            } catch (e) {}
+        }
+
+        function enterQueueOrPaymentMain() {
+            clearInterval(queuePollInterval);
+
+            const runCheck = () => {
+                const res = evaluatePaymentQueueSlot(orderState.buyerEmail);
+                if (res.canEnter) {
+                    clearInterval(queuePollInterval);
+                    document.getElementById("paymentQueueBox").classList.add("hidden");
+                    document.getElementById("paymentMainContent").classList.remove("hidden");
+                    setPaymentMethod(orderState.paymentMethod);
+                } else {
+                    document.getElementById("paymentMainContent").classList.add("hidden");
+                    document.getElementById("paymentQueueBox").classList.remove("hidden");
+                    document.getElementById("queueActiveCountText").textContent = `${res.activeCount} / ${MAX_PAYMENT_QUEUE_SLOTS}`;
+                    document.getElementById("queuePositionText").textContent = `#${res.position}`;
+                }
+            };
+
+            runCheck();
+            queuePollInterval = setInterval(runCheck, 4000);
+        }
+
+        function saveQrisSessionToStorage() {
+            const payload = {
+                orderId: orderState.orderId,
+                buyerEmail: orderState.buyerEmail,
+                expiryTimestamp: orderState.qrisExpiryTimestamp,
+                snapshot: {
+                    isSecretAdmirer: orderState.isSecretAdmirer,
+                    senderName: orderState.senderName,
+                    recipientName: orderState.recipientName,
+                    recipientClass: orderState.recipientClass,
+                    recipientIg: orderState.recipientIg,
+                    selectedPackageId: orderState.selectedPackageId,
+                    isCustomLetter: orderState.isCustomLetter,
+                    letterTitle: orderState.letterTitle,
+                    letterBody: orderState.letterBody,
+                    placedStickers: orderState.placedStickers,
+                    paperThemeId: orderState.paperThemeId,
+                    paperThemeLabel: orderState.paperThemeLabel,
+                    paperThemeClass: orderState.paperThemeClass,
+                    fontStyleId: orderState.fontStyleId,
+                    fontStyleLabel: orderState.fontStyleLabel,
+                    fontStyleClass: orderState.fontStyleClass,
+                    proofDataUrl: orderState.proofDataUrl,
+                    proofFileName: orderState.proofFileName
+                }
+            };
+            try {
+                localStorage.setItem(STORAGE_QRIS_SESSION, JSON.stringify(payload));
+            } catch (e) {}
+        }
+
+        function clearQrisSessionStorage() {
+            orderState.qrisSessionActive = false;
+            orderState.qrisExpiryTimestamp = 0;
+            clearInterval(qrisCountdownInterval);
+            qrisCountdownInterval = null;
+            try {
+                localStorage.removeItem(STORAGE_QRIS_SESSION);
+            } catch (e) {}
+        }
+
+        function startQris10MinuteCountdown() {
+            clearInterval(qrisCountdownInterval);
+            const displayEl = document.getElementById("qrisCountdownDisplay");
+
+            const tick = () => {
+                const remainingMs = Number(orderState.qrisExpiryTimestamp || 0) - Date.now();
+                if (remainingMs <= 0) {
+                    if (displayEl) displayEl.textContent = "00:00";
+                    cancelQrisOrder(true);
+                    return;
+                }
+                const totalSec = Math.floor(remainingMs / 1000);
+                const mins = Math.floor(totalSec / 60);
+                const secs = totalSec % 60;
+                if (displayEl) {
+                    displayEl.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+                }
+            };
+
+            tick();
+            qrisCountdownInterval = setInterval(tick, 1000);
+        }
+
+        function activateQrisWaitingPanel(isRestored = false) {
+            orderState.paymentMethod = "QRIS";
+            orderState.qrisSessionActive = true;
+            if (!isRestored || !orderState.qrisExpiryTimestamp) {
+                orderState.qrisExpiryTimestamp = Date.now() + QRIS_DURATION_MS;
+            }
+            saveQrisSessionToStorage();
+
+            document.getElementById("gateEmailLoginBox").classList.add("hidden");
+            document.getElementById("paymentQueueBox").classList.add("hidden");
+            document.getElementById("paymentMainContent").classList.remove("hidden");
+            document.getElementById("qrisPreProceedBox").classList.add("hidden");
+            document.getElementById("panelCodPayment").classList.add("hidden");
+            document.getElementById("panelQrisPayment").classList.remove("hidden");
+
+            const pkg = getCurrentPackage();
+            const addon = getCurrentAddonPrice();
+            const total = getGrandTotal();
+            const formattedIg = orderState.recipientIg.trim().startsWith("@")
+                ? orderState.recipientIg.trim()
+                : `@${orderState.recipientIg.trim()}`;
+
+            document.getElementById("payHeaderOrderCode").textContent = orderState.orderId;
+            document.getElementById("paySummaryPackage").textContent = `${pkg.emoji || "🌹"} ${pkg.name}`;
+            document.getElementById("paySummaryTotal").textContent = formatRupiah(total);
+            document.getElementById("paySummarySender").textContent = getDisplaySenderName("-");
+            document.getElementById("paySummaryRecipient").textContent = `${orderState.recipientName.trim()} (${orderState.recipientClass.trim()}) • ${formattedIg}`;
+            document.getElementById("paySummaryLetterType").textContent = orderState.isCustomLetter
+                ? `💌 Add-On Custom Surat (${orderState.paperThemeLabel})`
+                : "🏷️ Label Kertas Standar (Gratis)";
+            document.getElementById("paySummaryBreakdown").textContent = orderState.isCustomLetter
+                ? `${formatRupiah(pkg.price)} + ${formatRupiah(addon)}`
+                : `${formatRupiah(pkg.price)} + Rp 0`;
+            document.getElementById("qrisNominalDisplay").textContent = formatRupiah(total);
+
+            renderQrisDisplay();
+            startQris10MinuteCountdown();
+        }
+
+        function cancelQrisOrder(isExpired = false) {
+            if (!isExpired) {
+                const ok = confirm("Batalkan pesanan QRIS ini? Batas waktu 10 menit akan dihentikan.");
+                if (!ok) return;
+            }
+
+            releasePaymentQueueSlot(orderState.buyerEmail);
+            clearQrisSessionStorage();
+
+            orderState.proofDataUrl = "";
+            orderState.proofFileName = "";
+            document.getElementById("inputPaymentProof").value = "";
+            document.getElementById("proofPreviewWrapper").classList.add("hidden");
+            document.getElementById("proofUploadZone").classList.remove("hidden");
+
+            document.getElementById("panelQrisPayment").classList.add("hidden");
+            document.getElementById("qrisPreProceedBox").classList.remove("hidden");
+
+            showToast(
+                isExpired ? "Waktu pembayaran QRIS (10 menit) habis. Pesanan dibatalkan." : "Pesanan QRIS dibatalkan.",
+                "⚠️"
+            );
+            goToStep1Form();
+        }
+
+        // =========================================================================
+        // 8. NAVIGASI TAHAP 1 -> TAHAP 2 -> TAHAP 3
         // =========================================================================
         function updateStepperBadges(stepNum) {
             const n1 = document.getElementById("stepNav1");
@@ -1522,11 +1829,17 @@
         }
 
         function setPaymentMethod(method) {
+            if (orderState.qrisSessionActive && method !== "QRIS") {
+                showToast("Selesaikan atau batalkan sesi QRIS 10 menit terlebih dahulu.", "⚠️");
+                return;
+            }
+
             orderState.paymentMethod = method;
             const btnQris = document.getElementById("btnMethodQris");
             const btnCod = document.getElementById("btnMethodCod");
             const radQris = document.getElementById("radioQrisIndicator");
             const radCod = document.getElementById("radioCodIndicator");
+            const preQris = document.getElementById("qrisPreProceedBox");
             const panelQris = document.getElementById("panelQrisPayment");
             const panelCod = document.getElementById("panelCodPayment");
 
@@ -1535,14 +1848,21 @@
                 btnCod.className = "text-left p-5 rounded-2xl border-2 border-dustyPink/75 bg-creamBg hover:border-roseBrown transition flex items-start justify-between gap-3 cursor-pointer";
                 radQris.className = "w-5 h-5 rounded-full bg-roseBrown text-creamBg text-xs flex items-center justify-center font-bold shrink-0";
                 radCod.className = "w-5 h-5 rounded-full border border-dustyPink bg-white text-transparent text-xs flex items-center justify-center font-bold shrink-0";
-                panelQris.classList.remove("hidden");
                 panelCod.classList.add("hidden");
+                if (orderState.qrisSessionActive) {
+                    preQris.classList.add("hidden");
+                    panelQris.classList.remove("hidden");
+                } else {
+                    panelQris.classList.add("hidden");
+                    preQris.classList.remove("hidden");
+                }
             } else {
                 btnCod.className = "text-left p-5 rounded-2xl border-2 border-roseBrown bg-softBlush/75 transition flex items-start justify-between gap-3 cursor-pointer";
                 btnQris.className = "text-left p-5 rounded-2xl border-2 border-dustyPink/75 bg-creamBg hover:border-roseBrown transition flex items-start justify-between gap-3 cursor-pointer";
                 radCod.className = "w-5 h-5 rounded-full bg-roseBrown text-creamBg text-xs flex items-center justify-center font-bold shrink-0";
                 radQris.className = "w-5 h-5 rounded-full border border-dustyPink bg-white text-transparent text-xs flex items-center justify-center font-bold shrink-0";
                 panelCod.classList.remove("hidden");
+                preQris.classList.add("hidden");
                 panelQris.classList.add("hidden");
             }
         }
@@ -1591,6 +1911,10 @@
         function goToStep2Payment() {
             if (!validateStep1Form()) return;
 
+            if (!orderState.orderId) {
+                orderState.orderId = createUniqueOrderCode();
+            }
+
             orderState.step = 2;
             const pkg = getCurrentPackage();
             const addon = getCurrentAddonPrice();
@@ -1619,16 +1943,37 @@
             document.getElementById("codLocationDisplay").textContent = configState.codLocation || "Stand Pengumpulan Flowerfess";
 
             renderQrisDisplay();
-            setPaymentMethod(orderState.paymentMethod);
 
             document.getElementById("step1Container").classList.add("hidden");
             document.getElementById("step3Container").classList.add("hidden");
             document.getElementById("step2Container").classList.remove("hidden");
             updateStepperBadges(2);
             window.scrollTo({ top: 0, behavior: "smooth" });
+
+            if (orderState.qrisSessionActive) {
+                syncEmailBadgeUI();
+                activateQrisWaitingPanel(true);
+                return;
+            }
+
+            if (!isValidEmailAddress(orderState.buyerEmail)) {
+                syncEmailBadgeUI();
+                document.getElementById("gateEmailLoginBox").classList.remove("hidden");
+                document.getElementById("paymentQueueBox").classList.add("hidden");
+                document.getElementById("paymentMainContent").classList.add("hidden");
+            } else {
+                syncEmailBadgeUI();
+                document.getElementById("gateEmailLoginBox").classList.add("hidden");
+                enterQueueOrPaymentMain();
+            }
         }
 
         function goToStep1Form() {
+            if (orderState.qrisSessionActive) {
+                showToast("Kamu sedang dalam sesi QRIS 10 menit. Selesaikan atau klik Batalkan Pesanan.", "⚠️");
+                return;
+            }
+            clearInterval(queuePollInterval);
             orderState.step = 1;
             document.getElementById("step2Container").classList.add("hidden");
             document.getElementById("step3Container").classList.add("hidden");
@@ -1650,18 +1995,22 @@
             const pkg = getCurrentPackage();
             const total = getGrandTotal();
             const senderLabel = getDisplaySenderName("-");
-            const deadlineInfo = isQris ? "Maksimal 12 Jam setelah pemesanan" : getCodDeadlineLabel();
+            const deadlineInfo = isQris ? "Maksimal 10 Menit (QRIS Terkirim ke Moderator)" : getCodDeadlineLabel();
 
-            // Render otomatis PNG surat custom + posisi stiker di latar belakang jika Add-On dipilih
             const customCardPng = orderState.isCustomLetter ? generateCustomLetterPngDataUrl() : "";
             const formattedRecipientIg = orderState.recipientIg.trim().startsWith("@")
                 ? orderState.recipientIg.trim()
                 : `@${orderState.recipientIg.trim()}`;
 
+            // Bukti QRIS disimpan & dikirim khusus untuk metode QRIS (kosong untuk COD)
+            const qrisProofImage = isQris ? orderState.proofDataUrl : "";
+            const qrisProofName = isQris ? (orderState.proofFileName || "bukti-qris.jpg") : "";
+
             const orderRecord = {
                 orderId: orderState.orderId,
+                buyerEmail: orderState.buyerEmail || "-",
                 createdAt: now,
-                deadlineTimestamp: isQris ? (now + 12 * 60 * 60 * 1000) : (now + 72 * 60 * 60 * 1000),
+                deadlineTimestamp: isQris ? (now + QRIS_DURATION_MS) : (now + 72 * 60 * 60 * 1000),
                 deadlineText: deadlineInfo,
                 paymentMethod: orderState.paymentMethod,
                 paymentStatus: isQris ? "QRIS_SUBMITTED" : "PENDING",
@@ -1685,13 +2034,14 @@
                 paperTheme: orderState.isCustomLetter ? orderState.paperThemeLabel : "Label Standar",
                 fontStyle: orderState.isCustomLetter ? orderState.fontStyleLabel : "Label Standar",
                 totalPrice: total,
-                paymentProofBase64: isQris ? orderState.proofDataUrl : "",
+                paymentProofBase64: qrisProofImage,
+                qrisProofBase64: qrisProofImage,
+                qrisProofFileName: qrisProofName,
                 customCardImage: customCardPng,
                 letterImageBase64: customCardPng,
                 customLetterPngBase64: customCardPng
             };
 
-            // Simpan ke localStorage ('tnf_orders' dan kunci kompatibilitas moderator)
             COMPAT_ORDERS_KEYS.forEach(storageKey => {
                 try {
                     const existing = JSON.parse(localStorage.getItem(storageKey) || "[]");
@@ -1700,7 +2050,6 @@
                 } catch (e) {}
             });
 
-            // Kirim ke Google Apps Script Web App jika tersedia
             const gasUrl = String(configState.gasWebAppUrl || "").trim();
             if (gasUrl) {
                 try {
@@ -1717,13 +2066,21 @@
                 } catch (e) {}
             }
 
+            clearQrisSessionStorage();
+            releasePaymentQueueSlot(orderState.buyerEmail);
+
             renderStep3TicketView(orderRecord);
             updateStepperBadges(3);
             document.getElementById("step1Container").classList.add("hidden");
             document.getElementById("step2Container").classList.add("hidden");
             document.getElementById("step3Container").classList.remove("hidden");
             window.scrollTo({ top: 0, behavior: "smooth" });
-            showToast("Pesanan berhasil dibuat!", "🎉");
+            showToast(
+                isQris
+                    ? "Pesanan & bukti QRIS berhasil masuk ke mode moderator!"
+                    : "Pesanan berhasil dibuat!",
+                "🎉"
+            );
         }
 
         function renderStep3TicketView(order) {
@@ -1735,12 +2092,16 @@
             document.getElementById("ticketDeadlineDisplay").textContent = order.deadlineText;
 
             const statusPill = document.getElementById("ticketStatusPill");
+            const qrisModNotice = document.getElementById("ticketQrisModeratorNotice");
+
             if (order.paymentMethod === "QRIS") {
                 statusPill.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-800 border border-sky-200";
-                statusPill.textContent = "🧾 BUKTI QRIS TERKIRIM";
+                statusPill.textContent = "🧾 BUKTI QRIS MASUK MODERATOR";
+                if (qrisModNotice) qrisModNotice.classList.remove("hidden");
             } else {
                 statusPill.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-200";
                 statusPill.textContent = "⏳ MENUNGGU PEMBAYARAN COD";
+                if (qrisModNotice) qrisModNotice.classList.add("hidden");
             }
 
             const customNotice = document.getElementById("ticketCustomNotice");
@@ -1750,11 +2111,10 @@
                 customNotice.classList.add("hidden");
             }
 
-            // 2 Tombol WhatsApp Panitia Dinamis
             const waNumber = String(configState.panitiaWa || "6281234567890").replace(/[^0-9]/g, "") || "6281234567890";
             const cleanPkgName = order.packageName.replace(/^[^\w\s]+\s*/, "");
 
-            const confirmMsg = `Halo Kak, saya ingin konfirmasi pembayaran Tiger Netz Flowerfess:\n• Kode Pesanan: ${order.orderId}\n• Pengirim: ${order.senderName}\n• Penerima: ${order.recipientName} (${order.recipientClass})\n• Paket: ${cleanPkgName}\n• Metode Bayar: ${order.paymentMethod}\n• Total: ${formatRupiah(order.totalPrice)}`;
+            const confirmMsg = `Halo Kak, saya ingin konfirmasi pesanan Tiger Netz Flowerfess:\n• Kode Pesanan: ${order.orderId}\n• Email: ${order.buyerEmail || "-"}\n• Pengirim: ${order.senderName}\n• Penerima: ${order.recipientName} (${order.recipientClass})\n• Paket: ${cleanPkgName}\n• Metode Bayar: ${order.paymentMethod}\n• Total: ${formatRupiah(order.totalPrice)}`;
             const askMsg = `Halo Kak, saya ingin bertanya seputar pesanan Tiger Netz Flowerfess dengan kode ${order.orderId}...`;
 
             document.getElementById("btnWaConfirmPayment").href = `https://wa.me/${waNumber}?text=${encodeURIComponent(confirmMsg)}`;
@@ -1762,6 +2122,9 @@
         }
 
         function resetForNewOrder() {
+            clearQrisSessionStorage();
+            releasePaymentQueueSlot(orderState.buyerEmail);
+
             orderState.step = 1;
             orderState.orderId = createUniqueOrderCode();
             orderState.letterTitle = "";
@@ -1776,6 +2139,8 @@
             document.getElementById("inputPaymentProof").value = "";
             document.getElementById("proofPreviewWrapper").classList.add("hidden");
             document.getElementById("proofUploadZone").classList.remove("hidden");
+            document.getElementById("panelQrisPayment").classList.add("hidden");
+            document.getElementById("qrisPreProceedBox").classList.remove("hidden");
 
             renderCardStickers();
             updateStickerControlsUI();
@@ -1784,10 +2149,9 @@
         }
 
         // =========================================================================
-        // 8. PASANG EVENT LISTENER SECARA AMAN
+        // 9. PASANG EVENT LISTENER SECARA AMAN
         // =========================================================================
         function setupEventListeners() {
-            // Bagian 1: Identitas Pengirim & Secret Admirer
             const secretToggle = document.getElementById("secretAdmirerToggle");
             const senderInput = document.getElementById("inputSenderName");
 
@@ -1811,7 +2175,6 @@
                 }
             });
 
-            // Bagian 1: Identitas Penerima
             const recipNameEl = document.getElementById("inputRecipientName");
             const recipClassEl = document.getElementById("inputRecipientClass");
             const recipIgEl = document.getElementById("inputRecipientIg");
@@ -1842,7 +2205,6 @@
                 }
             });
 
-            // Bagian 3: Jenis Surat (Standar vs Add-On Custom)
             document.getElementById("btnSelectStandardLetter").addEventListener("click", () => {
                 setLetterMode(false);
             });
@@ -1852,7 +2214,6 @@
                 document.getElementById("inputLetterBody").focus();
             });
 
-            // Custom Letter Studio: Judul, Isi Pesan, Stiker Draggable, Tema Kertas, Jenis Font
             document.getElementById("inputLetterTitle").addEventListener("input", (e) => {
                 orderState.letterTitle = e.target.value;
                 updateLivePreviewAndTotals();
@@ -1914,9 +2275,54 @@
                 });
             });
 
+            // Login Email Wajib
+            document.getElementById("emailLoginForm").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const val = String(document.getElementById("inputBuyerEmail").value || "").trim().toLowerCase();
+                if (!isValidEmailAddress(val)) {
+                    document.getElementById("errBuyerEmail").classList.remove("hidden");
+                    return;
+                }
+                document.getElementById("errBuyerEmail").classList.add("hidden");
+                orderState.buyerEmail = val;
+                try {
+                    localStorage.setItem(STORAGE_AUTH_EMAIL, val);
+                } catch (err) {}
+                syncEmailBadgeUI();
+                document.getElementById("gateEmailLoginBox").classList.add("hidden");
+                enterQueueOrPaymentMain();
+                showToast(`Masuk sebagai ${val}`, "📧");
+            });
+
+            document.getElementById("btnChangeEmail").addEventListener("click", () => {
+                if (orderState.qrisSessionActive) {
+                    showToast("Selesaikan atau batalkan sesi QRIS 10 menit terlebih dahulu.", "⚠️");
+                    return;
+                }
+                clearInterval(queuePollInterval);
+                releasePaymentQueueSlot(orderState.buyerEmail);
+                orderState.buyerEmail = "";
+                try {
+                    localStorage.removeItem(STORAGE_AUTH_EMAIL);
+                } catch (err) {}
+                syncEmailBadgeUI();
+                document.getElementById("paymentQueueBox").classList.add("hidden");
+                document.getElementById("paymentMainContent").classList.add("hidden");
+                document.getElementById("gateEmailLoginBox").classList.remove("hidden");
+            });
+
+            document.getElementById("btnCancelQueue").addEventListener("click", () => {
+                clearInterval(queuePollInterval);
+                releasePaymentQueueSlot(orderState.buyerEmail);
+                goToStep1Form();
+            });
+
             // Navigasi Step 1 <-> Step 2 <-> Step 3
             document.getElementById("btnProceedToPayment").addEventListener("click", goToStep2Payment);
             document.getElementById("btnBackToStep1").addEventListener("click", goToStep1Form);
+            document.getElementById("btnProceedQrisStep").addEventListener("click", () => activateQrisWaitingPanel(false));
+            document.getElementById("btnCancelQrisOrder").addEventListener("click", () => cancelQrisOrder(false));
+            document.getElementById("btnConfirmCreateCodOrder").addEventListener("click", confirmAndSubmitOrder);
             document.getElementById("btnConfirmCreateOrder").addEventListener("click", confirmAndSubmitOrder);
             document.getElementById("btnStartNewOrder").addEventListener("click", resetForNewOrder);
 
@@ -1936,6 +2342,7 @@
                 fileInput.value = "";
                 document.getElementById("proofPreviewWrapper").classList.add("hidden");
                 uploadZone.classList.remove("hidden");
+                if (orderState.qrisSessionActive) saveQrisSessionToStorage();
             });
 
             fileInput.addEventListener("change", (e) => {
@@ -1960,6 +2367,7 @@
                         uploadZone.classList.add("hidden");
                         document.getElementById("proofPreviewWrapper").classList.remove("hidden");
                         document.getElementById("errProofMissing").classList.add("hidden");
+                        if (orderState.qrisSessionActive) saveQrisSessionToStorage();
                         showToast("Bukti transfer berhasil dilampirkan!", "🧾");
                     };
                     img.src = ev.target.result;
@@ -1969,8 +2377,61 @@
         }
 
         // =========================================================================
-        // 9. INISIALISASI APLIKASI
+        // 10. INISIALISASI APLIKASI & AUTO-RESTORE SAAT REFRESH
         // =========================================================================
+        function restoreSavedSessionIfExists() {
+            try {
+                const savedEmail = localStorage.getItem(STORAGE_AUTH_EMAIL);
+                if (savedEmail && isValidEmailAddress(savedEmail)) {
+                    orderState.buyerEmail = savedEmail;
+                }
+            } catch (e) {}
+
+            try {
+                const rawQris = localStorage.getItem(STORAGE_QRIS_SESSION);
+                if (rawQris) {
+                    const parsed = JSON.parse(rawQris);
+                    if (parsed && Number(parsed.expiryTimestamp || 0) > Date.now() && parsed.snapshot) {
+                        orderState.orderId = parsed.orderId || createUniqueOrderCode();
+                        orderState.buyerEmail = parsed.buyerEmail || orderState.buyerEmail;
+                        orderState.qrisSessionActive = true;
+                        orderState.qrisExpiryTimestamp = Number(parsed.expiryTimestamp);
+                        Object.assign(orderState, parsed.snapshot);
+
+                        document.getElementById("inputSenderName").value = orderState.isSecretAdmirer ? "Secret Admirer" : orderState.senderName;
+                        document.getElementById("secretAdmirerToggle").checked = Boolean(orderState.isSecretAdmirer);
+                        document.getElementById("inputRecipientName").value = orderState.recipientName || "";
+                        document.getElementById("inputRecipientClass").value = orderState.recipientClass || "";
+                        document.getElementById("inputRecipientIg").value = orderState.recipientIg || "";
+                        document.getElementById("inputLetterTitle").value = orderState.letterTitle || "";
+                        document.getElementById("inputLetterBody").value = orderState.letterBody || "";
+                        document.getElementById("letterCharCount").textContent = `${(orderState.letterBody || "").length} / 280 karakter`;
+
+                        if (orderState.proofDataUrl) {
+                            document.getElementById("proofFileLabel").textContent = `✅ ${orderState.proofFileName || "bukti-transfer.jpg"}`;
+                            document.getElementById("proofImagePreview").src = orderState.proofDataUrl;
+                            document.getElementById("proofUploadZone").classList.add("hidden");
+                            document.getElementById("proofPreviewWrapper").classList.remove("hidden");
+                        }
+
+                        renderPackagesSection();
+                        setLetterMode(Boolean(orderState.isCustomLetter));
+                        renderCardStickers();
+                        updateStickerControlsUI();
+                        updateLivePreviewAndTotals();
+                        goToStep2Payment();
+                        return;
+                    } else {
+                        localStorage.removeItem(STORAGE_QRIS_SESSION);
+                    }
+                }
+            } catch (e) {}
+
+            if (!orderState.orderId) {
+                orderState.orderId = createUniqueOrderCode();
+            }
+        }
+
         document.addEventListener("DOMContentLoaded", () => {
             loadConfiguration();
             renderPackagesSection();
@@ -1978,6 +2439,7 @@
             setLetterMode(false);
             updateStickerControlsUI();
             updateLivePreviewAndTotals();
+            restoreSavedSessionIfExists();
             syncRemoteConfiguration();
         });
     </script>
