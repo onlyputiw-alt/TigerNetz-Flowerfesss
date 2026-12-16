@@ -47,6 +47,12 @@
         .emoji-font {
             font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
         }
+
+        .sheet-table th,
+        .sheet-table td {
+            border: 1px solid #EAD5D7;
+            white-space: nowrap;
+        }
     </style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col justify-between text-darkCocoa">
@@ -75,6 +81,10 @@
                     class="px-4 py-2.5 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-xs font-extrabold text-darkCocoa transition cursor-pointer">
                     🔄 Muat Ulang Data
                 </button>
+                <button type="button" id="btnOpenDatabaseSection"
+                    class="px-4 py-2.5 rounded-xl bg-softBlush hover:bg-dustyPink/60 border border-roseBrown/40 text-xs font-extrabold text-roseBrown transition cursor-pointer">
+                    📊 Database Flowerfess
+                </button>
                 <button type="button" id="btnOpenSettingsModal"
                     class="px-4 py-2.5 rounded-xl bg-roseBrown hover:bg-roseBrownDark text-creamBg text-xs font-extrabold transition cursor-pointer">
                     ⚙️ Pengaturan
@@ -85,6 +95,77 @@
 
     <!-- Main -->
     <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow space-y-6">
+
+        <!-- ========================================================= -->
+        <!-- DATABASE PEMBELI (GAYA LIST / SPREADSHEET 3 VERSI PAKET) -->
+        <!-- ========================================================= -->
+        <section id="databaseFlowerfessSection" class="hidden bg-white/95 rounded-3xl p-5 sm:p-6 border-2 border-dustyPink shadow-sm space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-softBlush pb-4">
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-roseBrown block">REKAP DATA PEMBELI (LIST / TABEL)</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-darkCocoa">Database Flowerfess</h2>
+                    <p class="text-xs text-darkCocoa/65 mt-0.5">Pilih versi tampilan paket di bawah untuk melihat daftar pembeli per paket secara terpisah.</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="btnExportCsv"
+                        class="px-3.5 py-2 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-xs font-extrabold text-darkCocoa cursor-pointer">
+                        📥 Export CSV
+                    </button>
+                    <button type="button" id="btnCloseDatabaseSection"
+                        class="px-3.5 py-2 rounded-xl bg-softBlush hover:bg-dustyPink/60 border border-dustyPink text-xs font-extrabold text-roseBrown cursor-pointer">
+                        Tutup Database ×
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3 Versi Paket + Semua -->
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" data-pkg-version="ALL"
+                    class="pkg-version-btn px-3.5 py-2 rounded-xl bg-roseBrown text-creamBg text-xs font-extrabold cursor-pointer">
+                    Semua Paket
+                </button>
+                <button type="button" data-pkg-version="A" id="btnPkgVersionA"
+                    class="pkg-version-btn px-3.5 py-2 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-darkCocoa text-xs font-bold cursor-pointer">
+                    Versi Paket A
+                </button>
+                <button type="button" data-pkg-version="B" id="btnPkgVersionB"
+                    class="pkg-version-btn px-3.5 py-2 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-darkCocoa text-xs font-bold cursor-pointer">
+                    Versi Paket B
+                </button>
+                <button type="button" data-pkg-version="C" id="btnPkgVersionC"
+                    class="pkg-version-btn px-3.5 py-2 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-darkCocoa text-xs font-bold cursor-pointer">
+                    Versi Paket C
+                </button>
+                <span id="dbActiveVersionInfo" class="ml-auto text-xs font-bold text-roseBrown bg-softBlush px-3 py-1 rounded-full border border-dustyPink/70">
+                    Menampilkan: Semua Paket (0 pembeli)
+                </span>
+            </div>
+
+            <!-- Tabel / List Mirip Google Sheets -->
+            <div class="overflow-x-auto rounded-2xl border border-dustyPink">
+                <table class="sheet-table w-full text-left border-collapse text-xs">
+                    <thead class="bg-softBlush text-darkCocoa font-extrabold">
+                        <tr>
+                            <th class="py-2.5 px-3 text-center">No</th>
+                            <th class="py-2.5 px-3">Kode</th>
+                            <th class="py-2.5 px-3">Pengirim</th>
+                            <th class="py-2.5 px-3">Penerima</th>
+                            <th class="py-2.5 px-3">Kelas</th>
+                            <th class="py-2.5 px-3">IG Penerima</th>
+                            <th class="py-2.5 px-3">Paket</th>
+                            <th class="py-2.5 px-3">Surat</th>
+                            <th class="py-2.5 px-3">Bayar</th>
+                            <th class="py-2.5 px-3">Status</th>
+                            <th class="py-2.5 px-3 text-right">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="databaseSheetBody" class="bg-white divide-y divide-softBlush">
+                        <!-- Baris dirender via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
         <!-- Statistik Ringkas -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -245,6 +326,7 @@
         let modState = {
             orders: [],
             filter: "ALL",
+            pkgVersion: "ALL", // 'ALL' | 'A' | 'B' | 'C'
             search: "",
             gasWebAppUrl: "https://script.google.com/macros/s/AKfycbwlChthdbbFcFDTy6huR6AmI4IOwa2pp-PfaTYneWPmW_detUMVn5obuOSd-vWCDaE-/exec",
             modPin: DEFAULT_PIN,
@@ -287,6 +369,129 @@
 
         function stripEmojiFromPackage(pkgStr) {
             return String(pkgStr || "").replace(/^(\p{Extended_Pictographic}|\p{Emoji_Presentation})+\s*/u, "").trim() || "Paket";
+        }
+
+        // Pemetaan 3 Versi Paket (A, B, C) berdasarkan urutan paket unik atau nama paket
+        function getDistinctPackageNames() {
+            const seen = [];
+            modState.orders.forEach(o => {
+                const clean = stripEmojiFromPackage(o.packageName);
+                if (clean && !seen.includes(clean)) seen.push(clean);
+            });
+            if (!seen.includes("Memori Manis")) seen.push("Memori Manis");
+            if (!seen.includes("Binar Hangat")) seen.push("Binar Hangat");
+            if (!seen.includes("Jejak Rindu")) seen.push("Jejak Rindu");
+            return seen;
+        }
+
+        function matchesPackageVersion(order, versionKey) {
+            if (!versionKey || versionKey === "ALL") return true;
+            const cleanName = stripEmojiFromPackage(order.packageName).toLowerCase();
+            const rawName = String(order.packageName || "").toLowerCase();
+
+            if (versionKey === "A" && (rawName.includes("paket a") || cleanName.includes("memori manis"))) return true;
+            if (versionKey === "B" && (rawName.includes("paket b") || cleanName.includes("binar hangat"))) return true;
+            if (versionKey === "C" && (rawName.includes("paket c") || cleanName.includes("jejak rindu"))) return true;
+
+            const distinct = getDistinctPackageNames();
+            const idx = distinct.findIndex(n => n.toLowerCase() === cleanName);
+            if (versionKey === "A" && idx === 0) return true;
+            if (versionKey === "B" && idx === 1) return true;
+            if (versionKey === "C" && idx === 2) return true;
+
+            return false;
+        }
+
+        function updatePackageVersionLabels() {
+            const distinct = getDistinctPackageNames();
+            const aName = distinct[0] || "Paket A";
+            const bName = distinct[1] || "Paket B";
+            const cName = distinct[2] || "Paket C";
+
+            document.getElementById("btnPkgVersionA").textContent = `Versi Paket A (${aName})`;
+            document.getElementById("btnPkgVersionB").textContent = `Versi Paket B (${bName})`;
+            document.getElementById("btnPkgVersionC").textContent = `Versi Paket C (${cName})`;
+        }
+
+        function renderDatabaseSheet() {
+            updatePackageVersionLabels();
+            const rows = modState.orders.filter(o => matchesPackageVersion(o, modState.pkgVersion));
+            const tbody = document.getElementById("databaseSheetBody");
+            tbody.innerHTML = "";
+
+            const versionLabelMap = {
+                ALL: "Semua Paket",
+                A: `Versi Paket A (${document.getElementById("btnPkgVersionA").textContent.replace(/^Versi Paket A\s*\(|\)$/g, "")})`,
+                B: `Versi Paket B (${document.getElementById("btnPkgVersionB").textContent.replace(/^Versi Paket B\s*\(|\)$/g, "")})`,
+                C: `Versi Paket C (${document.getElementById("btnPkgVersionC").textContent.replace(/^Versi Paket C\s*\(|\)$/g, "")})`
+            };
+            document.getElementById("dbActiveVersionInfo").textContent =
+                `Menampilkan: ${versionLabelMap[modState.pkgVersion] || "Semua Paket"} (${rows.length} pembeli)`;
+
+            if (rows.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="11" class="py-8 px-4 text-center text-darkCocoa/60">
+                            Belum ada data pembeli pada versi paket ini.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            rows.forEach((o, i) => {
+                const paid = isOrderPaid(o);
+                const custom = isCustomLetterOrder(o);
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-softBlush/40 transition";
+                tr.innerHTML = `
+                    <td class="py-2 px-3 text-center font-mono text-darkCocoa/65">${i + 1}</td>
+                    <td class="py-2 px-3 font-mono font-bold text-roseBrown">${o.orderId}</td>
+                    <td class="py-2 px-3 font-semibold">${o.senderName}</td>
+                    <td class="py-2 px-3 font-bold">${o.recipientName}</td>
+                    <td class="py-2 px-3">${o.recipientClass}</td>
+                    <td class="py-2 px-3">${o.recipientIg}</td>
+                    <td class="py-2 px-3 font-semibold">${o.packageName}</td>
+                    <td class="py-2 px-3">${custom ? "Custom" : "Standar"}</td>
+                    <td class="py-2 px-3">${o.paymentMethod}</td>
+                    <td class="py-2 px-3 font-bold ${paid ? "text-emerald-700" : "text-amber-700"}">${paid ? "LUNAS" : "BELUM LUNAS"}</td>
+                    <td class="py-2 px-3 text-right font-bold">${formatRupiah(o.totalPrice)}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function exportDatabaseCsv() {
+            const rows = modState.orders.filter(o => matchesPackageVersion(o, modState.pkgVersion));
+            const headers = ["No", "Kode Pesanan", "Pengirim", "Penerima", "Kelas", "IG Penerima", "Paket", "Jenis Surat", "Metode Bayar", "Status Bayar", "Total"];
+            const lines = [headers.join(",")];
+            rows.forEach((o, idx) => {
+                const vals = [
+                    idx + 1,
+                    o.orderId,
+                    o.senderName,
+                    o.recipientName,
+                    o.recipientClass,
+                    o.recipientIg,
+                    o.packageName,
+                    isCustomLetterOrder(o) ? "Custom" : "Standar",
+                    o.paymentMethod,
+                    isOrderPaid(o) ? "LUNAS" : "BELUM LUNAS",
+                    o.totalPrice
+                ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`);
+                lines.push(vals.join(","));
+            });
+
+            const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `database_flowerfess_paket_${modState.pkgVersion.toLowerCase()}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 2000);
+            showToast("Database CSV berhasil diunduh!", "📥");
         }
 
         function loadModConfig() {
@@ -392,11 +597,11 @@
             modState.orders = Array.from(mapById.values());
             saveLocalOrders(modState.orders);
             renderStatsAndOrders();
+            renderDatabaseSheet();
         }
 
         // =========================================================
         // RENDER GAMBAR PNG PERSIS SEPERTI KARTU PEMBELI
-        // (TANPA KODE PESANAN & TANPA TEKS TEMPLATE)
         // =========================================================
         function wrapTextCanvas(ctx, text, maxWidth) {
             const paras = String(text || "").split("\n");
@@ -450,7 +655,6 @@
             const pkgCleanName = stripEmojiFromPackage(order.packageName);
 
             if (!custom) {
-                // Tata letak Label Kertas Standar (sama seperti kartu standar pembeli)
                 ctx.fillStyle = "#FBF7F2";
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -476,7 +680,6 @@
                 ctx.lineTo(canvas.width - 78, 152);
                 ctx.stroke();
 
-                // Kotak rincian di tengah
                 ctx.fillStyle = "rgba(255,255,255,0.92)";
                 ctx.fillRect(78, 230, canvas.width - 156, 540);
                 ctx.strokeStyle = "#E5C3C6";
@@ -507,7 +710,6 @@
                 return canvas.toDataURL("image/png");
             }
 
-            // Tata letak Custom Surat (sama seperti kartu custom pembeli, tanpa kode pesanan)
             const theme = getThemePalette(order.paperTheme);
             ctx.fillStyle = theme.bg;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -655,7 +857,6 @@
                 ? "CUSTOM SURAT"
                 : "LABEL STANDAR";
             document.getElementById("letterModalTitle").textContent = `${order.recipientName} (${order.recipientClass})`;
-
             document.getElementById("letterModalImg").src = buildLetterPngDataUrl(order);
 
             const warnEl = document.getElementById("letterModalUnpaidWarning");
@@ -732,6 +933,7 @@
                 );
                 saveLocalOrders(modState.orders);
                 renderStatsAndOrders();
+                renderDatabaseSheet();
                 showToast(`Pesanan ${act.orderId} dikonfirmasi LUNAS!`, "✅");
 
                 if (url) {
@@ -752,6 +954,7 @@
                 modState.orders = modState.orders.filter(o => o.orderId !== act.orderId);
                 saveLocalOrders(modState.orders);
                 renderStatsAndOrders();
+                renderDatabaseSheet();
                 showToast(`Pesanan ${act.orderId} telah dihapus.`, "🗑️");
 
                 if (url) {
@@ -893,6 +1096,32 @@
             document.getElementById("btnRefreshData").addEventListener("click", () => {
                 loadAllOrders();
                 showToast("Data pesanan diperbarui", "🔄");
+            });
+
+            // Toggle Database Flowerfess (sebelum Pengaturan)
+            const dbSection = document.getElementById("databaseFlowerfessSection");
+            document.getElementById("btnOpenDatabaseSection").addEventListener("click", () => {
+                dbSection.classList.toggle("hidden");
+                if (!dbSection.classList.contains("hidden")) {
+                    renderDatabaseSheet();
+                    dbSection.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            });
+            document.getElementById("btnCloseDatabaseSection").addEventListener("click", () => {
+                dbSection.classList.add("hidden");
+            });
+            document.getElementById("btnExportCsv").addEventListener("click", exportDatabaseCsv);
+
+            // 3 Versi Paket di Database
+            document.querySelectorAll(".pkg-version-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    modState.pkgVersion = btn.dataset.pkgVersion;
+                    document.querySelectorAll(".pkg-version-btn").forEach(b => {
+                        b.className = "pkg-version-btn px-3.5 py-2 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-darkCocoa text-xs font-bold cursor-pointer";
+                    });
+                    btn.className = "pkg-version-btn px-3.5 py-2 rounded-xl bg-roseBrown text-creamBg text-xs font-extrabold cursor-pointer";
+                    renderDatabaseSheet();
+                });
             });
 
             document.getElementById("searchOrderInput").addEventListener("input", (e) => {
