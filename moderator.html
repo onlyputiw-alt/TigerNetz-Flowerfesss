@@ -57,8 +57,8 @@
         <div class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-dustyPink shadow-xl max-w-sm w-full space-y-4">
             <div class="text-center space-y-1">
                 <span class="text-3xl emoji-font">🔐</span>
-                <h3 class="text-lg font-bold text-darkCocoa">Kode Akses Pengaturan</h3>
-                <p class="text-xs text-darkCocoa/70">Masukkan kode 4 digit untuk membuka Mode Pengaturan. Tidak akan ditanya ulang selama belum keluar.</p>
+                <h3 id="pinModalTitle" class="text-lg font-bold text-darkCocoa">Kode Akses Pengaturan</h3>
+                <p id="pinModalDesc" class="text-xs text-darkCocoa/70">Masukkan kode 4 digit untuk membuka Mode Pengaturan. Tidak akan ditanya ulang selama belum keluar.</p>
             </div>
             <form id="settingsPinForm" class="space-y-3">
                 <input type="password" id="inputSettingsPin" inputmode="numeric" maxlength="10" autocomplete="off"
@@ -72,7 +72,7 @@
                         class="py-2.5 px-4 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-xs font-extrabold text-darkCocoa cursor-pointer">
                         Batal
                     </button>
-                    <button type="submit"
+                    <button type="submit" id="btnSubmitSettingsPin"
                         class="py-2.5 px-4 rounded-xl bg-roseBrown hover:bg-roseBrownDark text-creamBg text-xs font-extrabold text-white cursor-pointer">
                         Buka Pengaturan
                     </button>
@@ -234,6 +234,8 @@
                         </button>
                     </div>
                 </div>
+
+                <div id="dbPackageFilterBar" class="flex flex-wrap items-center gap-1.5 bg-creamBg p-1.5 rounded-xl border border-dustyPink"></div>
 
                 <div class="overflow-x-auto rounded-2xl border border-dustyPink">
                     <table class="min-w-full text-left border-collapse text-xs">
@@ -406,10 +408,12 @@
             packages: JSON.parse(JSON.stringify(DEFAULT_PACKAGES)),
             orders: [],
             orderFilter: "ALL",
+            dbPackageFilter: "ALL",
             dbSearch: "",
             activeTab: "ORDERS",
             settingsUnlocked: false,
             pendingSettingsOpen: false,
+            pendingProtectedAction: null,
             updatedAt: 0
         };
 
@@ -517,6 +521,41 @@
             };
         }
 
+        function getOrderSentTimestamp(ord) {
+            const candidates = [
+                ord.createdAt,
+                ord.timestamp,
+                ord.submittedAt,
+                ord.date,
+                ord.created_at
+            ];
+            for (const val of candidates) {
+                if (val === undefined || val === null || val === "") continue;
+                const num = Number(val);
+                if (!Number.isNaN(num) && num > 0) return num;
+                const parsed = Date.parse(String(val));
+                if (!Number.isNaN(parsed)) return parsed;
+            }
+            return null;
+        }
+
+        function openPinModal({ title, desc, submitLabel, onVerified }) {
+            modState.pendingProtectedAction = onVerified;
+            document.getElementById("pinModalTitle").textContent = title || "Verifikasi Kode";
+            document.getElementById("pinModalDesc").textContent = desc || "Masukkan kode akses untuk melanjutkan.";
+            document.getElementById("btnSubmitSettingsPin").textContent = submitLabel || "Konfirmasi";
+            document.getElementById("inputSettingsPin").value = "";
+            document.getElementById("errSettingsPin").classList.add("hidden");
+            document.getElementById("settingsPinModal").classList.remove("hidden");
+            document.getElementById("inputSettingsPin").focus();
+        }
+
+        function closePinModal() {
+            document.getElementById("settingsPinModal").classList.add("hidden");
+            modState.pendingSettingsOpen = false;
+            modState.pendingProtectedAction = null;
+        }
+
         function isModeratorAuthenticated() {
             return sessionStorage.getItem(STORAGE_MOD_LOGGED_IN) === "1" || localStorage.getItem(STORAGE_MOD_LOGGED_IN) === "1";
         }
@@ -585,10 +624,16 @@
         function switchModeratorTab(tabName) {
             if (tabName === "SETTINGS" && !modState.settingsUnlocked) {
                 modState.pendingSettingsOpen = true;
-                document.getElementById("inputSettingsPin").value = "";
-                document.getElementById("errSettingsPin").classList.add("hidden");
-                document.getElementById("settingsPinModal").classList.remove("hidden");
-                document.getElementById("inputSettingsPin").focus();
+                openPinModal({
+                    title: "Kode Akses Pengaturan",
+                    desc: "Masukkan kode untuk membuka Mode Pengaturan. Tidak akan ditanya ulang selama belum keluar.",
+                    submitLabel: "Buka Pengaturan",
+                    onVerified: () => {
+                        setSettingsUnlocked(true);
+                        showToast("Kode pengaturan valid! Mode Pengaturan dibuka.", "🔓");
+                        switchModeratorTab("SETTINGS");
+                    }
+                });
                 return;
             }
 
@@ -749,7 +794,7 @@
             }
         }
 
-        async function toggleOrderPaidStatus(orderId) {
+        async function executeToggleOrderPaidStatus(orderId) {
             const target = modState.orders.find(o => o.orderId === orderId);
             if (!target) return;
 
@@ -778,6 +823,48 @@
                 nextPaid ? `Pesanan ${orderId} ditandai LUNAS.` : `Pesanan ${orderId} dikembalikan ke BELUM LUNAS.`,
                 nextPaid ? "✅" : "⏳"
             );
+        }
+
+        function toggleOrderPaidStatus(orderId) {
+            openPinModal({
+                title: "Verifikasi PIN Moderator",
+                desc: "Masukkan PIN untuk mengubah status pembayaran pesanan.",
+                submitLabel: "Konfirmasi Status",
+                onVerified: () => executeToggleOrderPaidStatus(orderId)
+            });
+        }
+
+        async function executeDeleteOrder(orderId) {
+            const idx = modState.orders.findIndex(o => o.orderId === orderId);
+            if (idx === -1) return;
+
+            modState.orders.splice(idx, 1);
+            saveOrdersLocalCache();
+            renderOrdersView();
+            renderFlowerfessSpreadsheet();
+
+            try {
+                await fetch(GAS_WEB_APP_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "deleteOrder",
+                        orderId: orderId
+                    })
+                });
+            } catch (e) {}
+
+            showToast(`Pesanan ${orderId} berhasil dihapus.`, "🗑️");
+        }
+
+        function deleteOrderWithPin(orderId) {
+            openPinModal({
+                title: "Verifikasi PIN Hapus Pesanan",
+                desc: "Masukkan PIN untuk menghapus pesanan ini.",
+                submitLabel: "Hapus Pesanan",
+                onVerified: () => executeDeleteOrder(orderId)
+            });
         }
 
         function openAttachmentModal(ord, mode) {
@@ -892,6 +979,10 @@
                                 : "bg-emerald-600 hover:bg-emerald-700 text-white"}">
                             ${paid ? "Tandai Belum Lunas" : "Tandai Lunas ✓"}
                         </button>
+                        <button type="button" data-delete-id="${ord.orderId}"
+                            class="btn-delete-order px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-extrabold cursor-pointer transition">
+                            Hapus
+                        </button>
                     </div>
                 `;
 
@@ -902,10 +993,54 @@
                 btn.addEventListener("click", () => toggleOrderPaidStatus(btn.dataset.toggleId));
             });
 
+            container.querySelectorAll(".btn-delete-order").forEach(btn => {
+                btn.addEventListener("click", () => deleteOrderWithPin(btn.dataset.deleteId));
+            });
+
             container.querySelectorAll(".btn-attach").forEach(btn => {
                 btn.addEventListener("click", () => {
                     const found = modState.orders.find(o => o.orderId === btn.dataset.attachId);
                     if (found) openAttachmentModal(found, btn.dataset.attachMode);
+                });
+            });
+        }
+
+        function renderDbPackageFilterBar(orderedPkgs) {
+            const bar = document.getElementById("dbPackageFilterBar");
+            if (!bar) return;
+
+            const validKeys = new Set(["ALL", ...orderedPkgs.map(p => p.paketLabel)]);
+            if (!validKeys.has(modState.dbPackageFilter)) {
+                modState.dbPackageFilter = "ALL";
+            }
+
+            const buttons = [
+                `<button type="button" data-db-pkg="ALL" class="db-pkg-filter-btn px-3 py-1.5 rounded-lg text-xs cursor-pointer transition ${
+                    modState.dbPackageFilter === "ALL"
+                        ? "bg-roseBrown text-creamBg font-extrabold"
+                        : "text-darkCocoa/75 hover:bg-softBlush font-bold"
+                }">Semua</button>`
+            ];
+
+            orderedPkgs.forEach(pkg => {
+                const isActive = modState.dbPackageFilter === pkg.paketLabel;
+                buttons.push(`
+                    <button type="button" data-db-pkg="${pkg.paketLabel}" class="db-pkg-filter-btn px-3 py-1.5 rounded-lg text-xs cursor-pointer transition ${
+                        isActive
+                            ? "bg-roseBrown text-creamBg font-extrabold"
+                            : "text-darkCocoa/75 hover:bg-softBlush font-bold"
+                    }">
+                        <span class="emoji-font">${pkg.emoji}</span> ${pkg.paketLabel} (${pkg.name})
+                    </button>
+                `);
+            });
+
+            bar.innerHTML = buttons.join("");
+
+            bar.querySelectorAll(".db-pkg-filter-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    modState.dbPackageFilter = btn.dataset.dbPkg;
+                    renderFlowerfessSpreadsheet();
                 });
             });
         }
@@ -916,97 +1051,78 @@
             const orders = Array.isArray(modState.orders) ? modState.orders : [];
             const orderedPkgs = getOrderedPackages();
 
-            const filteredOrders = orders.filter(o => {
+            renderDbPackageFilterBar(orderedPkgs);
+
+            const indexedOrders = orders.map((o, originalIdx) => {
+                const bucketInfo = resolvePackageBucket(o.packageName, orderedPkgs);
+                const sentTs = getOrderSentTimestamp(o);
+                return {
+                    order: o,
+                    originalIdx,
+                    bucketInfo,
+                    sentTs
+                };
+            });
+
+            const filtered = indexedOrders.filter(({ order: o, bucketInfo }) => {
+                if (modState.dbPackageFilter !== "ALL" && bucketInfo.paketLabel !== modState.dbPackageFilter) {
+                    return false;
+                }
                 if (!query) return true;
                 const hay = [
                     o.orderId, o.buyerEmail, o.senderName, o.senderPhone, o.senderIg,
                     o.recipientName, o.recipientClass, o.recipientIg, o.receiverIg,
-                    o.packageName, o.status
+                    o.packageName, bucketInfo.paketLabel, o.status
                 ].map(v => String(v || "").toLowerCase()).join(" ");
                 return hay.includes(query);
             });
 
+            filtered.sort((a, b) => {
+                if (a.sentTs !== null && b.sentTs !== null && a.sentTs !== b.sentTs) {
+                    return a.sentTs - b.sentTs;
+                }
+                if (a.sentTs !== null && b.sentTs === null) return -1;
+                if (a.sentTs === null && b.sentTs !== null) return 1;
+                return a.originalIdx - b.originalIdx;
+            });
+
             tbody.innerHTML = "";
 
-            if (filteredOrders.length === 0) {
+            if (filtered.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="16" class="py-6 px-4 text-center text-darkCocoa/60">Belum ada baris data di database Flowerfess.</td></tr>`;
                 return;
             }
 
-            const buckets = new Map();
-            orderedPkgs.forEach(p => {
-                buckets.set(p.paketLabel, {
-                    paketLabel: p.paketLabel,
-                    emoji: p.emoji,
-                    pkgName: p.name,
-                    rows: []
-                });
-            });
-
-            filteredOrders.forEach(o => {
-                const bucketInfo = resolvePackageBucket(o.packageName, orderedPkgs);
-                if (!buckets.has(bucketInfo.paketLabel)) {
-                    buckets.set(bucketInfo.paketLabel, {
-                        paketLabel: bucketInfo.paketLabel,
-                        emoji: bucketInfo.emoji,
-                        pkgName: bucketInfo.name,
-                        rows: []
-                    });
-                }
-                buckets.get(bucketInfo.paketLabel).rows.push({
-                    order: o,
-                    bucketInfo
-                });
-            });
-
-            let globalRowNum = 0;
-            buckets.forEach(group => {
-                const headerTr = document.createElement("tr");
-                headerTr.className = "bg-softBlush/80 border-y border-dustyPink";
-                headerTr.innerHTML = `
-                    <td colspan="16" class="py-2 px-3 font-extrabold text-roseBrown text-xs">
-                        <span class="emoji-font">${group.emoji}</span> ${group.paketLabel} — ${group.pkgName} (${group.rows.length} data)
+            filtered.forEach(({ order: o, bucketInfo }, index) => {
+                const paid = isOrderPaid(o);
+                const paketDisplay = bucketInfo.paketLabel !== "Lainnya"
+                    ? `${bucketInfo.paketLabel} (${o.packageName || bucketInfo.name})`
+                    : (o.packageName || "-");
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-softBlush/40 transition";
+                tr.innerHTML = `
+                    <td class="py-2.5 px-3 font-bold text-darkCocoa/70">${index + 1}</td>
+                    <td class="py-2.5 px-3 font-mono font-bold text-roseBrown whitespace-nowrap">${o.orderId || "-"}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">${o.buyerEmail || "-"}</td>
+                    <td class="py-2.5 px-3 font-bold whitespace-nowrap">${o.senderName || "-"}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">${o.senderMode || (o.isAnonymous ? "Secret Admirer" : "Normal")}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">${o.senderPhone || "-"}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">${o.senderIg || "-"}</td>
+                    <td class="py-2.5 px-3 font-bold whitespace-nowrap">${o.recipientName || "-"}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">${o.recipientClass || "-"}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">${o.recipientIg || o.receiverIg || "-"}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">${paketDisplay}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">${o.letterType || (o.hasLetterAddon ? "Custom Surat" : "Standar")}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">${o.paymentMethod || "-"}</td>
+                    <td class="py-2.5 px-3 font-bold whitespace-nowrap">${formatRupiah(o.totalPrice || o.packagePrice || 0)}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${paid ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
+                            ${paid ? "LUNAS" : "BELUM LUNAS"}
+                        </span>
                     </td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">${o.deadlineText || "-"}</td>
                 `;
-                tbody.appendChild(headerTr);
-
-                if (group.rows.length === 0) {
-                    const emptyTr = document.createElement("tr");
-                    emptyTr.innerHTML = `<td colspan="16" class="py-3 px-4 text-center text-darkCocoa/50 italic">Belum ada pesanan pada ${group.paketLabel} (${group.pkgName}).</td>`;
-                    tbody.appendChild(emptyTr);
-                    return;
-                }
-
-                group.rows.forEach(({ order: o, bucketInfo }) => {
-                    globalRowNum += 1;
-                    const paid = isOrderPaid(o);
-                    const paketDisplay = `${bucketInfo.paketLabel} (${o.packageName || bucketInfo.name})`;
-                    const tr = document.createElement("tr");
-                    tr.className = "hover:bg-softBlush/40 transition";
-                    tr.innerHTML = `
-                        <td class="py-2.5 px-3 font-bold text-darkCocoa/70">${globalRowNum}</td>
-                        <td class="py-2.5 px-3 font-mono font-bold text-roseBrown whitespace-nowrap">${o.orderId || "-"}</td>
-                        <td class="py-2.5 px-3 whitespace-nowrap">${o.buyerEmail || "-"}</td>
-                        <td class="py-2.5 px-3 font-bold whitespace-nowrap">${o.senderName || "-"}</td>
-                        <td class="py-2.5 px-3 whitespace-nowrap">${o.senderMode || (o.isAnonymous ? "Secret Admirer" : "Normal")}</td>
-                        <td class="py-2.5 px-3 whitespace-nowrap">${o.senderPhone || "-"}</td>
-                        <td class="py-2.5 px-3 whitespace-nowrap">${o.senderIg || "-"}</td>
-                        <td class="py-2.5 px-3 font-bold whitespace-nowrap">${o.recipientName || "-"}</td>
-                        <td class="py-2.5 px-3 whitespace-nowrap">${o.recipientClass || "-"}</td>
-                        <td class="py-2.5 px-3 whitespace-nowrap">${o.recipientIg || o.receiverIg || "-"}</td>
-                        <td class="py-2.5 px-3 whitespace-nowrap">${paketDisplay}</td>
-                        <td class="py-2.5 px-3 whitespace-nowrap">${o.letterType || (o.hasLetterAddon ? "Custom Surat" : "Standar")}</td>
-                        <td class="py-2.5 px-3 whitespace-nowrap">${o.paymentMethod || "-"}</td>
-                        <td class="py-2.5 px-3 font-bold whitespace-nowrap">${formatRupiah(o.totalPrice || o.packagePrice || 0)}</td>
-                        <td class="py-2.5 px-3 whitespace-nowrap">
-                            <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${paid ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
-                                ${paid ? "LUNAS" : "BELUM LUNAS"}
-                            </span>
-                        </td>
-                        <td class="py-2.5 px-3 whitespace-nowrap">${o.deadlineText || "-"}</td>
-                    `;
-                    tbody.appendChild(tr);
-                });
+                tbody.appendChild(tr);
             });
         }
 
@@ -1014,23 +1130,34 @@
             const orders = Array.isArray(modState.orders) ? modState.orders : [];
             const orderedPkgs = getOrderedPackages();
             const headers = [
-                "No", "Kelompok Paket", "Kode Pesanan", "Email Pembeli", "Nama Pengirim", "Mode Pengirim",
+                "No", "Kode Pesanan", "Email Pembeli", "Nama Pengirim", "Mode Pengirim",
                 "WA Pengirim", "IG Pengirim", "Nama Penerima", "Kelas Penerima", "IG Penerima",
                 "Paket", "Jenis Surat", "Metode Bayar", "Total Bayar", "Status", "Tenggat"
             ];
             const lines = [headers.join(",")];
 
-            const sortedOrders = [...orders].sort((a, b) => {
-                const idxA = resolvePackageBucket(a.packageName, orderedPkgs).index;
-                const idxB = resolvePackageBucket(b.packageName, orderedPkgs).index;
-                return idxA - idxB;
+            const indexed = orders.map((o, idx) => ({
+                order: o,
+                idx,
+                bucketInfo: resolvePackageBucket(o.packageName, orderedPkgs),
+                sentTs: getOrderSentTimestamp(o)
+            })).filter(({ bucketInfo }) => modState.dbPackageFilter === "ALL" || bucketInfo.paketLabel === modState.dbPackageFilter);
+
+            indexed.sort((a, b) => {
+                if (a.sentTs !== null && b.sentTs !== null && a.sentTs !== b.sentTs) {
+                    return a.sentTs - b.sentTs;
+                }
+                if (a.sentTs !== null && b.sentTs === null) return -1;
+                if (a.sentTs === null && b.sentTs !== null) return 1;
+                return a.idx - b.idx;
             });
 
-            sortedOrders.forEach((o, i) => {
-                const bucketInfo = resolvePackageBucket(o.packageName, orderedPkgs);
+            indexed.forEach(({ order: o, bucketInfo }, i) => {
+                const paketDisplay = bucketInfo.paketLabel !== "Lainnya"
+                    ? `${bucketInfo.paketLabel} (${o.packageName || bucketInfo.name})`
+                    : (o.packageName || "");
                 const row = [
                     i + 1,
-                    `${bucketInfo.paketLabel} - ${bucketInfo.name}`,
                     o.orderId || "",
                     o.buyerEmail || "",
                     o.senderName || "",
@@ -1040,7 +1167,7 @@
                     o.recipientName || "",
                     o.recipientClass || "",
                     o.recipientIg || o.receiverIg || "",
-                    o.packageName || "",
+                    paketDisplay,
                     o.letterType || "",
                     o.paymentMethod || "",
                     Number(o.totalPrice || o.packagePrice || 0),
@@ -1237,18 +1364,18 @@
             document.getElementById("tabBtnSettings").addEventListener("click", () => switchModeratorTab("SETTINGS"));
 
             document.getElementById("btnCancelSettingsPin").addEventListener("click", () => {
-                document.getElementById("settingsPinModal").classList.add("hidden");
-                modState.pendingSettingsOpen = false;
+                closePinModal();
             });
 
             document.getElementById("settingsPinForm").addEventListener("submit", (e) => {
                 e.preventDefault();
                 const pin = String(document.getElementById("inputSettingsPin").value || "").trim();
                 if (pin === SETTINGS_ACCESS_CODE) {
-                    setSettingsUnlocked(true);
-                    document.getElementById("settingsPinModal").classList.add("hidden");
-                    showToast("Kode pengaturan valid! Mode Pengaturan dibuka.", "🔓");
-                    switchModeratorTab("SETTINGS");
+                    const actionCb = modState.pendingProtectedAction;
+                    closePinModal();
+                    if (typeof actionCb === "function") {
+                        actionCb();
+                    }
                 } else {
                     document.getElementById("errSettingsPin").classList.remove("hidden");
                 }
