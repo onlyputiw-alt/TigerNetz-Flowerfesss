@@ -146,16 +146,9 @@
     <!-- ========================================================= -->
     <header class="w-full pt-6 sm:pt-8 pb-5 px-4 sm:px-6 lg:px-8">
         <div class="max-w-6xl mx-auto text-center">
-            <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-softBlush border border-dustyPink text-roseBrown text-xs font-extrabold tracking-wider uppercase shadow-2xs">
-                    <span class="emoji-font">🌸</span>
-                    <span>TIGER NETZ FLOWERFESS</span>
-                </div>
-                <button type="button" id="btnToggleModeratorView"
-                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-softBlush border border-dustyPink text-xs font-bold text-darkCocoa transition cursor-pointer shadow-2xs">
-                    <span class="emoji-font">🛡️</span>
-                    <span>Mode Moderator</span>
-                </button>
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-softBlush border border-dustyPink text-roseBrown text-xs font-extrabold tracking-wider uppercase mb-3 shadow-2xs">
+                <span class="emoji-font">🌸</span>
+                <span>TIGER NETZ FLOWERFESS</span>
             </div>
 
             <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-darkCocoa mb-2">
@@ -166,7 +159,7 @@
             </p>
 
             <!-- Bar Akun Email Aktif -->
-            <div id="topSessionBar" class="hidden max-w-xl mx-auto mt-3 flex flex-wrap items-center justify-center gap-2 text-xs">
+            <div id="topSessionBar" class="hidden max-w-xl mx-auto mt-3 flex-wrap items-center justify-center gap-2 text-xs">
                 <span class="bg-white/95 border border-dustyPink px-3.5 py-1.5 rounded-full font-bold text-darkCocoa">
                     <span class="emoji-font">📧</span> Email: <span id="topLoggedInEmailText" class="text-roseBrown">-</span>
                 </span>
@@ -277,21 +270,21 @@
                                 class="w-full px-4 py-2.5 rounded-xl bg-white border border-dustyPink focus:border-roseBrown focus:ring-2 focus:ring-dustyPink/50 outline-none text-sm transition disabled:bg-dustyPink/25 disabled:text-roseBrown disabled:font-bold disabled:cursor-not-allowed">
                         </div>
 
-                        <!-- Wajib Nomor HP atau IG Pengirim (Termasuk Secret Admirer) -->
+                        <!-- Cukup Salah Satu Wajib: Nomor WhatsApp/HP atau Username IG -->
                         <div class="bg-white/90 p-3.5 rounded-2xl border border-dustyPink/80 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-1">
                                 <span class="text-xs font-bold text-darkCocoa">
-                                    Kontak Pengirim (Wajib Nomor HP atau IG) <span class="text-rose-600">*</span>
+                                    Kontak Pengirim (Wajib Salah Satu: WhatsApp atau IG) <span class="text-rose-600">*</span>
                                 </span>
                                 <span class="text-[11px] font-bold text-roseBrown bg-softBlush px-2 py-0.5 rounded-full">
-                                    Wajib (Termasuk Secret Admirer)
+                                    Cukup Salah Satu
                                 </span>
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
                                     <label for="inputSenderPhone" class="block text-[11px] font-bold text-darkCocoa/80 mb-1">
-                                        Nomor HP / WhatsApp Pengirim
+                                        Nomor WhatsApp / HP Pengirim
                                     </label>
                                     <input type="tel" id="inputSenderPhone" placeholder="Contoh: 081234567890"
                                         class="w-full px-3.5 py-2 rounded-xl bg-creamBg border border-dustyPink focus:bg-white focus:border-roseBrown focus:ring-2 focus:ring-dustyPink/50 outline-none text-xs sm:text-sm transition">
@@ -305,7 +298,7 @@
                                 </div>
                             </div>
                             <p id="errSenderContact" class="hidden text-xs text-rose-600 font-bold">
-                                <span class="emoji-font">⚠️</span> Wajib mengisi Nomor HP atau Username IG pengirim (meski Secret Admirer).
+                                <span class="emoji-font">⚠️</span> Wajib cantumkan minimal salah satu: Nomor WhatsApp atau Username IG pengirim.
                             </p>
                         </div>
                     </div>
@@ -385,7 +378,7 @@
                                     <span class="font-bold text-sm text-darkCocoa">Label Kertas Standar</span>
                                 </div>
                                 <p class="text-xs text-darkCocoa/75 leading-relaxed">
-                                    Kartu label polos estetis tanpa pesan ucapan kustom. Hanya mencantumkan identitas Pengirim, Penerima &amp; Paket.
+                                    Kartu label polos estetis tanpa pesan ucapan kustom. Hanya mencantumkan identitas Pengirim, Penerima &amp; nama paket.
                                 </p>
                                 <span class="inline-block mt-1.5 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
                                     Gratis (Rp 0)
@@ -419,7 +412,7 @@
                         <div class="text-xs text-darkCocoa/85 leading-relaxed space-y-1">
                             <p class="font-bold text-darkCocoa">Label Kertas Standar (Tanpa Pesan Ucapan Kustom)</p>
                             <p>
-                                Kartu standar bersifat polos &amp; minimalis tanpa request isi tulisan. Kartu hanya menampilkan nama <b>Pengirim</b> (atau <i>Secret Admirer</i>), <b>Kepada: Nama &amp; Kelas Penerima</b>, serta <b>Paket Pilihan</b>.
+                                Kartu standar bersifat polos &amp; minimalis tanpa request isi tulisan. Kartu hanya menampilkan nama <b>Pengirim</b> (atau <i>Secret Admirer</i>), <b>Kepada: Nama &amp; Kelas Penerima</b>, serta nama paket langsung.
                             </p>
                         </div>
                     </div>
@@ -564,8 +557,7 @@
                                 <span id="stdCardSender" class="font-bold text-darkCocoa text-right break-words">Pengirim</span>
                             </div>
                             <div class="flex items-baseline justify-between gap-3">
-                                <span class="text-darkCocoa/60 font-medium shrink-0">Paket Pilihan:</span>
-                                <span id="stdCardPackage" class="font-bold text-darkCocoa text-right">Memori Manis</span>
+                                <span id="stdCardPackage" class="font-bold text-darkCocoa w-full text-right">Memori Manis</span>
                             </div>
                         </div>
 
@@ -601,7 +593,6 @@
 
                             <div class="relative z-10 border-t border-current/15 pt-3 flex items-end justify-between gap-3 pointer-events-none">
                                 <div class="max-w-[60%]">
-                                    <span class="text-[10px] uppercase tracking-wider opacity-65 font-bold block">Paket Pilihan</span>
                                     <span id="custCardPackageFooter" class="text-xs font-bold block leading-snug">🌹 Memori Manis</span>
                                 </div>
                                 <div class="text-right shrink-0 max-w-[38%]">
@@ -925,7 +916,7 @@
                     <div id="ticketQrisModeratorNotice" class="hidden bg-white rounded-xl p-3.5 border border-sky-300 text-xs text-darkCocoa/85 flex items-start gap-2.5">
                         <span class="text-base shrink-0 emoji-font">🧾</span>
                         <p>
-                            <b>Bukti Pembayaran QRIS Masuk ke Moderator:</b> Bukti transfer QRIS kamu telah tersimpan dan dapat dilihat langsung oleh panitia di mode moderator.
+                            <b>Bukti Pembayaran QRIS Terkirim:</b> Bukti transfer QRIS kamu telah tersimpan dan dikirimkan ke panitia.
                         </p>
                     </div>
                 </div>
@@ -957,60 +948,6 @@
             </div>
         </section>
 
-        <!-- ===================================================== -->
-        <!-- MODE MODERATOR (MASUK DENGAN EMAIL + LIHAT SURAT & QRIS) -->
-        <!-- ===================================================== -->
-        <section id="moderatorContainer" class="hidden max-w-5xl mx-auto space-y-6">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <button type="button" id="btnExitModeratorView"
-                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-softBlush border border-dustyPink text-darkCocoa font-bold text-xs sm:text-sm transition cursor-pointer">
-                    <span>← Kembali ke Halaman Pemesanan</span>
-                </button>
-                <span class="text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-softBlush border border-dustyPink text-roseBrown">
-                    🛡️ Panel Mode Moderator
-                </span>
-            </div>
-
-            <!-- Login Email Moderator -->
-            <div id="moderatorLoginBox" class="bg-white/95 rounded-3xl p-6 sm:p-8 border-2 border-dustyPink shadow-2xs max-w-xl mx-auto space-y-4">
-                <div>
-                    <h2 class="text-xl font-bold text-darkCocoa">Masuk Mode Moderator dengan Email</h2>
-                    <p class="text-xs sm:text-sm text-darkCocoa/70 mt-1">
-                        Masukkan email moderator untuk memeriksa daftar pesanan, melihat desain surat, serta melihat bukti pembayaran QRIS (khusus QRIS).
-                    </p>
-                </div>
-
-                <form id="moderatorLoginForm" class="space-y-3">
-                    <input type="email" id="inputModeratorEmail" required autocomplete="email"
-                        placeholder="Contoh: moderator@tigernetz.id"
-                        class="w-full px-4 py-3 rounded-xl bg-creamBg border border-dustyPink focus:bg-white focus:border-roseBrown focus:ring-2 focus:ring-dustyPink/50 outline-none text-sm transition">
-                    <p id="errModeratorEmail" class="hidden text-xs text-rose-600 font-bold">
-                        <span class="emoji-font">⚠️</span> Email tidak terdaftar sebagai moderator.
-                    </p>
-                    <button type="submit"
-                        class="w-full py-3.5 px-6 rounded-2xl bg-roseBrown hover:bg-roseBrownDark text-creamBg font-extrabold text-sm transition cursor-pointer">
-                        Masuk Moderator →
-                    </button>
-                </form>
-            </div>
-
-            <!-- Dashboard Moderator -->
-            <div id="moderatorDashboardBox" class="hidden space-y-5">
-                <div class="bg-white/95 rounded-3xl p-5 sm:p-6 border border-dustyPink/80 flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-roseBrown block">Login Moderator Aktif</span>
-                        <h2 id="activeModeratorEmailLabel" class="text-lg font-bold text-darkCocoa">-</h2>
-                    </div>
-                    <button type="button" id="btnLogoutModerator"
-                        class="px-4 py-2 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-xs font-extrabold text-rose-700 transition cursor-pointer">
-                        Keluar Moderator
-                    </button>
-                </div>
-
-                <div id="moderatorOrdersList" class="space-y-4"></div>
-            </div>
-        </section>
-
     </main>
 
     <!-- FOOTER -->
@@ -1027,7 +964,6 @@
         const MAX_CARD_STICKERS = 12;
 
         const STORAGE_AUTH_EMAIL = "tnf_buyer_email_v1";
-        const STORAGE_MOD_EMAIL = "tnf_moderator_email_v1";
         const STORAGE_QRIS_SESSION = "tnf_qris_10m_session_v1";
         const STORAGE_FLOWERFESS_SEQ = "tnf_flowerfess_order_seq_v1";
         const STORAGE_QUEUE_SLOTS = "tnf_payment_queue_slots_v1";
@@ -1065,7 +1001,6 @@
         let configState = {
             gasWebAppUrl: "https://script.google.com/macros/s/AKfycbwlChthdbbFcFDTy6huR6AmI4IOwa2pp-PfaTYneWPmW_detUMVn5obuOSd-vWCDaE-/exec",
             panitiaWa: "6281234567890",
-            moderatorEmails: [],
             codDay: "Senin",
             codTime: "15:00",
             codLocation: "Stand Pengumpulan Flowerfess",
@@ -1078,7 +1013,6 @@
             step: 1,
             orderId: "",
             buyerEmail: "",
-            moderatorEmail: "",
             isSecretAdmirer: false,
             senderName: "",
             senderPhone: "",
@@ -1123,18 +1057,6 @@
 
         function isValidEmailAddress(email) {
             return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || "").trim());
-        }
-
-        function isAuthorizedModeratorEmail(email) {
-            const clean = String(email || "").trim().toLowerCase();
-            if (!isValidEmailAddress(clean)) return false;
-            const allowedList = Array.isArray(configState.moderatorEmails)
-                ? configState.moderatorEmails.map(e => String(e || "").trim().toLowerCase()).filter(Boolean)
-                : [];
-            if (allowedList.length > 0) {
-                return allowedList.includes(clean);
-            }
-            return clean.includes("moderator") || clean.includes("admin") || clean.includes("panitia");
         }
 
         let toastTimer = null;
@@ -1209,7 +1131,6 @@
         }
 
         function showInitialEmailGate() {
-            document.getElementById("moderatorContainer").classList.add("hidden");
             document.getElementById("step1Container").classList.add("hidden");
             document.getElementById("step2Container").classList.add("hidden");
             document.getElementById("step3Container").classList.add("hidden");
@@ -1220,7 +1141,6 @@
         }
 
         function enterOrderFlowAfterEmailLogin() {
-            document.getElementById("moderatorContainer").classList.add("hidden");
             document.getElementById("initialEmailGateContainer").classList.add("hidden");
             document.getElementById("mainStepperWrapper").classList.remove("hidden");
             updateTopEmailBar();
@@ -1228,7 +1148,7 @@
         }
 
         // =========================================================================
-        // 3. MUAT PENGATURAN MODERATOR & PARAMETER ?api=
+        // 3. MUAT PENGATURAN & PARAMETER ?api=
         // =========================================================================
         function loadConfiguration() {
             for (const key of COMPAT_SETTINGS_KEYS) {
@@ -1289,6 +1209,7 @@
                     }
                     renderPackagesSection();
                     updateLivePreviewAndTotals();
+                    renderQrisDisplay();
                 }
             } catch (e) {}
         }
@@ -1665,22 +1586,18 @@
                 ctx.stroke();
 
                 ctx.textAlign = "left";
-                ctx.fillStyle = theme.accent;
-                ctx.font = `700 20px 'Plus Jakarta Sans', ${emojiStack}`;
-                ctx.fillText("PAKET PILIHAN", 78, canvas.height - 122);
-
                 ctx.fillStyle = theme.text;
                 ctx.font = `700 26px 'Plus Jakarta Sans', ${emojiStack}`;
-                ctx.fillText(`${pkg.emoji || "🌹"} ${pkg.name}`, 78, canvas.height - 84);
+                ctx.fillText(`${pkg.emoji || "🌹"} ${pkg.name}`, 78, canvas.height - 96);
 
                 ctx.textAlign = "right";
                 ctx.fillStyle = theme.accent;
                 ctx.font = `700 20px 'Plus Jakarta Sans', ${emojiStack}`;
-                ctx.fillText("DARI", canvas.width - 78, canvas.height - 122);
+                ctx.fillText("DARI", canvas.width - 78, canvas.height - 126);
 
                 ctx.fillStyle = theme.text;
                 ctx.font = `700 28px 'Plus Jakarta Sans', ${emojiStack}`;
-                ctx.fillText(getDisplaySenderName("Pengirim"), canvas.width - 78, canvas.height - 84);
+                ctx.fillText(getDisplaySenderName("Pengirim"), canvas.width - 78, canvas.height - 88);
 
                 if (Array.isArray(orderState.placedStickers) && orderState.placedStickers.length > 0) {
                     ctx.save();
@@ -1895,7 +1812,7 @@
         }
 
         // =========================================================================
-        // 8. NAVIGASI TAHAP 1 -> TAHAP 2 -> TAHAP 3 & MODE MODERATOR
+        // 8. NAVIGASI TAHAP 1 -> TAHAP 2 -> TAHAP 3
         // =========================================================================
         function updateStepperBadges(stepNum) {
             const n1 = document.getElementById("stepNav1");
@@ -2082,7 +1999,6 @@
             renderQrisDisplay();
 
             document.getElementById("initialEmailGateContainer").classList.add("hidden");
-            document.getElementById("moderatorContainer").classList.add("hidden");
             document.getElementById("step1Container").classList.add("hidden");
             document.getElementById("step3Container").classList.add("hidden");
             document.getElementById("step2Container").classList.remove("hidden");
@@ -2109,7 +2025,6 @@
             clearInterval(queuePollInterval);
             orderState.step = 1;
             document.getElementById("initialEmailGateContainer").classList.add("hidden");
-            document.getElementById("moderatorContainer").classList.add("hidden");
             document.getElementById("step2Container").classList.add("hidden");
             document.getElementById("step3Container").classList.add("hidden");
             document.getElementById("step1Container").classList.remove("grid");
@@ -2132,7 +2047,7 @@
             const pkg = getCurrentPackage();
             const total = getGrandTotal();
             const senderLabel = getDisplaySenderName("-");
-            const deadlineInfo = isQris ? "Maksimal 10 Menit (QRIS Terkirim ke Moderator)" : getCodDeadlineLabel();
+            const deadlineInfo = isQris ? "Maksimal 10 Menit (QRIS Terkirim)" : getCodDeadlineLabel();
 
             const customCardPng = orderState.isCustomLetter ? generateCustomLetterPngDataUrl() : "";
             const formattedRecipientIg = orderState.recipientIg.trim().startsWith("@")
@@ -2221,7 +2136,7 @@
             window.scrollTo({ top: 0, behavior: "smooth" });
             showToast(
                 isQris
-                    ? "Pesanan & bukti QRIS berhasil masuk ke mode moderator!"
+                    ? "Pesanan & bukti QRIS berhasil terkirim!"
                     : "Pesanan berhasil dibuat!",
                 "🎉"
             );
@@ -2240,7 +2155,7 @@
 
             if (order.paymentMethod === "QRIS") {
                 statusPill.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-800 border border-sky-200";
-                statusPill.textContent = "🧾 BUKTI QRIS MASUK MODERATOR";
+                statusPill.textContent = "🧾 BUKTI QRIS TERKIRIM";
                 if (qrisModNotice) qrisModNotice.classList.remove("hidden");
             } else {
                 statusPill.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-200";
@@ -2293,130 +2208,9 @@
         }
 
         // =========================================================================
-        // 8B. PANEL MODE MODERATOR (LOGIN EMAIL + LIHAT SURAT & BUKTI QRIS)
-        // =========================================================================
-        function getSavedOrdersForModerator() {
-            const merged = new Map();
-            COMPAT_ORDERS_KEYS.forEach(key => {
-                try {
-                    const list = JSON.parse(localStorage.getItem(key) || "[]");
-                    if (Array.isArray(list)) {
-                        list.forEach(item => {
-                            if (item && item.orderId && !merged.has(item.orderId)) {
-                                merged.set(item.orderId, item);
-                            }
-                        });
-                    }
-                } catch (e) {}
-            });
-            return Array.from(merged.values());
-        }
-
-        function renderModeratorOrders() {
-            const listEl = document.getElementById("moderatorOrdersList");
-            if (!listEl) return;
-
-            const orders = getSavedOrdersForModerator();
-            if (orders.length === 0) {
-                listEl.innerHTML = `
-                    <div class="bg-white/95 rounded-3xl p-6 border border-dustyPink text-center text-sm text-darkCocoa/70">
-                        Belum ada pesanan tersimpan di perangkat ini.
-                    </div>
-                `;
-                return;
-            }
-
-            listEl.innerHTML = orders.map(ord => {
-                const isQris = String(ord.paymentMethod || "").toUpperCase() === "QRIS";
-                const qrisProofSrc = isQris ? (ord.paymentProofBase64 || ord.qrisProofBase64 || "") : "";
-                const letterImgSrc = ord.customCardImage || ord.letterImageBase64 || ord.customLetterPngBase64 || "";
-                const senderContactText = [ord.senderPhone, ord.senderIg].filter(Boolean).join(" • ") || "-";
-
-                return `
-                    <div class="bg-white/95 rounded-3xl p-5 sm:p-6 border border-dustyPink/80 shadow-2xs space-y-4">
-                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-softBlush pb-3">
-                            <div>
-                                <span class="font-mono text-base font-extrabold text-roseBrown">${ord.orderId}</span>
-                                <span class="ml-2 text-xs font-bold px-2.5 py-0.5 rounded-full ${isQris ? "bg-sky-100 text-sky-800" : "bg-amber-100 text-amber-800"}">
-                                    ${ord.paymentMethod || "-"}
-                                </span>
-                            </div>
-                            <span class="text-sm font-extrabold text-darkCocoa">${formatRupiah(ord.totalPrice || ord.packagePrice || 0)}</span>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                            <div class="bg-creamBg p-3 rounded-xl">
-                                <span class="text-darkCocoa/60 block">Pengirim &amp; Kontak:</span>
-                                <b class="text-darkCocoa">${ord.senderName || "-"}</b>
-                                <span class="block text-darkCocoa/75 mt-0.5">${senderContactText}</span>
-                            </div>
-                            <div class="bg-creamBg p-3 rounded-xl">
-                                <span class="text-darkCocoa/60 block">Penerima:</span>
-                                <b class="text-roseBrown">${ord.recipientName || "-"} (${ord.recipientClass || "-"})</b>
-                                <span class="block text-darkCocoa/75 mt-0.5">${ord.recipientIg || ord.receiverIg || "-"}</span>
-                            </div>
-                            <div class="bg-creamBg p-3 rounded-xl">
-                                <span class="text-darkCocoa/60 block">Paket &amp; Surat:</span>
-                                <b class="text-darkCocoa">${ord.packageName || "-"}</b>
-                                <span class="block text-darkCocoa/75 mt-0.5">${ord.letterType || "-"} • Email: ${ord.buyerEmail || "-"}</span>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 ${isQris ? "md:grid-cols-2" : ""} gap-4">
-                            <div class="bg-softBlush/60 rounded-2xl p-4 border border-dustyPink/70 space-y-2">
-                                <span class="text-xs font-extrabold uppercase tracking-wider text-roseBrown block">💌 Desain / Isi Surat</span>
-                                ${letterImgSrc
-                                    ? `<img src="${letterImgSrc}" alt="Desain Surat ${ord.orderId}" class="w-full max-h-80 object-contain rounded-xl bg-white border border-dustyPink/60">`
-                                    : `<div class="bg-white rounded-xl p-3 text-xs text-darkCocoa/80 border border-dustyPink/50 space-y-1">
-                                        <p><b>Jenis:</b> ${ord.letterType || "Standar"}</p>
-                                        ${ord.letterTitle && ord.letterTitle !== "-" ? `<p><b>Judul:</b> ${ord.letterTitle}</p>` : ""}
-                                        ${ord.letterMessage && ord.letterMessage !== "-" ? `<p class="whitespace-pre-line"><b>Pesan:</b> ${ord.letterMessage}</p>` : "<p>Label kertas standar (tanpa pesan kustom).</p>"}
-                                    </div>`
-                                }
-                            </div>
-
-                            ${isQris ? `
-                                <div class="bg-sky-50/70 rounded-2xl p-4 border border-sky-200 space-y-2">
-                                    <span class="text-xs font-extrabold uppercase tracking-wider text-sky-900 block">🧾 Bukti Pembayaran QRIS (Khusus QRIS)</span>
-                                    ${qrisProofSrc
-                                        ? `<img src="${qrisProofSrc}" alt="Bukti QRIS ${ord.orderId}" class="w-full max-h-80 object-contain rounded-xl bg-white border border-sky-200">`
-                                        : `<p class="text-xs text-rose-700 font-bold">Bukti QRIS belum terlampir.</p>`
-                                    }
-                                </div>
-                            ` : ""}
-                        </div>
-                    </div>
-                `;
-            }).join("");
-        }
-
-        function openModeratorView() {
-            document.getElementById("initialEmailGateContainer").classList.add("hidden");
-            document.getElementById("step1Container").classList.add("hidden");
-            document.getElementById("step2Container").classList.add("hidden");
-            document.getElementById("step3Container").classList.add("hidden");
-            document.getElementById("mainStepperWrapper").classList.add("hidden");
-            document.getElementById("moderatorContainer").classList.remove("hidden");
-
-            const savedMod = localStorage.getItem(STORAGE_MOD_EMAIL) || "";
-            if (isAuthorizedModeratorEmail(savedMod)) {
-                orderState.moderatorEmail = savedMod;
-                document.getElementById("moderatorLoginBox").classList.add("hidden");
-                document.getElementById("moderatorDashboardBox").classList.remove("hidden");
-                document.getElementById("activeModeratorEmailLabel").textContent = savedMod;
-                renderModeratorOrders();
-            } else {
-                document.getElementById("moderatorDashboardBox").classList.add("hidden");
-                document.getElementById("moderatorLoginBox").classList.remove("hidden");
-            }
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-
-        // =========================================================================
         // 9. PASANG EVENT LISTENER SECARA AMAN
         // =========================================================================
         function setupEventListeners() {
-            // Login Email di Awal Sebelum Isi Data
             document.getElementById("initialEmailForm").addEventListener("submit", (e) => {
                 e.preventDefault();
                 const val = String(document.getElementById("inputInitialEmail").value || "").trim().toLowerCase();
@@ -2446,44 +2240,6 @@
                 } catch (err) {}
                 document.getElementById("inputInitialEmail").value = "";
                 showInitialEmailGate();
-            });
-
-            // Mode Moderator
-            document.getElementById("btnToggleModeratorView").addEventListener("click", openModeratorView);
-            document.getElementById("btnExitModeratorView").addEventListener("click", () => {
-                if (isValidEmailAddress(orderState.buyerEmail)) {
-                    enterOrderFlowAfterEmailLogin();
-                } else {
-                    showInitialEmailGate();
-                }
-            });
-
-            document.getElementById("moderatorLoginForm").addEventListener("submit", (e) => {
-                e.preventDefault();
-                const emailVal = String(document.getElementById("inputModeratorEmail").value || "").trim().toLowerCase();
-                if (!isAuthorizedModeratorEmail(emailVal)) {
-                    document.getElementById("errModeratorEmail").classList.remove("hidden");
-                    return;
-                }
-                document.getElementById("errModeratorEmail").classList.add("hidden");
-                orderState.moderatorEmail = emailVal;
-                try {
-                    localStorage.setItem(STORAGE_MOD_EMAIL, emailVal);
-                } catch (err) {}
-                document.getElementById("moderatorLoginBox").classList.add("hidden");
-                document.getElementById("moderatorDashboardBox").classList.remove("hidden");
-                document.getElementById("activeModeratorEmailLabel").textContent = emailVal;
-                renderModeratorOrders();
-                showToast(`Mode moderator aktif (${emailVal})`, "🛡️");
-            });
-
-            document.getElementById("btnLogoutModerator").addEventListener("click", () => {
-                orderState.moderatorEmail = "";
-                try {
-                    localStorage.removeItem(STORAGE_MOD_EMAIL);
-                } catch (err) {}
-                document.getElementById("moderatorDashboardBox").classList.add("hidden");
-                document.getElementById("moderatorLoginBox").classList.remove("hidden");
             });
 
             const secretToggle = document.getElementById("secretAdmirerToggle");
