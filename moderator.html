@@ -437,6 +437,86 @@
             return st === "PAID" || st === "LUNAS" || st.includes("LUNAS");
         }
 
+        function getCustomCardImageSrc(ord) {
+            return ord.customCardImage || ord.letterImageBase64 || ord.customLetterPngBase64 || "";
+        }
+
+        async function downloadCustomLetterPhoto(ord) {
+            if (!isOrderPaid(ord)) {
+                showToast("Foto kartu custom hanya bisa didownload jika status pesanan sudah LUNAS.", "⚠️");
+                return;
+            }
+
+            const imgSrc = getCustomCardImageSrc(ord);
+            if (!imgSrc) {
+                showToast("Foto kartu custom belum tersedia pada pesanan ini.", "⚠️");
+                return;
+            }
+
+            try {
+                const response = await fetch(imgSrc);
+                const blob = await response.blob();
+                const mimeType = blob.type || "image/png";
+                const ext = mimeType.split("/")[1] || "png";
+                const safeCode = String(ord.orderId || "kartu-custom").replace(/[^a-zA-Z0-9_-]/g, "_");
+                const fileName = `${safeCode}-kartu-custom.${ext}`;
+                const file = new File([blob], fileName, { type: mimeType });
+
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        files: [file],
+                        title: `Kartu Custom ${ord.orderId || ""}`.trim()
+                    });
+                    showToast("Menu simpan ke galeri dibuka!", "✅");
+                    return;
+                }
+
+                const blobUrl = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = blobUrl;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+                showToast("Foto kartu custom berhasil didownload!", "✅");
+            } catch (err) {
+                showToast("Gagal mengunduh foto kartu custom.", "⚠️");
+            }
+        }
+
+        function getOrderedPackages() {
+            const list = Array.isArray(modState.packages) && modState.packages.length > 0
+                ? modState.packages
+                : DEFAULT_PACKAGES;
+            return list.map((pkg, idx) => ({
+                index: idx,
+                paketLabel: `Paket ${idx + 1}`,
+                emoji: pkg.emoji || "🌸",
+                name: String(pkg.name || `Paket ${idx + 1}`).trim(),
+                price: Number(pkg.price || 0)
+            }));
+        }
+
+        function resolvePackageBucket(orderPackageName, orderedPkgs) {
+            const cleanOrderPkg = String(orderPackageName || "").trim().toLowerCase();
+            if (cleanOrderPkg) {
+                const matched = orderedPkgs.find(p => {
+                    const pName = p.name.toLowerCase();
+                    const pSlot = p.paketLabel.toLowerCase();
+                    return pName === cleanOrderPkg || pSlot === cleanOrderPkg || pName.includes(cleanOrderPkg) || cleanOrderPkg.includes(pName);
+                });
+                if (matched) return matched;
+            }
+            return {
+                index: orderedPkgs.length,
+                paketLabel: "Lainnya",
+                emoji: "📦",
+                name: String(orderPackageName || "Tanpa Paket").trim() || "Tanpa Paket",
+                price: 0
+            };
+        }
+
         function isModeratorAuthenticated() {
             return sessionStorage.getItem(STORAGE_MOD_LOGGED_IN) === "1" || localStorage.getItem(STORAGE_MOD_LOGGED_IN) === "1";
         }
@@ -713,15 +793,32 @@
                     : `<p class="text-darkCocoa/70 bg-creamBg p-4 rounded-xl">Tidak ada foto bukti QRIS tersimpan pada pesanan ini.</p>`;
             } else {
                 titleEl.textContent = `Desain Surat Custom • ${ord.orderId}`;
-                const cardImg = ord.customCardImage || ord.letterImageBase64 || ord.customLetterPngBase64 || "";
+                const cardImg = getCustomCardImageSrc(ord);
+                const paid = isOrderPaid(ord);
                 bodyEl.innerHTML = `
-                    ${cardImg ? `<img src="${cardImg}" alt="Surat Custom" class="w-full max-h-96 object-contain rounded-2xl border border-dustyPink bg-creamBg">` : ""}
+                    ${cardImg ? `<img src="${cardImg}" alt="Surat Custom" class="w-full max-h-96 object-contain rounded-2xl border border-dustyPink bg-creamBg">` : `<p class="text-darkCocoa/70 bg-creamBg p-4 rounded-xl">Belum ada foto kartu custom pada pesanan ini.</p>`}
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-softBlush/60 px-3.5 py-2.5 rounded-xl border border-dustyPink/80">
+                        <span class="text-xs font-bold ${paid ? "text-emerald-800" : "text-amber-800"}">
+                            ${paid ? "✅ Status Lunas — Foto kartu custom bisa didownload ke galeri" : "⏳ Belum Lunas — Konfirmasi lunas dulu untuk download"}
+                        </span>
+                        <button type="button" id="btnDownloadCustomCard" ${(!paid || !cardImg) ? "disabled" : ""}
+                            class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition ${paid && cardImg
+                                ? "bg-roseBrown hover:bg-roseBrownDark text-creamBg cursor-pointer"
+                                : "bg-neutral-200 text-neutral-500 cursor-not-allowed"}">
+                            ⬇ Download ke Galeri
+                        </button>
+                    </div>
                     <div class="bg-creamBg p-3.5 rounded-xl border border-dustyPink space-y-1 text-xs">
                         <p><b>Tema:</b> ${ord.paperTheme || "-"} • <b>Font:</b> ${ord.fontStyle || "-"}</p>
                         <p><b>Judul:</b> ${ord.letterTitle || "-"}</p>
                         <p><b>Isi Pesan:</b> ${ord.letterMessage || "-"}</p>
                     </div>
                 `;
+
+                const dlBtn = document.getElementById("btnDownloadCustomCard");
+                if (dlBtn) {
+                    dlBtn.addEventListener("click", () => downloadCustomLetterPhoto(ord));
+                }
             }
 
             modal.classList.remove("hidden");
@@ -761,7 +858,7 @@
             filtered.forEach(ord => {
                 const paid = isOrderPaid(ord);
                 const hasProof = Boolean(ord.paymentProofBase64 || ord.qrisProofBase64);
-                const hasCustomLetter = Boolean(ord.hasLetterAddon || ord.letterType === "Custom Surat");
+                const hasCustomLetter = Boolean(ord.hasLetterAddon || ord.letterType === "Custom Surat" || getCustomCardImageSrc(ord));
 
                 const div = document.createElement("div");
                 div.className = "bg-creamBg/90 border border-dustyPink rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs";
@@ -817,8 +914,9 @@
             const tbody = document.getElementById("flowerfessSpreadsheetBody");
             const query = String(modState.dbSearch || "").trim().toLowerCase();
             const orders = Array.isArray(modState.orders) ? modState.orders : [];
+            const orderedPkgs = getOrderedPackages();
 
-            const rows = orders.filter(o => {
+            const filteredOrders = orders.filter(o => {
                 if (!query) return true;
                 const hay = [
                     o.orderId, o.buyerEmail, o.senderName, o.senderPhone, o.senderIg,
@@ -830,53 +928,109 @@
 
             tbody.innerHTML = "";
 
-            if (rows.length === 0) {
+            if (filteredOrders.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="16" class="py-6 px-4 text-center text-darkCocoa/60">Belum ada baris data di database Flowerfess.</td></tr>`;
                 return;
             }
 
-            rows.forEach((o, index) => {
-                const paid = isOrderPaid(o);
-                const tr = document.createElement("tr");
-                tr.className = "hover:bg-softBlush/40 transition";
-                tr.innerHTML = `
-                    <td class="py-2.5 px-3 font-bold text-darkCocoa/70">${index + 1}</td>
-                    <td class="py-2.5 px-3 font-mono font-bold text-roseBrown whitespace-nowrap">${o.orderId || "-"}</td>
-                    <td class="py-2.5 px-3 whitespace-nowrap">${o.buyerEmail || "-"}</td>
-                    <td class="py-2.5 px-3 font-bold whitespace-nowrap">${o.senderName || "-"}</td>
-                    <td class="py-2.5 px-3 whitespace-nowrap">${o.senderMode || (o.isAnonymous ? "Secret Admirer" : "Normal")}</td>
-                    <td class="py-2.5 px-3 whitespace-nowrap">${o.senderPhone || "-"}</td>
-                    <td class="py-2.5 px-3 whitespace-nowrap">${o.senderIg || "-"}</td>
-                    <td class="py-2.5 px-3 font-bold whitespace-nowrap">${o.recipientName || "-"}</td>
-                    <td class="py-2.5 px-3 whitespace-nowrap">${o.recipientClass || "-"}</td>
-                    <td class="py-2.5 px-3 whitespace-nowrap">${o.recipientIg || o.receiverIg || "-"}</td>
-                    <td class="py-2.5 px-3 whitespace-nowrap">${o.packageName || "-"}</td>
-                    <td class="py-2.5 px-3 whitespace-nowrap">${o.letterType || (o.hasLetterAddon ? "Custom Surat" : "Standar")}</td>
-                    <td class="py-2.5 px-3 whitespace-nowrap">${o.paymentMethod || "-"}</td>
-                    <td class="py-2.5 px-3 font-bold whitespace-nowrap">${formatRupiah(o.totalPrice || o.packagePrice || 0)}</td>
-                    <td class="py-2.5 px-3 whitespace-nowrap">
-                        <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${paid ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
-                            ${paid ? "LUNAS" : "BELUM LUNAS"}
-                        </span>
+            const buckets = new Map();
+            orderedPkgs.forEach(p => {
+                buckets.set(p.paketLabel, {
+                    paketLabel: p.paketLabel,
+                    emoji: p.emoji,
+                    pkgName: p.name,
+                    rows: []
+                });
+            });
+
+            filteredOrders.forEach(o => {
+                const bucketInfo = resolvePackageBucket(o.packageName, orderedPkgs);
+                if (!buckets.has(bucketInfo.paketLabel)) {
+                    buckets.set(bucketInfo.paketLabel, {
+                        paketLabel: bucketInfo.paketLabel,
+                        emoji: bucketInfo.emoji,
+                        pkgName: bucketInfo.name,
+                        rows: []
+                    });
+                }
+                buckets.get(bucketInfo.paketLabel).rows.push({
+                    order: o,
+                    bucketInfo
+                });
+            });
+
+            let globalRowNum = 0;
+            buckets.forEach(group => {
+                const headerTr = document.createElement("tr");
+                headerTr.className = "bg-softBlush/80 border-y border-dustyPink";
+                headerTr.innerHTML = `
+                    <td colspan="16" class="py-2 px-3 font-extrabold text-roseBrown text-xs">
+                        <span class="emoji-font">${group.emoji}</span> ${group.paketLabel} — ${group.pkgName} (${group.rows.length} data)
                     </td>
-                    <td class="py-2.5 px-3 whitespace-nowrap">${o.deadlineText || "-"}</td>
                 `;
-                tbody.appendChild(tr);
+                tbody.appendChild(headerTr);
+
+                if (group.rows.length === 0) {
+                    const emptyTr = document.createElement("tr");
+                    emptyTr.innerHTML = `<td colspan="16" class="py-3 px-4 text-center text-darkCocoa/50 italic">Belum ada pesanan pada ${group.paketLabel} (${group.pkgName}).</td>`;
+                    tbody.appendChild(emptyTr);
+                    return;
+                }
+
+                group.rows.forEach(({ order: o, bucketInfo }) => {
+                    globalRowNum += 1;
+                    const paid = isOrderPaid(o);
+                    const paketDisplay = `${bucketInfo.paketLabel} (${o.packageName || bucketInfo.name})`;
+                    const tr = document.createElement("tr");
+                    tr.className = "hover:bg-softBlush/40 transition";
+                    tr.innerHTML = `
+                        <td class="py-2.5 px-3 font-bold text-darkCocoa/70">${globalRowNum}</td>
+                        <td class="py-2.5 px-3 font-mono font-bold text-roseBrown whitespace-nowrap">${o.orderId || "-"}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">${o.buyerEmail || "-"}</td>
+                        <td class="py-2.5 px-3 font-bold whitespace-nowrap">${o.senderName || "-"}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">${o.senderMode || (o.isAnonymous ? "Secret Admirer" : "Normal")}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">${o.senderPhone || "-"}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">${o.senderIg || "-"}</td>
+                        <td class="py-2.5 px-3 font-bold whitespace-nowrap">${o.recipientName || "-"}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">${o.recipientClass || "-"}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">${o.recipientIg || o.receiverIg || "-"}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">${paketDisplay}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">${o.letterType || (o.hasLetterAddon ? "Custom Surat" : "Standar")}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">${o.paymentMethod || "-"}</td>
+                        <td class="py-2.5 px-3 font-bold whitespace-nowrap">${formatRupiah(o.totalPrice || o.packagePrice || 0)}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${paid ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
+                                ${paid ? "LUNAS" : "BELUM LUNAS"}
+                            </span>
+                        </td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">${o.deadlineText || "-"}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
             });
         }
 
         function exportOrdersToCsv() {
             const orders = Array.isArray(modState.orders) ? modState.orders : [];
+            const orderedPkgs = getOrderedPackages();
             const headers = [
-                "No", "Kode Pesanan", "Email Pembeli", "Nama Pengirim", "Mode Pengirim",
+                "No", "Kelompok Paket", "Kode Pesanan", "Email Pembeli", "Nama Pengirim", "Mode Pengirim",
                 "WA Pengirim", "IG Pengirim", "Nama Penerima", "Kelas Penerima", "IG Penerima",
                 "Paket", "Jenis Surat", "Metode Bayar", "Total Bayar", "Status", "Tenggat"
             ];
             const lines = [headers.join(",")];
 
-            orders.forEach((o, i) => {
+            const sortedOrders = [...orders].sort((a, b) => {
+                const idxA = resolvePackageBucket(a.packageName, orderedPkgs).index;
+                const idxB = resolvePackageBucket(b.packageName, orderedPkgs).index;
+                return idxA - idxB;
+            });
+
+            sortedOrders.forEach((o, i) => {
+                const bucketInfo = resolvePackageBucket(o.packageName, orderedPkgs);
                 const row = [
                     i + 1,
+                    `${bucketInfo.paketLabel} - ${bucketInfo.name}`,
                     o.orderId || "",
                     o.buyerEmail || "",
                     o.senderName || "",
@@ -950,6 +1104,7 @@
             saveLocalCache();
             renderSettingsForm();
             renderQrisPreview();
+            renderFlowerfessSpreadsheet();
             setSyncStatus("Menyimpan pengaturan & semua paket ke database...");
 
             const payload = {
