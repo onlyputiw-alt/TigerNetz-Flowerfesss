@@ -970,6 +970,7 @@
         const MAX_PAYMENT_QUEUE_SLOTS = 10;
         const QRIS_DURATION_MS = 10 * 60 * 1000;
         const QUEUE_HEARTBEAT_TTL_MS = 45 * 1000;
+        const REMOTE_SYNC_INTERVAL_MS = 15000;
 
         const DEFAULT_PACKAGES = [
             {
@@ -999,7 +1000,7 @@
         ];
 
         let configState = {
-            gasWebAppUrl: "https://script.google.com/macros/s/AKfycbwlChthdbbFcFDTy6huR6AmI4IOwa2pp-PfaTYneWPmW_detUMVn5obuOSd-vWCDaE-/exec",
+            gasWebAppUrl: "https://script.google.com/macros/s/AKfycbwxxu1uAVp0UsZRedLDxtZcePrQ_N1ZpV3TUZjljMG8gTdP4QuMxgib1ybg1fa434U2/exec",
             panitiaWa: "6281234567890",
             codDay: "Senin",
             codTime: "15:00",
@@ -1040,6 +1041,7 @@
 
         let qrisCountdownInterval = null;
         let queuePollInterval = null;
+        let remoteConfigInterval = null;
 
         // =========================================================================
         // 2. HELPER FUNCTIONS
@@ -1160,6 +1162,7 @@
                             configState = {
                                 ...configState,
                                 ...parsed,
+                                gasWebAppUrl: parsed.gasWebAppUrl || configState.gasWebAppUrl,
                                 packages: Array.isArray(parsed.packages) && parsed.packages.length > 0
                                     ? parsed.packages
                                     : configState.packages
@@ -1187,7 +1190,7 @@
             if (!url) return;
             try {
                 const sep = url.includes("?") ? "&" : "?";
-                const res = await fetch(`${url}${sep}action=getAll`);
+                const res = await fetch(`${url}${sep}action=getAll&_t=${Date.now()}`);
                 if (!res.ok) return;
                 const payload = await res.json();
                 const remoteSettings = payload.settings || payload.config;
@@ -1195,6 +1198,7 @@
                     configState = {
                         ...configState,
                         ...remoteSettings,
+                        gasWebAppUrl: url,
                         packages: Array.isArray(remoteSettings.packages) && remoteSettings.packages.length > 0
                             ? remoteSettings.packages
                             : configState.packages
@@ -2525,6 +2529,8 @@
             updateLivePreviewAndTotals();
             restoreSavedSessionIfExists();
             syncRemoteConfiguration();
+            clearInterval(remoteConfigInterval);
+            remoteConfigInterval = setInterval(syncRemoteConfiguration, REMOTE_SYNC_INTERVAL_MS);
         });
     </script>
 </body>
