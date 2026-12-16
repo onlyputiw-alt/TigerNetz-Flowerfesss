@@ -50,7 +50,6 @@
             font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
         }
 
-        /* 5 Tema Kertas Custom Letter Studio */
         .paper-cream-klasik {
             background-color: #FBF7F2;
             color: #3B282A;
@@ -86,7 +85,6 @@
             box-shadow: inset 0 0 0 6px #F4EFFA, inset 0 0 0 7px #B8A2D1, 0 12px 26px -6px rgba(51, 39, 66, 0.16);
         }
 
-        /* Stiker Draggable di atas kartu */
         .placed-sticker {
             position: absolute;
             transform: translate(-50%, -50%);
@@ -135,15 +133,11 @@
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col justify-between text-darkCocoa">
 
-    <!-- Toast Notification -->
     <div id="toast" class="fixed top-4 right-4 left-4 sm:left-auto z-50 transform transition-all duration-300 -translate-y-32 opacity-0 bg-darkCocoa text-creamBg px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm font-medium max-w-md ml-auto pointer-events-none">
         <span id="toastIcon" class="text-base shrink-0 emoji-font">🌸</span>
         <span id="toastText" class="leading-snug">Notifikasi</span>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- HEADER & STEPPER 3 TAHAP                                  -->
-    <!-- ========================================================= -->
     <header class="w-full pt-6 sm:pt-8 pb-5 px-4 sm:px-6 lg:px-8">
         <div class="max-w-6xl mx-auto text-center">
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-softBlush border border-dustyPink text-roseBrown text-xs font-extrabold tracking-wider uppercase mb-3 shadow-2xs">
@@ -158,7 +152,6 @@
                 Kirimkan bunga, bingkisan manis, dan pesan tulus untuk dia yang selalu kamu ingat <span class="emoji-font">✨</span>
             </p>
 
-            <!-- Bar Akun Email Aktif -->
             <div id="topSessionBar" class="hidden max-w-xl mx-auto mt-3 flex-wrap items-center justify-center gap-2 text-xs">
                 <span class="bg-white/95 border border-dustyPink px-3.5 py-1.5 rounded-full font-bold text-darkCocoa">
                     <span class="emoji-font">📧</span> Email: <span id="topLoggedInEmailText" class="text-roseBrown">-</span>
@@ -169,7 +162,6 @@
                 </button>
             </div>
 
-            <!-- Stepper 3 Tahap Utama -->
             <div id="mainStepperWrapper" class="max-w-xl mx-auto mt-6">
                 <div class="bg-white/95 backdrop-blur-xs border border-dustyPink/80 rounded-2xl p-1.5 grid grid-cols-3 gap-1.5 shadow-2xs">
                     <div id="stepNav1" class="flex items-center justify-center gap-1.5 py-2.5 px-2 sm:px-3 rounded-xl bg-roseBrown text-creamBg text-[11px] sm:text-sm font-bold transition min-w-0">
@@ -189,14 +181,8 @@
         </div>
     </header>
 
-    <!-- ========================================================= -->
-    <!-- MAIN CONTENT                                              -->
-    <!-- ========================================================= -->
     <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-16 flex-grow">
 
-        <!-- ===================================================== -->
-        <!-- GATE AWAL: LOGIN EMAIL SEBELUM ISI DATA               -->
-        <!-- ===================================================== -->
         <section id="initialEmailGateContainer" class="max-w-xl mx-auto">
             <div class="bg-white/95 rounded-3xl p-6 sm:p-8 border-2 border-dustyPink shadow-lg space-y-5">
                 <div class="flex items-start gap-3.5">
@@ -231,17 +217,10 @@
             </div>
         </section>
 
-        <!-- ===================================================== -->
-        <!-- TAHAP 1: FORMULIR 3 BAGIAN BERURUTAN + LIVE PREVIEW   -->
-        <!-- ===================================================== -->
         <section id="step1Container" class="hidden grid-cols-1 lg:grid-cols-12 gap-7 items-start">
 
-            <!-- KOLOM KIRI: BAGIAN 1, BAGIAN 2, BAGIAN 3 (7 Kolom) -->
             <div class="lg:col-span-7 space-y-6">
 
-                <!-- ================================================= -->
-                <!-- BAGIAN 1: ISI DATA (PENGIRIM & PENERIMA)          -->
-                <!-- ================================================= -->
                 <div class="bg-white/95 rounded-3xl p-5 sm:p-7 border border-dustyPink/80 shadow-2xs space-y-5">
                     <div class="flex items-center gap-3">
                         <span class="w-8 h-8 rounded-full bg-roseBrown text-creamBg flex items-center justify-center font-extrabold text-sm shrink-0">1</span>
@@ -251,7 +230,6 @@
                         </div>
                     </div>
 
-                    <!-- Identitas Pengirim -->
                     <div class="bg-softBlush/75 p-4 sm:p-5 rounded-2xl border border-dustyPink/70 space-y-3.5">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <span class="text-xs font-extrabold uppercase tracking-wider text-roseBrown">Identitas Pengirim</span>
@@ -270,7 +248,6 @@
                                 class="w-full px-4 py-2.5 rounded-xl bg-white border border-dustyPink focus:border-roseBrown focus:ring-2 focus:ring-dustyPink/50 outline-none text-sm transition disabled:bg-dustyPink/25 disabled:text-roseBrown disabled:font-bold disabled:cursor-not-allowed">
                         </div>
 
-                        <!-- Cukup Salah Satu Wajib: Nomor WhatsApp/HP atau Username IG -->
                         <div class="bg-white/90 p-3.5 rounded-2xl border border-dustyPink/80 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-1">
                                 <span class="text-xs font-bold text-darkCocoa">
@@ -303,7 +280,6 @@
                         </div>
                     </div>
 
-                    <!-- Identitas Penerima -->
                     <div class="space-y-4">
                         <span class="text-xs font-extrabold uppercase tracking-wider text-roseBrown block">Identitas Penerima</span>
 
@@ -338,9 +314,6 @@
                     </div>
                 </div>
 
-                <!-- ================================================= -->
-                <!-- BAGIAN 2: PILIH JENIS PAKET                       -->
-                <!-- ================================================= -->
                 <div class="bg-white/95 rounded-3xl p-5 sm:p-7 border border-dustyPink/80 shadow-2xs space-y-4">
                     <div class="flex items-center gap-3">
                         <span class="w-8 h-8 rounded-full bg-roseBrown text-creamBg flex items-center justify-center font-extrabold text-sm shrink-0">2</span>
@@ -350,14 +323,9 @@
                         </div>
                     </div>
 
-                    <div id="packagesListContainer" class="grid grid-cols-1 gap-3.5">
-                        <!-- Kartu paket dirender dinamis via JavaScript -->
-                    </div>
+                    <div id="packagesListContainer" class="grid grid-cols-1 gap-3.5"></div>
                 </div>
 
-                <!-- ================================================= -->
-                <!-- BAGIAN 3: PILIH JENIS SURAT (BIASA VS ADD-ON)     -->
-                <!-- ================================================= -->
                 <div class="bg-white/95 rounded-3xl p-5 sm:p-7 border border-dustyPink/80 shadow-2xs space-y-5">
                     <div class="flex items-center gap-3">
                         <span class="w-8 h-8 rounded-full bg-roseBrown text-creamBg flex items-center justify-center font-extrabold text-sm shrink-0">3</span>
@@ -367,9 +335,7 @@
                         </div>
                     </div>
 
-                    <!-- 2 Kartu Pilihan Surat -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <!-- Opsi A: Label Kertas Standar (Gratis) -->
                         <button type="button" id="btnSelectStandardLetter"
                             class="text-left p-4 rounded-2xl border-2 border-roseBrown bg-softBlush/80 transition flex items-start justify-between gap-2.5 cursor-pointer">
                             <div class="space-y-1">
@@ -387,7 +353,6 @@
                             <span id="badgeStandardCheck" class="w-5 h-5 rounded-full bg-roseBrown text-creamBg text-xs flex items-center justify-center font-bold shrink-0">✓</span>
                         </button>
 
-                        <!-- Opsi B: Add-On Custom Surat Studio -->
                         <button type="button" id="btnSelectCustomLetter"
                             class="text-left p-4 rounded-2xl border-2 border-dustyPink/75 bg-creamBg hover:border-roseBrown transition flex items-start justify-between gap-2.5 cursor-pointer">
                             <div class="space-y-1">
@@ -406,7 +371,6 @@
                         </button>
                     </div>
 
-                    <!-- Info Opsi A: Label Kertas Standar -->
                     <div id="standardLetterInfoBox" class="bg-softBlush/65 rounded-2xl p-4 border border-dustyPink/70 flex items-start gap-3">
                         <span class="text-xl shrink-0 emoji-font">🌿</span>
                         <div class="text-xs text-darkCocoa/85 leading-relaxed space-y-1">
@@ -417,7 +381,6 @@
                         </div>
                     </div>
 
-                    <!-- Studio Opsi B: Custom Letter Studio -->
                     <div id="customLetterStudioBox" class="hidden space-y-5 pt-4 border-t border-dustyPink/70">
                         <div>
                             <label for="inputLetterTitle" class="block text-xs sm:text-sm font-bold text-darkCocoa mb-1.5">
@@ -521,7 +484,6 @@
                 </div>
             </div>
 
-            <!-- KOLOM KANAN: PRATINJAU KARTU & RINGKASAN BIAYA (5 Kolom) -->
             <div class="lg:col-span-5 lg:sticky lg:top-6 space-y-5">
                 <div class="bg-white/95 rounded-3xl p-5 sm:p-6 border border-dustyPink/80 shadow-2xs space-y-5">
 
@@ -537,7 +499,6 @@
                         </span>
                     </div>
 
-                    <!-- PRATINJAU A: LABEL KERTAS STANDAR -->
                     <div id="standardCardPreview" class="paper-cream-klasik relative w-full rounded-2xl p-6 flex flex-col justify-between overflow-hidden select-none">
                         <div class="flex items-center justify-between gap-2 border-b border-darkCocoa/15 pb-3">
                             <span class="font-display italic text-sm font-bold text-roseBrown">Tiger Netz Flowerfess</span>
@@ -568,7 +529,6 @@
                         </div>
                     </div>
 
-                    <!-- PRATINJAU B: CUSTOM LETTER STUDIO (DENGAN LAYER STIKER DRAGGABLE) -->
                     <div id="customCardPreviewWrapper" class="hidden space-y-3">
                         <div id="customCardSurface" class="paper-cream-klasik relative w-full min-h-[370px] sm:min-h-[400px] rounded-2xl p-6 flex flex-col justify-between overflow-hidden transition-all duration-300">
                             <div id="cardStickersLayer" class="absolute inset-0 z-20 pointer-events-none"></div>
@@ -610,7 +570,6 @@
                         </div>
                     </div>
 
-                    <!-- Rincian Biaya -->
                     <div class="bg-softBlush/65 rounded-2xl p-4 border border-dustyPink/70 space-y-2 text-xs sm:text-sm">
                         <span class="text-[11px] font-extrabold uppercase tracking-wider text-roseBrown block">Ringkasan Biaya</span>
                         <div class="flex justify-between text-darkCocoa/85">
@@ -627,7 +586,6 @@
                         </div>
                     </div>
 
-                    <!-- Tombol Lanjut ke Pembayaran -->
                     <button type="button" id="btnProceedToPayment"
                         class="w-full py-3.5 px-6 rounded-2xl bg-roseBrown hover:bg-roseBrownDark text-creamBg font-extrabold text-sm sm:text-base shadow-sm hover:shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
                         <span>Lanjut ke Pembayaran →</span>
@@ -636,9 +594,6 @@
             </div>
         </section>
 
-        <!-- ===================================================== -->
-        <!-- TAHAP 2: PEMBAYARAN (ANTREAN + QRIS 10M)              -->
-        <!-- ===================================================== -->
         <section id="step2Container" class="hidden max-w-4xl mx-auto space-y-6">
 
             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -651,7 +606,6 @@
                 </span>
             </div>
 
-            <!-- GATE B: RUANG TUNGGU ANTREAN PEMBAYARAN (MAKSIMAL 10 SLOT) -->
             <div id="paymentQueueBox" class="hidden bg-white/95 rounded-3xl p-6 sm:p-8 border border-dustyPink/80 shadow-2xs text-center space-y-4">
                 <div class="text-4xl emoji-font">⏳</div>
                 <h3 class="text-lg sm:text-xl font-bold text-darkCocoa">Antrean Pembayaran Sedang Penuh</h3>
@@ -669,10 +623,8 @@
                 </button>
             </div>
 
-            <!-- AREA PEMBAYARAN UTAMA -->
             <div id="paymentMainContent" class="hidden space-y-6">
 
-                <!-- Ringkasan Lengkap Pesanan -->
                 <div class="bg-white/95 rounded-3xl p-5 sm:p-6 border border-dustyPink/80 shadow-2xs space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-softBlush pb-3.5">
                         <div>
@@ -705,7 +657,6 @@
                     </div>
                 </div>
 
-                <!-- Pilihan Metode Pembayaran -->
                 <div class="bg-white/95 rounded-3xl p-5 sm:p-7 border border-dustyPink/80 shadow-2xs space-y-6">
                     <div>
                         <h3 class="text-lg sm:text-xl font-bold text-darkCocoa">Pilih Metode Pembayaran</h3>
@@ -738,7 +689,6 @@
                         </button>
                     </div>
 
-                    <!-- FASE 2A-1: INFO PRA-LANJUT QRIS -->
                     <div id="qrisPreProceedBox" class="bg-softBlush/55 rounded-3xl p-5 sm:p-6 border border-dustyPink space-y-4">
                         <div class="bg-white p-4 rounded-2xl border border-dustyPink/70 text-xs sm:text-sm text-darkCocoa/85 leading-relaxed space-y-1">
                             <p class="font-bold text-roseBrown"><span class="emoji-font">⏱️</span> Siap Bayar via QRIS (Batas Waktu 10 Menit)</p>
@@ -753,7 +703,6 @@
                         </button>
                     </div>
 
-                    <!-- FASE 2A-2: PANEL DETAIL COD -->
                     <div id="panelCodPayment" class="hidden bg-softBlush/55 rounded-3xl p-5 sm:p-6 border border-dustyPink space-y-4">
                         <div class="bg-white p-4 sm:p-5 rounded-2xl border border-dustyPink/80 space-y-1.5">
                             <span class="text-xs font-extrabold uppercase tracking-wider text-roseBrown"><span class="emoji-font">📅</span> Tenggat Pembayaran COD</span>
@@ -775,7 +724,6 @@
                         </button>
                     </div>
 
-                    <!-- FASE 2B: PANEL AKTIF QRIS 10 MENIT (ANTI-REFRESH) -->
                     <div id="panelQrisPayment" class="hidden bg-softBlush/55 rounded-3xl p-5 sm:p-6 border border-dustyPink space-y-5">
                         <div class="bg-rose-50 border border-rose-200 rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
                             <span class="text-xs sm:text-sm font-bold text-rose-800">
@@ -856,9 +804,6 @@
             </div>
         </section>
 
-        <!-- ===================================================== -->
-        <!-- TAHAP 3: HALAMAN TIKET PESANAN                        -->
-        <!-- ===================================================== -->
         <section id="step3Container" class="hidden max-w-2xl mx-auto">
             <div class="bg-white/95 rounded-3xl p-6 sm:p-8 border-2 border-dustyPink shadow-lg space-y-6">
                 <div class="text-center space-y-2">
@@ -950,15 +895,11 @@
 
     </main>
 
-    <!-- FOOTER -->
     <footer class="w-full py-5 px-4 border-t border-dustyPink/60 bg-white/85 text-center text-xs text-darkCocoa/70">
         <p><b>Tiger Netz Flowerfess</b> <span class="emoji-font">🌸</span></p>
     </footer>
 
     <script>
-        // =========================================================================
-        // 1. KONFIGURASI PENYIMPANAN & DATA DEFAULT
-        // =========================================================================
         const COMPAT_ORDERS_KEYS = ["tnf_orders", "flowerfest_orders", "tiger_netz_flowerfess_orders_v1"];
         const COMPAT_SETTINGS_KEYS = ["tnf_settings", "flowerfest_settings", "tiger_netz_flowerfess_settings_v1"];
         const MAX_CARD_STICKERS = 12;
@@ -1000,14 +941,15 @@
         ];
 
         let configState = {
-            gasWebAppUrl: "https://script.google.com/macros/s/AKfycbwxxu1uAVp0UsZRedLDxtZcePrQ_N1ZpV3TUZjljMG8gTdP4QuMxgib1ybg1fa434U2/exec",
+            gasWebAppUrl: "https://script.google.com/macros/s/AKfycbxTwhKkFHrCQaGNwHb5KyP9uqIIkvthDrBt8I8OPYndtSk6AK7jL4ncDxzIwi0teBIk/exec",
             panitiaWa: "6281234567890",
             codDay: "Senin",
             codTime: "15:00",
             codLocation: "Stand Pengumpulan Flowerfess",
             qrisImageUrl: "",
             addonLetterPrice: 1000,
-            packages: JSON.parse(JSON.stringify(DEFAULT_PACKAGES))
+            packages: JSON.parse(JSON.stringify(DEFAULT_PACKAGES)),
+            updatedAt: 0
         };
 
         let orderState = {
@@ -1043,9 +985,6 @@
         let queuePollInterval = null;
         let remoteConfigInterval = null;
 
-        // =========================================================================
-        // 2. HELPER FUNCTIONS
-        // =========================================================================
         function createUniqueOrderCode() {
             const rawSeq = localStorage.getItem(STORAGE_FLOWERFESS_SEQ);
             const nextNum = rawSeq === null ? 0 : parseInt(rawSeq, 10) + 1;
@@ -1149,9 +1088,6 @@
             goToStep1Form();
         }
 
-        // =========================================================================
-        // 3. MUAT PENGATURAN & PARAMETER ?api=
-        // =========================================================================
         function loadConfiguration() {
             for (const key of COMPAT_SETTINGS_KEYS) {
                 try {
@@ -1162,10 +1098,12 @@
                             configState = {
                                 ...configState,
                                 ...parsed,
-                                gasWebAppUrl: parsed.gasWebAppUrl || configState.gasWebAppUrl,
+                                panitiaWa: parsed.panitiaWa !== undefined ? String(parsed.panitiaWa) : configState.panitiaWa,
+                                gasWebAppUrl: configState.gasWebAppUrl,
                                 packages: Array.isArray(parsed.packages) && parsed.packages.length > 0
                                     ? parsed.packages
-                                    : configState.packages
+                                    : configState.packages,
+                                updatedAt: Number(parsed.updatedAt || configState.updatedAt || 0)
                             };
                             break;
                         }
@@ -1193,34 +1131,42 @@
                 const res = await fetch(`${url}${sep}action=getAll&_t=${Date.now()}`);
                 if (!res.ok) return;
                 const payload = await res.json();
-                const remoteSettings = payload.settings || payload.config;
-                if (remoteSettings && typeof remoteSettings === "object") {
-                    configState = {
-                        ...configState,
-                        ...remoteSettings,
-                        gasWebAppUrl: url,
-                        packages: Array.isArray(remoteSettings.packages) && remoteSettings.packages.length > 0
-                            ? remoteSettings.packages
-                            : configState.packages
-                    };
-                    try {
-                        localStorage.setItem("tnf_settings", JSON.stringify(configState));
-                    } catch (e) {}
+                const remoteSettings = (payload && (payload.settings || payload.config)) || null;
+                if (!remoteSettings || typeof remoteSettings !== "object") return;
 
-                    const pkgs = getPackagesList();
-                    if (!pkgs.some(p => p.id === orderState.selectedPackageId)) {
-                        orderState.selectedPackageId = pkgs[0].id;
-                    }
-                    renderPackagesSection();
-                    updateLivePreviewAndTotals();
-                    renderQrisDisplay();
+                const localTs = Number(configState.updatedAt || 0);
+                const remoteTs = Number(remoteSettings.updatedAt || 0);
+                if (remoteTs < localTs && localTs > 0) return;
+
+                configState = {
+                    ...configState,
+                    ...remoteSettings,
+                    panitiaWa: remoteSettings.panitiaWa !== undefined && String(remoteSettings.panitiaWa).trim() !== ""
+                        ? String(remoteSettings.panitiaWa)
+                        : configState.panitiaWa,
+                    gasWebAppUrl: url,
+                    packages: Array.isArray(remoteSettings.packages) && remoteSettings.packages.length > 0
+                        ? remoteSettings.packages
+                        : configState.packages,
+                    updatedAt: remoteTs || localTs || Date.now()
+                };
+
+                COMPAT_SETTINGS_KEYS.forEach(k => {
+                    try {
+                        localStorage.setItem(k, JSON.stringify(configState));
+                    } catch (e) {}
+                });
+
+                const pkgs = getPackagesList();
+                if (!pkgs.some(p => p.id === orderState.selectedPackageId)) {
+                    orderState.selectedPackageId = pkgs[0].id;
                 }
+                renderPackagesSection();
+                updateLivePreviewAndTotals();
+                renderQrisDisplay();
             } catch (e) {}
         }
 
-        // =========================================================================
-        // 4. STIKER DRAGGABLE DI ATAS KARTU SURAT
-        // =========================================================================
         function updateStickerControlsUI() {
             const count = orderState.placedStickers.length;
             const badge = document.getElementById("stickerCountBadge");
@@ -1335,9 +1281,6 @@
             });
         }
 
-        // =========================================================================
-        // 5. RENDER PAKET & MODE KARTU SURAT
-        // =========================================================================
         function renderPackagesSection() {
             const container = document.getElementById("packagesListContainer");
             if (!container) return;
@@ -1481,9 +1424,6 @@
             document.getElementById("summaryStep1Total").textContent = formatRupiah(totalPrice);
         }
 
-        // =========================================================================
-        // 6. HTML5 CANVAS RENDERER UNTUK SURAT CUSTOM + POSISI STIKER TEMPEL
-        // =========================================================================
         function wrapCanvasText(ctx, text, maxWidth) {
             const paragraphs = String(text || "").split("\n");
             const lines = [];
@@ -1622,9 +1562,6 @@
             }
         }
 
-        // =========================================================================
-        // 7. ANTREAN 10 SLOT & TIMER QRIS 10 MENIT ANTI-REFRESH
-        // =========================================================================
         function evaluatePaymentQueueSlot(email) {
             const now = Date.now();
             let slots = [];
@@ -1815,9 +1752,6 @@
             goToStep1Form();
         }
 
-        // =========================================================================
-        // 8. NAVIGASI TAHAP 1 -> TAHAP 2 -> TAHAP 3
-        // =========================================================================
         function updateStepperBadges(stepNum) {
             const n1 = document.getElementById("stepNav1");
             const n2 = document.getElementById("stepNav2");
@@ -2174,14 +2108,18 @@
                 customNotice.classList.add("hidden");
             }
 
-            const waNumber = String(configState.panitiaWa || "6281234567890").replace(/[^0-9]/g, "") || "6281234567890";
+            const waNumber = String(configState.panitiaWa || "").replace(/[^0-9]/g, "");
             const cleanPkgName = order.packageName.replace(/^[^\w\s]+\s*/, "");
 
             const confirmMsg = `Halo Kak, saya ingin konfirmasi pesanan Tiger Netz Flowerfess:\n• Kode Pesanan: ${order.orderId}\n• Email: ${order.buyerEmail || "-"}\n• Pengirim: ${order.senderName}\n• Penerima: ${order.recipientName} (${order.recipientClass})\n• Paket: ${cleanPkgName}\n• Metode Bayar: ${order.paymentMethod}\n• Total: ${formatRupiah(order.totalPrice)}`;
             const askMsg = `Halo Kak, saya ingin bertanya seputar pesanan Tiger Netz Flowerfess dengan kode ${order.orderId}...`;
 
-            document.getElementById("btnWaConfirmPayment").href = `https://wa.me/${waNumber}?text=${encodeURIComponent(confirmMsg)}`;
-            document.getElementById("btnWaAskQuestion").href = `https://wa.me/${waNumber}?text=${encodeURIComponent(askMsg)}`;
+            document.getElementById("btnWaConfirmPayment").href = waNumber
+                ? `https://wa.me/${waNumber}?text=${encodeURIComponent(confirmMsg)}`
+                : "#";
+            document.getElementById("btnWaAskQuestion").href = waNumber
+                ? `https://wa.me/${waNumber}?text=${encodeURIComponent(askMsg)}`
+                : "#";
         }
 
         function resetForNewOrder() {
@@ -2211,9 +2149,6 @@
             goToStep1Form();
         }
 
-        // =========================================================================
-        // 9. PASANG EVENT LISTENER SECARA AMAN
-        // =========================================================================
         function setupEventListeners() {
             document.getElementById("initialEmailForm").addEventListener("submit", (e) => {
                 e.preventDefault();
@@ -2451,9 +2386,6 @@
             });
         }
 
-        // =========================================================================
-        // 10. INISIALISASI APLIKASI & AUTO-RESTORE SAAT REFRESH
-        // =========================================================================
         function restoreSavedSessionIfExists() {
             try {
                 const savedEmail = localStorage.getItem(STORAGE_AUTH_EMAIL);
