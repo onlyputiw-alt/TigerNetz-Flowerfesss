@@ -77,7 +77,7 @@
                 </button>
                 <button type="button" id="btnOpenSettingsModal"
                     class="px-4 py-2.5 rounded-xl bg-roseBrown hover:bg-roseBrownDark text-creamBg text-xs font-extrabold transition cursor-pointer">
-                    ⚙️ Pengaturan (PIN)
+                    ⚙️ Pengaturan
                 </button>
             </div>
         </div>
@@ -150,12 +150,12 @@
 
             <div>
                 <label for="inputActionPin" class="block text-xs font-extrabold text-darkCocoa mb-1.5">
-                    Masukkan PIN Moderator (Default: 9999)
+                    Masukkan PIN Moderator
                 </label>
                 <input type="password" id="inputActionPin" inputmode="numeric" maxlength="10" placeholder="••••"
                     class="w-full px-4 py-3 rounded-xl bg-creamBg border border-dustyPink focus:bg-white focus:border-roseBrown outline-none text-center text-lg font-mono tracking-widest">
                 <p id="errActionPin" class="hidden text-xs text-rose-600 font-bold mt-1.5">
-                    <span class="emoji-font">⚠️</span> PIN salah! Silakan periksa kembali (default: 9999).
+                    <span class="emoji-font">⚠️</span> PIN salah! Silakan periksa kembali.
                 </p>
             </div>
 
@@ -186,11 +186,11 @@
             </div>
 
             <div id="letterModalUnpaidWarning" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900 leading-relaxed">
-                <span class="emoji-font">🔒</span> <b>Pembayaran Belum Lunas:</b> Kamu bisa melihat pratinjau surat, tetapi tombol <b>Download PNG</b> baru aktif setelah pembayaran dikonfirmasi lunas (dengan PIN).
+                <span class="emoji-font">🔒</span> <b>Pembayaran Belum Lunas:</b> Pratinjau surat bisa dilihat, namun tombol <b>Download PNG</b> baru aktif setelah pembayaran dikonfirmasi lunas.
             </div>
 
             <div class="bg-creamBg/70 rounded-2xl p-3 border border-dustyPink/60 flex items-center justify-center min-h-[260px]">
-                <img id="letterModalImg" src="" alt="Pratinjau Surat" class="max-h-[420px] w-auto rounded-xl shadow-md object-contain bg-white">
+                <img id="letterModalImg" src="" alt="Pratinjau Surat" class="max-h-[430px] w-auto rounded-xl shadow-md object-contain bg-white">
             </div>
 
             <div class="flex flex-wrap items-center justify-end gap-2.5 pt-1">
@@ -224,7 +224,7 @@
 
             <div>
                 <label for="inputModPinSetting" class="block text-xs font-bold text-darkCocoa mb-1">PIN Konfirmasi Lunas &amp; Hapus</label>
-                <input type="text" id="inputModPinSetting" maxlength="10" placeholder="9999"
+                <input type="password" id="inputModPinSetting" maxlength="10" placeholder="••••"
                     class="w-full px-3.5 py-2.5 rounded-xl bg-creamBg border border-dustyPink text-xs font-mono">
             </div>
 
@@ -248,7 +248,7 @@
             search: "",
             gasWebAppUrl: "https://script.google.com/macros/s/AKfycbwlChthdbbFcFDTy6huR6AmI4IOwa2pp-PfaTYneWPmW_detUMVn5obuOSd-vWCDaE-/exec",
             modPin: DEFAULT_PIN,
-            pendingAction: null, // { type: 'PAY' | 'DELETE', orderId: string }
+            pendingAction: null,
             activeLetterOrder: null
         };
 
@@ -278,6 +278,15 @@
             if (order.letterMessage && order.letterMessage !== "-") return true;
             if (Array.isArray(order.stickers) && order.stickers.length > 0) return true;
             return false;
+        }
+
+        function extractEmojiFromPackage(pkgStr) {
+            const m = String(pkgStr || "").trim().match(/^(\p{Extended_Pictographic}|\p{Emoji_Presentation})/u);
+            return m ? m[0] : "🌹";
+        }
+
+        function stripEmojiFromPackage(pkgStr) {
+            return String(pkgStr || "").replace(/^(\p{Extended_Pictographic}|\p{Emoji_Presentation})+\s*/u, "").trim() || "Paket";
         }
 
         function loadModConfig() {
@@ -334,7 +343,6 @@
                 paymentMethod: String(raw.paymentMethod || (statusRaw.includes("QRIS") ? "QRIS" : "COD")),
                 paymentStatus: paid ? "PAID" : statusRaw,
                 status: paid ? "LUNAS" : statusRaw,
-                customLetterPngUrl: String(raw.customLetterPngUrl || raw.CustomLetterPngUrl || ""),
                 customCardImage: String(raw.customCardImage || raw.letterImageBase64 || raw.customLetterPngBase64 || ""),
                 paymentProofBase64: String(raw.paymentProofBase64 || "")
             };
@@ -387,7 +395,8 @@
         }
 
         // =========================================================
-        // RENDER GAMBAR PNG SURAT (CUSTOM MAUPUN LABEL STANDAR)
+        // RENDER GAMBAR PNG PERSIS SEPERTI KARTU PEMBELI
+        // (TANPA KODE PESANAN & TANPA TEKS TEMPLATE)
         // =========================================================
         function wrapTextCanvas(ctx, text, maxWidth) {
             const paras = String(text || "").split("\n");
@@ -409,8 +418,25 @@
             return out;
         }
 
+        function getThemePalette(themeLabel) {
+            const key = String(themeLabel || "").toLowerCase();
+            if (key.includes("blush") || key.includes("rose")) {
+                return { bg: "#F9EBEF", border: "#D6A5AC", text: "#3B282A", accent: "#9E5A63" };
+            }
+            if (key.includes("sage") || key.includes("mist")) {
+                return { bg: "#EFF4EF", border: "#A3BBA6", text: "#2A3A2E", accent: "#4E6E54" };
+            }
+            if (key.includes("midnight") || key.includes("velvet")) {
+                return { bg: "#2B1B20", border: "#9E5A63", text: "#FBF7F2", accent: "#E5C3C6" };
+            }
+            if (key.includes("lavender") || key.includes("dream")) {
+                return { bg: "#F4EFFA", border: "#B8A2D1", text: "#332742", accent: "#6B4E8E" };
+            }
+            return { bg: "#FBF7F2", border: "#D3BFA9", text: "#3B282A", accent: "#9E5A63" };
+        }
+
         function buildLetterPngDataUrl(order) {
-            if (order.customCardImage && order.customCardImage.startsWith("data:image/")) {
+            if (isCustomLetterOrder(order) && order.customCardImage && order.customCardImage.startsWith("data:image/")) {
                 return order.customCardImage;
             }
 
@@ -420,79 +446,163 @@
             const ctx = canvas.getContext("2d");
             const emojiStack = '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
             const custom = isCustomLetterOrder(order);
+            const pkgEmoji = extractEmojiFromPackage(order.packageName);
+            const pkgCleanName = stripEmojiFromPackage(order.packageName);
 
-            const bg = custom ? "#F9EBEF" : "#FBF7F2";
-            const border = custom ? "#D6A5AC" : "#D3BFA9";
-            const text = "#3B282A";
-            const accent = "#9E5A63";
+            if (!custom) {
+                // Tata letak Label Kertas Standar (sama seperti kartu standar pembeli)
+                ctx.fillStyle = "#FBF7F2";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            ctx.fillStyle = bg;
+                ctx.strokeStyle = "#D3BFA9";
+                ctx.lineWidth = 6;
+                ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
+                ctx.lineWidth = 2;
+                ctx.strokeRect(44, 44, canvas.width - 88, canvas.height - 88);
+
+                ctx.fillStyle = "#9E5A63";
+                ctx.font = `italic 700 32px 'Playfair Display', ${emojiStack}`;
+                ctx.textAlign = "left";
+                ctx.fillText("Tiger Netz Flowerfess", 78, 112);
+
+                ctx.font = `52px ${emojiStack}`;
+                ctx.textAlign = "right";
+                ctx.fillText(pkgEmoji, canvas.width - 78, 118);
+
+                ctx.strokeStyle = "#DFCFC0";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(78, 152);
+                ctx.lineTo(canvas.width - 78, 152);
+                ctx.stroke();
+
+                // Kotak rincian di tengah
+                ctx.fillStyle = "rgba(255,255,255,0.92)";
+                ctx.fillRect(78, 230, canvas.width - 156, 540);
+                ctx.strokeStyle = "#E5C3C6";
+                ctx.lineWidth = 2;
+                ctx.strokeRect(78, 230, canvas.width - 156, 540);
+
+                ctx.textAlign = "left";
+                ctx.fillStyle = "rgba(59, 40, 42, 0.65)";
+                ctx.font = `600 28px 'Plus Jakarta Sans', ${emojiStack}`;
+                ctx.fillText("Kepada:", 118, 330);
+                ctx.fillText("Dari:", 118, 480);
+                ctx.fillText("Paket Pilihan:", 118, 630);
+
+                ctx.textAlign = "right";
+                ctx.fillStyle = "#9E5A63";
+                ctx.font = `700 32px 'Plus Jakarta Sans', ${emojiStack}`;
+                ctx.fillText(`${order.recipientName} (${order.recipientClass})`, canvas.width - 118, 330);
+
+                ctx.fillStyle = "#3B282A";
+                ctx.fillText(order.senderName, canvas.width - 118, 480);
+                ctx.fillText(pkgCleanName, canvas.width - 118, 630);
+
+                ctx.textAlign = "center";
+                ctx.fillStyle = "rgba(59, 40, 42, 0.6)";
+                ctx.font = `italic 500 26px 'Plus Jakarta Sans', ${emojiStack}`;
+                ctx.fillText("Specially delivered with warmth ✨", canvas.width / 2, 955);
+
+                return canvas.toDataURL("image/png");
+            }
+
+            // Tata letak Custom Surat (sama seperti kartu custom pembeli, tanpa kode pesanan)
+            const theme = getThemePalette(order.paperTheme);
+            ctx.fillStyle = theme.bg;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            ctx.strokeStyle = border;
+            ctx.strokeStyle = theme.border;
             ctx.lineWidth = 6;
             ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
             ctx.lineWidth = 2;
             ctx.strokeRect(44, 44, canvas.width - 88, canvas.height - 88);
 
-            ctx.fillStyle = accent;
+            ctx.fillStyle = theme.accent;
             ctx.font = `700 22px 'Plus Jakarta Sans', ${emojiStack}`;
             ctx.textAlign = "left";
             ctx.fillText("TIGER NETZ FLOWERFESS", 78, 102);
 
-            ctx.fillStyle = text;
-            ctx.font = `700 30px 'Plus Jakarta Sans', ${emojiStack}`;
-            ctx.fillText(`Kode: ${order.orderId}`, 78, 148);
+            ctx.fillStyle = theme.text;
+            ctx.font = `700 32px 'Plus Jakarta Sans', ${emojiStack}`;
+            ctx.fillText(`Kepada: ${order.recipientName} (${order.recipientClass})`, 78, 152);
+
+            ctx.font = `48px ${emojiStack}`;
+            ctx.textAlign = "right";
+            ctx.fillText(pkgEmoji, canvas.width - 78, 146);
+
+            ctx.strokeStyle = theme.border;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(78, 184);
+            ctx.lineTo(canvas.width - 78, 184);
+            ctx.stroke();
+
+            ctx.textAlign = "center";
+            let cursorY = 290;
+            const cleanTitle = String(order.letterTitle || "").trim();
+            if (cleanTitle && cleanTitle !== "-") {
+                ctx.fillStyle = theme.accent;
+                ctx.font = `700 26px 'Plus Jakarta Sans', ${emojiStack}`;
+                ctx.fillText(cleanTitle, canvas.width / 2, cursorY);
+                cursorY += 72;
+            }
+
+            ctx.fillStyle = theme.text;
+            const fontKey = String(order.fontStyle || "").toLowerCase();
+            if (fontKey.includes("tangan") || fontKey.includes("dancing")) {
+                ctx.font = `700 46px 'Dancing Script', ${emojiStack}`;
+            } else if (fontKey.includes("modern") || fontKey.includes("jakarta")) {
+                ctx.font = `500 32px 'Plus Jakarta Sans', ${emojiStack}`;
+            } else {
+                ctx.font = `600 35px 'Playfair Display', ${emojiStack}`;
+            }
+
+            const msgText = String(order.letterMessage || "").trim();
+            const lines = wrapTextCanvas(ctx, msgText && msgText !== "-" ? msgText : "", canvas.width - 176);
+            const lineHeight = fontKey.includes("tangan") ? 68 : 54;
+            const totalTextHeight = lines.length * lineHeight;
+            let startY = Math.max(cursorY, (canvas.height - totalTextHeight) / 2);
+
+            lines.forEach(l => {
+                ctx.fillText(l, canvas.width / 2, startY);
+                startY += lineHeight;
+            });
 
             ctx.beginPath();
-            ctx.moveTo(78, 180);
-            ctx.lineTo(canvas.width - 78, 180);
+            ctx.moveTo(78, canvas.height - 170);
+            ctx.lineTo(canvas.width - 78, canvas.height - 170);
             ctx.stroke();
 
             ctx.textAlign = "left";
-            ctx.font = `700 32px 'Plus Jakarta Sans', ${emojiStack}`;
-            ctx.fillText(`Kepada: ${order.recipientName} (${order.recipientClass})`, 78, 245);
-            ctx.font = `600 28px 'Plus Jakarta Sans', ${emojiStack}`;
-            ctx.fillText(`Dari: ${order.senderName}`, 78, 295);
-            ctx.fillText(`Paket: ${order.packageName}`, 78, 345);
+            ctx.fillStyle = theme.accent;
+            ctx.font = `700 20px 'Plus Jakarta Sans', ${emojiStack}`;
+            ctx.fillText("PAKET PILIHAN", 78, canvas.height - 122);
 
-            ctx.textAlign = "center";
-            if (custom) {
-                if (order.letterTitle && order.letterTitle !== "-") {
-                    ctx.fillStyle = accent;
-                    ctx.font = `700 28px 'Plus Jakarta Sans', ${emojiStack}`;
-                    ctx.fillText(order.letterTitle, canvas.width / 2, 440);
-                }
-                ctx.fillStyle = text;
-                ctx.font = `600 36px 'Playfair Display', ${emojiStack}`;
-                const bodyText = order.letterMessage && order.letterMessage !== "-"
-                    ? order.letterMessage
-                    : "(Lihat lampiran gambar surat custom di Drive)";
-                const lines = wrapTextCanvas(ctx, bodyText, canvas.width - 170);
-                let y = 515;
-                lines.forEach(l => {
-                    ctx.fillText(l, canvas.width / 2, y);
-                    y += 52;
+            ctx.fillStyle = theme.text;
+            ctx.font = `700 26px 'Plus Jakarta Sans', ${emojiStack}`;
+            ctx.fillText(`${pkgEmoji} ${pkgCleanName}`, 78, canvas.height - 84);
+
+            ctx.textAlign = "right";
+            ctx.fillStyle = theme.accent;
+            ctx.font = `700 20px 'Plus Jakarta Sans', ${emojiStack}`;
+            ctx.fillText("DARI", canvas.width - 78, canvas.height - 122);
+
+            ctx.fillStyle = theme.text;
+            ctx.font = `700 28px 'Plus Jakarta Sans', ${emojiStack}`;
+            ctx.fillText(order.senderName, canvas.width - 78, canvas.height - 84);
+
+            if (Array.isArray(order.stickers) && order.stickers.length > 0) {
+                ctx.save();
+                ctx.font = `76px ${emojiStack}`;
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                order.stickers.forEach(stk => {
+                    const px = (Number(stk.xPct || 50) / 100) * canvas.width;
+                    const py = (Number(stk.yPct || 50) / 100) * canvas.height;
+                    ctx.fillText(stk.emoji, px, py);
                 });
-
-                if (Array.isArray(order.stickers) && order.stickers.length > 0) {
-                    ctx.save();
-                    ctx.font = `72px ${emojiStack}`;
-                    ctx.textBaseline = "middle";
-                    order.stickers.forEach(stk => {
-                        const px = (Number(stk.xPct || 50) / 100) * canvas.width;
-                        const py = (Number(stk.yPct || 50) / 100) * canvas.height;
-                        ctx.fillText(stk.emoji, px, py);
-                    });
-                    ctx.restore();
-                }
-            } else {
-                ctx.fillStyle = accent;
-                ctx.font = `italic 600 30px 'Playfair Display', ${emojiStack}`;
-                ctx.fillText("Label Kertas Standar • Tanpa Pesan Kustom", canvas.width / 2, 540);
-                ctx.fillStyle = text;
-                ctx.font = `500 26px 'Plus Jakarta Sans', ${emojiStack}`;
-                ctx.fillText("Specially delivered with warmth ✨", canvas.width / 2, 600);
+                ctx.restore();
             }
 
             return canvas.toDataURL("image/png");
@@ -500,17 +610,37 @@
 
         function triggerDownloadPng(order) {
             if (!isOrderPaid(order)) {
-                showToast("Pembayaran belum lunas! Konfirmasi lunas dulu dengan PIN sebelum download.", "🔒");
+                showToast("Pembayaran belum lunas! Konfirmasi lunas dulu sebelum download.", "🔒");
                 return;
             }
-            const dataUrl = buildLetterPngDataUrl(order);
-            const link = document.createElement("a");
-            link.href = dataUrl;
-            link.download = `${order.orderId}_${isCustomLetterOrder(order) ? "custom_surat" : "label_standar"}.png`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            showToast(`Surat ${order.orderId} berhasil diunduh!`, "⬇️");
+            try {
+                const dataUrl = buildLetterPngDataUrl(order);
+                const parts = dataUrl.split(",");
+                const byteString = atob(parts[1]);
+                const ab = new ArrayBuffer(byteString.length);
+                const ia = new Uint8Array(ab);
+                for (let i = 0; i < byteString.length; i++) {
+                    ia[i] = byteString.charCodeAt(i);
+                }
+                const blob = new Blob([ab], { type: "image/png" });
+                const blobUrl = URL.createObjectURL(blob);
+
+                const safeRecipient = String(order.recipientName || "surat").trim().replace(/[^a-zA-Z0-9_-]+/g, "_");
+                const link = document.createElement("a");
+                link.href = blobUrl;
+                link.download = `surat_${safeRecipient}.png`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
+                showToast("Surat berhasil diunduh!", "⬇️");
+            } catch (e) {
+                const fallbackWin = window.open("", "_blank");
+                if (fallbackWin) {
+                    fallbackWin.document.write(`<img src="${buildLetterPngDataUrl(order)}" style="max-width:100%;height:auto;" />`);
+                }
+            }
         }
 
         function openLetterModal(orderId) {
@@ -522,12 +652,11 @@
             const custom = isCustomLetterOrder(order);
 
             document.getElementById("letterModalTypeBadge").textContent = custom
-                ? "ADD-ON CUSTOM SURAT"
-                : "LABEL KERTAS STANDAR";
-            document.getElementById("letterModalTitle").textContent = `${order.orderId} • ${order.recipientName}`;
+                ? "CUSTOM SURAT"
+                : "LABEL STANDAR";
+            document.getElementById("letterModalTitle").textContent = `${order.recipientName} (${order.recipientClass})`;
 
-            const imgEl = document.getElementById("letterModalImg");
-            imgEl.src = buildLetterPngDataUrl(order);
+            document.getElementById("letterModalImg").src = buildLetterPngDataUrl(order);
 
             const warnEl = document.getElementById("letterModalUnpaidWarning");
             const dlBtn = document.getElementById("btnDownloadLetterModal");
@@ -564,14 +693,14 @@
                 badge.textContent = "KONFIRMASI HAPUS PESANAN";
                 badge.className = "text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 inline-block mb-1";
                 title.textContent = `Hapus Pesanan ${order.orderId}?`;
-                confirmText.innerHTML = `Kamu yakin ingin menghapus pesanan <b>${order.orderId}</b> (${order.recipientName} • ${order.packageName})? Tindakan ini akan menghapus data pesanan dan tidak bisa dibatalkan.`;
+                confirmText.innerHTML = `Apakah kamu yakin ingin menghapus pesanan <b>${order.orderId}</b> (${order.recipientName} • ${order.packageName})? Tindakan ini tidak bisa dibatalkan.`;
                 submitBtn.textContent = "Ya, Hapus Pesanan";
                 submitBtn.className = "py-3 px-4 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer";
             } else {
                 badge.textContent = "KONFIRMASI PEMBAYARAN LUNAS";
                 badge.className = "text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 inline-block mb-1";
                 title.textContent = `Tandai Lunas ${order.orderId}?`;
-                confirmText.innerHTML = `Konfirmasi bahwa pembayaran sebesar <b>${formatRupiah(order.totalPrice)}</b> untuk pesanan <b>${order.orderId}</b> (${order.recipientName}) sudah <b>LUNAS</b>?`;
+                confirmText.innerHTML = `Apakah kamu yakin pembayaran sebesar <b>${formatRupiah(order.totalPrice)}</b> untuk pesanan <b>${order.orderId}</b> (${order.recipientName}) sudah <b>LUNAS</b>?`;
                 submitBtn.textContent = "Konfirmasi Lunas ✓";
                 submitBtn.className = "py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer";
             }
@@ -694,7 +823,7 @@
                                     ${paid ? "✅ LUNAS" : "⏳ BELUM LUNAS"}
                                 </span>
                                 <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-softBlush border border-dustyPink text-darkCocoa">
-                                    ${custom ? "💌 Custom Surat" : "🏷️ Label Standar"}
+                                    ${custom ? "💌 Custom" : "🏷️ Standar"}
                                 </span>
                             </div>
                             <h3 class="text-base sm:text-lg font-bold text-darkCocoa mt-1">
@@ -782,7 +911,6 @@
                 });
             });
 
-            // Modal PIN (Lunas & Hapus)
             document.getElementById("btnClosePinModal").addEventListener("click", () => {
                 document.getElementById("pinActionModal").classList.add("hidden");
             });
@@ -794,7 +922,6 @@
                 if (e.key === "Enter") executeVerifiedPinAction();
             });
 
-            // Modal Surat
             const closeLetter = () => document.getElementById("letterPreviewModal").classList.add("hidden");
             document.getElementById("btnCloseLetterModal").addEventListener("click", closeLetter);
             document.getElementById("btnCloseLetterModalFooter").addEventListener("click", closeLetter);
@@ -802,7 +929,6 @@
                 if (modState.activeLetterOrder) triggerDownloadPng(modState.activeLetterOrder);
             });
 
-            // Modal Pengaturan
             document.getElementById("btnOpenSettingsModal").addEventListener("click", () => {
                 document.getElementById("inputGasUrl").value = modState.gasWebAppUrl || "";
                 document.getElementById("inputModPinSetting").value = modState.modPin || DEFAULT_PIN;
