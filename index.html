@@ -146,9 +146,16 @@
     <!-- ========================================================= -->
     <header class="w-full pt-6 sm:pt-8 pb-5 px-4 sm:px-6 lg:px-8">
         <div class="max-w-6xl mx-auto text-center">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-softBlush border border-dustyPink text-roseBrown text-xs font-extrabold tracking-wider uppercase mb-3 shadow-2xs">
-                <span class="emoji-font">🌸</span>
-                <span>TIGER NETZ FLOWERFESS</span>
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-softBlush border border-dustyPink text-roseBrown text-xs font-extrabold tracking-wider uppercase shadow-2xs">
+                    <span class="emoji-font">🌸</span>
+                    <span>TIGER NETZ FLOWERFESS</span>
+                </div>
+                <button type="button" id="btnToggleModeratorView"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-softBlush border border-dustyPink text-xs font-bold text-darkCocoa transition cursor-pointer shadow-2xs">
+                    <span class="emoji-font">🛡️</span>
+                    <span>Mode Moderator</span>
+                </button>
             </div>
 
             <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-darkCocoa mb-2">
@@ -158,8 +165,19 @@
                 Kirimkan bunga, bingkisan manis, dan pesan tulus untuk dia yang selalu kamu ingat <span class="emoji-font">✨</span>
             </p>
 
+            <!-- Bar Akun Email Aktif -->
+            <div id="topSessionBar" class="hidden max-w-xl mx-auto mt-3 flex flex-wrap items-center justify-center gap-2 text-xs">
+                <span class="bg-white/95 border border-dustyPink px-3.5 py-1.5 rounded-full font-bold text-darkCocoa">
+                    <span class="emoji-font">📧</span> Email: <span id="topLoggedInEmailText" class="text-roseBrown">-</span>
+                </span>
+                <button type="button" id="btnSwitchAccountEmail"
+                    class="bg-softBlush hover:bg-dustyPink/50 border border-dustyPink px-3 py-1.5 rounded-full font-extrabold text-roseBrown transition cursor-pointer">
+                    Ganti Email
+                </button>
+            </div>
+
             <!-- Stepper 3 Tahap Utama -->
-            <div class="max-w-xl mx-auto mt-6">
+            <div id="mainStepperWrapper" class="max-w-xl mx-auto mt-6">
                 <div class="bg-white/95 backdrop-blur-xs border border-dustyPink/80 rounded-2xl p-1.5 grid grid-cols-3 gap-1.5 shadow-2xs">
                     <div id="stepNav1" class="flex items-center justify-center gap-1.5 py-2.5 px-2 sm:px-3 rounded-xl bg-roseBrown text-creamBg text-[11px] sm:text-sm font-bold transition min-w-0">
                         <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-[11px] shrink-0">1</span>
@@ -184,9 +202,46 @@
     <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-16 flex-grow">
 
         <!-- ===================================================== -->
+        <!-- GATE AWAL: LOGIN EMAIL SEBELUM ISI DATA               -->
+        <!-- ===================================================== -->
+        <section id="initialEmailGateContainer" class="max-w-xl mx-auto">
+            <div class="bg-white/95 rounded-3xl p-6 sm:p-8 border-2 border-dustyPink shadow-lg space-y-5">
+                <div class="flex items-start gap-3.5">
+                    <span class="w-12 h-12 rounded-2xl bg-softBlush border border-dustyPink flex items-center justify-center text-2xl emoji-font shrink-0">📧</span>
+                    <div>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-roseBrown block">Langkah Awal</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-darkCocoa mt-0.5">Masuk dengan Email Sebelum Isi Data</h2>
+                        <p class="text-xs sm:text-sm text-darkCocoa/75 mt-1 leading-relaxed">
+                            Silakan masukkan alamat email aktif kamu terlebih dahulu untuk membuka formulir pemesanan hadiah &amp; surat.
+                        </p>
+                    </div>
+                </div>
+
+                <form id="initialEmailForm" class="space-y-3.5">
+                    <div>
+                        <label for="inputInitialEmail" class="block text-xs sm:text-sm font-bold text-darkCocoa mb-1.5">
+                            Alamat Email <span class="text-rose-600">*</span>
+                        </label>
+                        <input type="email" id="inputInitialEmail" required autocomplete="email"
+                            placeholder="Contoh: nama@gmail.com"
+                            class="w-full px-4 py-3 rounded-xl bg-creamBg border border-dustyPink focus:bg-white focus:border-roseBrown focus:ring-2 focus:ring-dustyPink/50 outline-none text-sm transition">
+                        <p id="errInitialEmail" class="hidden text-xs text-rose-600 font-bold mt-1.5">
+                            <span class="emoji-font">⚠️</span> Masukkan alamat email yang valid terlebih dahulu.
+                        </p>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-3.5 px-6 rounded-2xl bg-roseBrown hover:bg-roseBrownDark text-creamBg font-extrabold text-sm sm:text-base shadow-sm hover:shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Lanjut ke Pengisian Data →</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
         <!-- TAHAP 1: FORMULIR 3 BAGIAN BERURUTAN + LIVE PREVIEW   -->
         <!-- ===================================================== -->
-        <section id="step1Container" class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <section id="step1Container" class="hidden grid-cols-1 lg:grid-cols-12 gap-7 items-start">
 
             <!-- KOLOM KIRI: BAGIAN 1, BAGIAN 2, BAGIAN 3 (7 Kolom) -->
             <div class="lg:col-span-7 space-y-6">
@@ -220,6 +275,38 @@
                             </label>
                             <input type="text" id="inputSenderName" placeholder="Contoh: Raka Pratama"
                                 class="w-full px-4 py-2.5 rounded-xl bg-white border border-dustyPink focus:border-roseBrown focus:ring-2 focus:ring-dustyPink/50 outline-none text-sm transition disabled:bg-dustyPink/25 disabled:text-roseBrown disabled:font-bold disabled:cursor-not-allowed">
+                        </div>
+
+                        <!-- Wajib Nomor HP atau IG Pengirim (Termasuk Secret Admirer) -->
+                        <div class="bg-white/90 p-3.5 rounded-2xl border border-dustyPink/80 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-1">
+                                <span class="text-xs font-bold text-darkCocoa">
+                                    Kontak Pengirim (Wajib Nomor HP atau IG) <span class="text-rose-600">*</span>
+                                </span>
+                                <span class="text-[11px] font-bold text-roseBrown bg-softBlush px-2 py-0.5 rounded-full">
+                                    Wajib (Termasuk Secret Admirer)
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="inputSenderPhone" class="block text-[11px] font-bold text-darkCocoa/80 mb-1">
+                                        Nomor HP / WhatsApp Pengirim
+                                    </label>
+                                    <input type="tel" id="inputSenderPhone" placeholder="Contoh: 081234567890"
+                                        class="w-full px-3.5 py-2 rounded-xl bg-creamBg border border-dustyPink focus:bg-white focus:border-roseBrown focus:ring-2 focus:ring-dustyPink/50 outline-none text-xs sm:text-sm transition">
+                                </div>
+                                <div>
+                                    <label for="inputSenderIg" class="block text-[11px] font-bold text-darkCocoa/80 mb-1">
+                                        Username IG Pengirim
+                                    </label>
+                                    <input type="text" id="inputSenderIg" placeholder="Contoh: @username_pengirim"
+                                        class="w-full px-3.5 py-2 rounded-xl bg-creamBg border border-dustyPink focus:bg-white focus:border-roseBrown focus:ring-2 focus:ring-dustyPink/50 outline-none text-xs sm:text-sm transition">
+                                </div>
+                            </div>
+                            <p id="errSenderContact" class="hidden text-xs text-rose-600 font-bold">
+                                <span class="emoji-font">⚠️</span> Wajib mengisi Nomor HP atau Username IG pengirim (meski Secret Admirer).
+                            </p>
                         </div>
                     </div>
 
@@ -339,7 +426,6 @@
 
                     <!-- Studio Opsi B: Custom Letter Studio -->
                     <div id="customLetterStudioBox" class="hidden space-y-5 pt-4 border-t border-dustyPink/70">
-                        <!-- Input Judul / Sapaan -->
                         <div>
                             <label for="inputLetterTitle" class="block text-xs sm:text-sm font-bold text-darkCocoa mb-1.5">
                                 Judul / Sapaan Surat <span class="font-normal text-darkCocoa/55">(opsional)</span>
@@ -348,7 +434,6 @@
                                 class="w-full px-4 py-2.5 rounded-xl bg-creamBg border border-dustyPink focus:bg-white focus:border-roseBrown focus:ring-2 focus:ring-dustyPink/50 outline-none text-sm transition">
                         </div>
 
-                        <!-- Input Isi Pesan Surat (WAJIB JIKA ADD-ON DIPILIH) -->
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-1.5">
                                 <label for="inputLetterBody" class="text-xs sm:text-sm font-bold text-darkCocoa">
@@ -363,7 +448,6 @@
                             <p id="errLetterBody" class="hidden text-xs text-rose-600 font-bold mt-1"><span class="emoji-font">⚠️</span> Isi pesan surat wajib diisi jika memilih Add-On Custom Surat.</p>
                         </div>
 
-                        <!-- Tempel Stiker Dekorasi (Bisa Digeser Bebas di Atas Kartu) -->
                         <div>
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                                 <span class="text-xs sm:text-sm font-bold text-darkCocoa">Tempel Stiker Kartu (Geser Bebas)</span>
@@ -389,7 +473,6 @@
                             <p class="text-[11px] text-darkCocoa/60 mt-1.5">Ketuk stiker untuk menempelkannya ke kartu di pratinjau, lalu seret/geser posisinya sesuka hati.</p>
                         </div>
 
-                        <!-- Pilihan 5 Tema Warna Kertas -->
                         <div>
                             <span class="block text-xs sm:text-sm font-bold text-darkCocoa mb-2">Pilih Tema Warna Kertas</span>
                             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="paperThemeGroup">
@@ -421,7 +504,6 @@
                             </div>
                         </div>
 
-                        <!-- Pilihan 3 Jenis Font Tulisan -->
                         <div>
                             <span class="block text-xs sm:text-sm font-bold text-darkCocoa mb-2">Pilih Jenis Font Tulisan</span>
                             <div class="grid grid-cols-3 gap-2.5" id="fontStyleGroup">
@@ -437,7 +519,7 @@
                                 </button>
                                 <button type="button" data-font-id="modern-rapi" data-font-label="Modern Rapi" data-font-class="font-sans text-sm sm:text-base font-medium"
                                     class="font-option-btn p-3 rounded-xl border border-dustyPink bg-white text-center transition hover:border-roseBrown cursor-pointer">
-                                    <span class="block font-sans text-sm font-bold text-darkCocoa">Modern Rapi</span>
+                                    <span class="block font-sans text-sm sm:text-base font-bold text-darkCocoa">Modern Rapi</span>
                                     <span class="text-[11px] text-darkCocoa/65">Jakarta Sans</span>
                                 </button>
                             </div>
@@ -497,10 +579,8 @@
                     <!-- PRATINJAU B: CUSTOM LETTER STUDIO (DENGAN LAYER STIKER DRAGGABLE) -->
                     <div id="customCardPreviewWrapper" class="hidden space-y-3">
                         <div id="customCardSurface" class="paper-cream-klasik relative w-full min-h-[370px] sm:min-h-[400px] rounded-2xl p-6 flex flex-col justify-between overflow-hidden transition-all duration-300">
-                            <!-- Layer Stiker Bebas Geser -->
                             <div id="cardStickersLayer" class="absolute inset-0 z-20 pointer-events-none"></div>
 
-                            <!-- Header Kartu -->
                             <div class="relative z-10 flex items-start justify-between gap-2 border-b border-current/15 pb-3 pointer-events-none">
                                 <div>
                                     <span class="text-[10px] uppercase tracking-widest opacity-65 font-extrabold block">Tiger Netz Flowerfess</span>
@@ -512,7 +592,6 @@
                                 <span id="custCardEmoji" class="text-2xl sm:text-3xl shrink-0 emoji-font">🌹</span>
                             </div>
 
-                            <!-- Judul / Sapaan & Isi Pesan -->
                             <div class="relative z-10 flex-grow flex flex-col items-center justify-center my-4 px-1 text-center space-y-2 pointer-events-none">
                                 <p id="custCardHeading" class="hidden text-xs sm:text-sm font-extrabold uppercase tracking-wider opacity-80"></p>
                                 <p id="custCardBody" class="font-display text-base sm:text-lg font-semibold text-center leading-relaxed break-words w-full whitespace-pre-line">
@@ -520,7 +599,6 @@
                                 </p>
                             </div>
 
-                            <!-- Footer Kartu -->
                             <div class="relative z-10 border-t border-current/15 pt-3 flex items-end justify-between gap-3 pointer-events-none">
                                 <div class="max-w-[60%]">
                                     <span class="text-[10px] uppercase tracking-wider opacity-65 font-bold block">Paket Pilihan</span>
@@ -533,7 +611,6 @@
                             </div>
                         </div>
 
-                        <!-- Keterangan Otomatis Dikirim ke Panitia -->
                         <div class="bg-softBlush/85 border border-dustyPink rounded-2xl p-3.5 text-xs text-darkCocoa/85 flex items-start gap-2.5 leading-relaxed">
                             <span class="text-base shrink-0 emoji-font">🖨️</span>
                             <p>
@@ -569,52 +646,18 @@
         </section>
 
         <!-- ===================================================== -->
-        <!-- TAHAP 2: PEMBAYARAN (LOGIN EMAIL + ANTREAN + QRIS 10M) -->
+        <!-- TAHAP 2: PEMBAYARAN (ANTREAN + QRIS 10M)              -->
         <!-- ===================================================== -->
         <section id="step2Container" class="hidden max-w-4xl mx-auto space-y-6">
 
-            <!-- Navigasi Kembali & Status Email -->
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <button type="button" id="btnBackToStep1"
                     class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-softBlush border border-dustyPink text-darkCocoa font-bold text-xs sm:text-sm transition cursor-pointer">
                     <span>← Kembali ke Isi Form</span>
                 </button>
-                <div class="flex flex-wrap items-center gap-2">
-                    <div id="emailLoggedInPill" class="hidden items-center gap-2 bg-white px-3 py-1.5 rounded-full border border-dustyPink text-xs font-bold text-darkCocoa">
-                        <span class="emoji-font">📧</span>
-                        <span id="loggedInEmailText" class="text-roseBrown">-</span>
-                        <button type="button" id="btnChangeEmail" class="text-[11px] text-rose-700 hover:underline font-extrabold cursor-pointer">Ganti</button>
-                    </div>
-                    <span class="text-xs font-bold text-darkCocoa/80 bg-white px-3.5 py-1.5 rounded-full border border-dustyPink">
-                        Kode Pesanan: <b id="payHeaderOrderCode" class="font-mono text-roseBrown">flowerfess-00</b>
-                    </span>
-                </div>
-            </div>
-
-            <!-- GATE A: LOGIN EMAIL WAJIB SEBELUM ANTREAN & PEMBAYARAN -->
-            <div id="gateEmailLoginBox" class="bg-white/95 rounded-3xl p-5 sm:p-7 border border-dustyPink/80 shadow-2xs space-y-4">
-                <div class="flex items-start gap-3">
-                    <span class="w-10 h-10 rounded-2xl bg-softBlush border border-dustyPink flex items-center justify-center text-xl emoji-font shrink-0">🔐</span>
-                    <div>
-                        <h3 class="text-lg sm:text-xl font-bold text-darkCocoa">Login Email Wajib untuk Melanjutkan</h3>
-                        <p class="text-xs sm:text-sm text-darkCocoa/70 mt-0.5">
-                            Masukkan alamat email aktif kamu terlebih dahulu sebelum masuk ke antrean pembayaran.
-                        </p>
-                    </div>
-                </div>
-
-                <form id="emailLoginForm" class="flex flex-col sm:flex-row gap-3">
-                    <input type="email" id="inputBuyerEmail" required autocomplete="email"
-                        placeholder="Contoh: nama@gmail.com"
-                        class="flex-grow px-4 py-3 rounded-xl bg-creamBg border border-dustyPink focus:bg-white focus:border-roseBrown focus:ring-2 focus:ring-dustyPink/50 outline-none text-sm transition">
-                    <button type="submit"
-                        class="py-3 px-6 rounded-xl bg-roseBrown hover:bg-roseBrownDark text-creamBg font-extrabold text-sm transition shrink-0 cursor-pointer">
-                        Masuk &amp; Cek Antrean →
-                    </button>
-                </form>
-                <p id="errBuyerEmail" class="hidden text-xs text-rose-600 font-bold">
-                    <span class="emoji-font">⚠️</span> Masukkan alamat email yang valid terlebih dahulu.
-                </p>
+                <span class="text-xs font-bold text-darkCocoa/80 bg-white px-3.5 py-1.5 rounded-full border border-dustyPink">
+                    Kode Pesanan: <b id="payHeaderOrderCode" class="font-mono text-roseBrown">flowerfess-00</b>
+                </span>
             </div>
 
             <!-- GATE B: RUANG TUNGGU ANTREAN PEMBAYARAN (MAKSIMAL 10 SLOT) -->
@@ -635,7 +678,7 @@
                 </button>
             </div>
 
-            <!-- AREA PEMBAYARAN UTAMA (SETELAH LOGIN EMAIL & DAPAT SLOT) -->
+            <!-- AREA PEMBAYARAN UTAMA -->
             <div id="paymentMainContent" class="hidden space-y-6">
 
                 <!-- Ringkasan Lengkap Pesanan -->
@@ -679,7 +722,6 @@
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <!-- QRIS -->
                         <button type="button" id="btnMethodQris"
                             class="text-left p-5 rounded-2xl border-2 border-roseBrown bg-softBlush/75 transition flex items-start justify-between gap-3 cursor-pointer">
                             <div class="flex items-start gap-3">
@@ -692,7 +734,6 @@
                             <span id="radioQrisIndicator" class="w-5 h-5 rounded-full bg-roseBrown text-creamBg text-xs flex items-center justify-center font-bold shrink-0">✓</span>
                         </button>
 
-                        <!-- COD -->
                         <button type="button" id="btnMethodCod"
                             class="text-left p-5 rounded-2xl border-2 border-dustyPink/75 bg-creamBg hover:border-roseBrown transition flex items-start justify-between gap-3 cursor-pointer">
                             <div class="flex items-start gap-3">
@@ -706,7 +747,7 @@
                         </button>
                     </div>
 
-                    <!-- FASE 2A-1: INFO PRA-LANJUT QRIS (QRIS & TIMER BARU MUNCUL SETELAH KLIK LANJUT) -->
+                    <!-- FASE 2A-1: INFO PRA-LANJUT QRIS -->
                     <div id="qrisPreProceedBox" class="bg-softBlush/55 rounded-3xl p-5 sm:p-6 border border-dustyPink space-y-4">
                         <div class="bg-white p-4 rounded-2xl border border-dustyPink/70 text-xs sm:text-sm text-darkCocoa/85 leading-relaxed space-y-1">
                             <p class="font-bold text-roseBrown"><span class="emoji-font">⏱️</span> Siap Bayar via QRIS (Batas Waktu 10 Menit)</p>
@@ -753,21 +794,17 @@
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-                            <!-- Gambar QRIS Dinamis -->
                             <div class="md:col-span-5 flex flex-col items-center">
                                 <div class="bg-white p-4 rounded-2xl border-2 border-dustyPink shadow-2xs w-full max-w-[260px] text-center space-y-2.5">
                                     <div class="flex items-center justify-between border-b border-softBlush pb-2">
                                         <span class="font-extrabold text-sm text-darkCocoa">QRIS PEMBAYARAN</span>
                                         <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-softBlush text-roseBrown">FLOWERFESS</span>
                                     </div>
-                                    <div id="qrisGraphicBox" class="bg-white p-2 rounded-xl border border-dustyPink/50 flex items-center justify-center mx-auto w-44 h-44 overflow-hidden">
-                                        <!-- Gambar QRIS dari pengaturan moderator atau SVG default -->
-                                    </div>
+                                    <div id="qrisGraphicBox" class="bg-white p-2 rounded-xl border border-dustyPink/50 flex items-center justify-center mx-auto w-44 h-44 overflow-hidden"></div>
                                     <p class="text-[11px] text-darkCocoa/70">Scan dengan DANA, GoPay, OVO, ShopeePay, atau Mobile Banking</p>
                                 </div>
                             </div>
 
-                            <!-- Nominal & Upload Bukti Transfer Wajib -->
                             <div class="md:col-span-7 space-y-4">
                                 <div class="bg-white p-4 rounded-2xl border border-dustyPink/70 flex flex-wrap items-center justify-between gap-2">
                                     <div>
@@ -843,7 +880,6 @@
                     </p>
                 </div>
 
-                <!-- Kartu Detail Tiket -->
                 <div class="bg-softBlush/65 rounded-2xl p-5 border border-dashed border-roseBrown/60 space-y-4 text-xs sm:text-sm">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-dustyPink pb-3">
                         <div>
@@ -879,7 +915,6 @@
                         <span id="ticketDeadlineDisplay" class="text-xs font-semibold text-darkCocoa">-</span>
                     </div>
 
-                    <!-- Info Pengiriman Desain Surat Custom ke Panitia -->
                     <div id="ticketCustomNotice" class="hidden bg-white rounded-xl p-3.5 border border-roseBrown/40 text-xs text-darkCocoa/85 flex items-start gap-2.5">
                         <span class="text-base shrink-0 emoji-font">💌</span>
                         <p>
@@ -887,7 +922,6 @@
                         </p>
                     </div>
 
-                    <!-- Info Bukti QRIS Terkirim ke Mode Moderator (Khusus QRIS) -->
                     <div id="ticketQrisModeratorNotice" class="hidden bg-white rounded-xl p-3.5 border border-sky-300 text-xs text-darkCocoa/85 flex items-start gap-2.5">
                         <span class="text-base shrink-0 emoji-font">🧾</span>
                         <p>
@@ -896,7 +930,6 @@
                     </div>
                 </div>
 
-                <!-- 2 Tombol WhatsApp Panitia -->
                 <div class="bg-softBlush/85 rounded-2xl p-5 border border-dustyPink space-y-3 text-center">
                     <p class="text-xs sm:text-sm font-bold text-darkCocoa">
                         Butuh konfirmasi pembayaran atau informasi lebih lanjut? Hubungi panitia via WhatsApp:
@@ -915,13 +948,66 @@
                     </div>
                 </div>
 
-                <!-- Tombol Buat Pesanan Baru -->
                 <div class="text-center pt-1">
                     <button type="button" id="btnStartNewOrder"
                         class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-xs font-extrabold text-roseBrown transition cursor-pointer">
                         <span>+ Buat Pesanan Baru</span>
                     </button>
                 </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- MODE MODERATOR (MASUK DENGAN EMAIL + LIHAT SURAT & QRIS) -->
+        <!-- ===================================================== -->
+        <section id="moderatorContainer" class="hidden max-w-5xl mx-auto space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <button type="button" id="btnExitModeratorView"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-softBlush border border-dustyPink text-darkCocoa font-bold text-xs sm:text-sm transition cursor-pointer">
+                    <span>← Kembali ke Halaman Pemesanan</span>
+                </button>
+                <span class="text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-softBlush border border-dustyPink text-roseBrown">
+                    🛡️ Panel Mode Moderator
+                </span>
+            </div>
+
+            <!-- Login Email Moderator -->
+            <div id="moderatorLoginBox" class="bg-white/95 rounded-3xl p-6 sm:p-8 border-2 border-dustyPink shadow-2xs max-w-xl mx-auto space-y-4">
+                <div>
+                    <h2 class="text-xl font-bold text-darkCocoa">Masuk Mode Moderator dengan Email</h2>
+                    <p class="text-xs sm:text-sm text-darkCocoa/70 mt-1">
+                        Masukkan email moderator untuk memeriksa daftar pesanan, melihat desain surat, serta melihat bukti pembayaran QRIS (khusus QRIS).
+                    </p>
+                </div>
+
+                <form id="moderatorLoginForm" class="space-y-3">
+                    <input type="email" id="inputModeratorEmail" required autocomplete="email"
+                        placeholder="Contoh: moderator@tigernetz.id"
+                        class="w-full px-4 py-3 rounded-xl bg-creamBg border border-dustyPink focus:bg-white focus:border-roseBrown focus:ring-2 focus:ring-dustyPink/50 outline-none text-sm transition">
+                    <p id="errModeratorEmail" class="hidden text-xs text-rose-600 font-bold">
+                        <span class="emoji-font">⚠️</span> Email tidak terdaftar sebagai moderator.
+                    </p>
+                    <button type="submit"
+                        class="w-full py-3.5 px-6 rounded-2xl bg-roseBrown hover:bg-roseBrownDark text-creamBg font-extrabold text-sm transition cursor-pointer">
+                        Masuk Moderator →
+                    </button>
+                </form>
+            </div>
+
+            <!-- Dashboard Moderator -->
+            <div id="moderatorDashboardBox" class="hidden space-y-5">
+                <div class="bg-white/95 rounded-3xl p-5 sm:p-6 border border-dustyPink/80 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-roseBrown block">Login Moderator Aktif</span>
+                        <h2 id="activeModeratorEmailLabel" class="text-lg font-bold text-darkCocoa">-</h2>
+                    </div>
+                    <button type="button" id="btnLogoutModerator"
+                        class="px-4 py-2 rounded-xl bg-creamBg hover:bg-softBlush border border-dustyPink text-xs font-extrabold text-rose-700 transition cursor-pointer">
+                        Keluar Moderator
+                    </button>
+                </div>
+
+                <div id="moderatorOrdersList" class="space-y-4"></div>
             </div>
         </section>
 
@@ -940,13 +1026,13 @@
         const COMPAT_SETTINGS_KEYS = ["tnf_settings", "flowerfest_settings", "tiger_netz_flowerfess_settings_v1"];
         const MAX_CARD_STICKERS = 12;
 
-        // Konfigurasi tambahan: Login Email, Antrean Pembayaran (10 slot), QRIS 10 Menit Anti-Refresh, Kode flowerfess-00
         const STORAGE_AUTH_EMAIL = "tnf_buyer_email_v1";
+        const STORAGE_MOD_EMAIL = "tnf_moderator_email_v1";
         const STORAGE_QRIS_SESSION = "tnf_qris_10m_session_v1";
         const STORAGE_FLOWERFESS_SEQ = "tnf_flowerfess_order_seq_v1";
         const STORAGE_QUEUE_SLOTS = "tnf_payment_queue_slots_v1";
         const MAX_PAYMENT_QUEUE_SLOTS = 10;
-        const QRIS_DURATION_MS = 10 * 60 * 1000; // 10 menit
+        const QRIS_DURATION_MS = 10 * 60 * 1000;
         const QUEUE_HEARTBEAT_TTL_MS = 45 * 1000;
 
         const DEFAULT_PACKAGES = [
@@ -979,6 +1065,7 @@
         let configState = {
             gasWebAppUrl: "https://script.google.com/macros/s/AKfycbwlChthdbbFcFDTy6huR6AmI4IOwa2pp-PfaTYneWPmW_detUMVn5obuOSd-vWCDaE-/exec",
             panitiaWa: "6281234567890",
+            moderatorEmails: [],
             codDay: "Senin",
             codTime: "15:00",
             codLocation: "Stand Pengumpulan Flowerfess",
@@ -991,8 +1078,11 @@
             step: 1,
             orderId: "",
             buyerEmail: "",
+            moderatorEmail: "",
             isSecretAdmirer: false,
             senderName: "",
+            senderPhone: "",
+            senderIg: "",
             recipientName: "",
             recipientClass: "",
             recipientIg: "",
@@ -1000,7 +1090,7 @@
             isCustomLetter: false,
             letterTitle: "",
             letterBody: "",
-            placedStickers: [], // { id, emoji, xPct, yPct }
+            placedStickers: [],
             paperThemeId: "cream-klasik",
             paperThemeLabel: "Cream Klasik",
             paperThemeClass: "paper-cream-klasik",
@@ -1018,7 +1108,7 @@
         let queuePollInterval = null;
 
         // =========================================================================
-        // 2. HELPER FUNCTIONS & FORMAT KODE PESANAN flowerfess-00
+        // 2. HELPER FUNCTIONS
         // =========================================================================
         function createUniqueOrderCode() {
             const rawSeq = localStorage.getItem(STORAGE_FLOWERFESS_SEQ);
@@ -1029,6 +1119,22 @@
 
         function formatRupiah(num) {
             return "Rp " + Number(num || 0).toLocaleString("id-ID");
+        }
+
+        function isValidEmailAddress(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || "").trim());
+        }
+
+        function isAuthorizedModeratorEmail(email) {
+            const clean = String(email || "").trim().toLowerCase();
+            if (!isValidEmailAddress(clean)) return false;
+            const allowedList = Array.isArray(configState.moderatorEmails)
+                ? configState.moderatorEmails.map(e => String(e || "").trim().toLowerCase()).filter(Boolean)
+                : [];
+            if (allowedList.length > 0) {
+                return allowedList.includes(clean);
+            }
+            return clean.includes("moderator") || clean.includes("admin") || clean.includes("panitia");
         }
 
         let toastTimer = null;
@@ -1085,6 +1191,40 @@
                 time = `${time} WIB`;
             }
             return `Hari ${day} • Pukul ${time}`;
+        }
+
+        function updateTopEmailBar() {
+            const bar = document.getElementById("topSessionBar");
+            const txt = document.getElementById("topLoggedInEmailText");
+            if (!bar || !txt) return;
+
+            if (isValidEmailAddress(orderState.buyerEmail)) {
+                txt.textContent = orderState.buyerEmail;
+                bar.classList.remove("hidden");
+                bar.classList.add("flex");
+            } else {
+                bar.classList.add("hidden");
+                bar.classList.remove("flex");
+            }
+        }
+
+        function showInitialEmailGate() {
+            document.getElementById("moderatorContainer").classList.add("hidden");
+            document.getElementById("step1Container").classList.add("hidden");
+            document.getElementById("step2Container").classList.add("hidden");
+            document.getElementById("step3Container").classList.add("hidden");
+            document.getElementById("mainStepperWrapper").classList.remove("hidden");
+            document.getElementById("initialEmailGateContainer").classList.remove("hidden");
+            updateStepperBadges(1);
+            updateTopEmailBar();
+        }
+
+        function enterOrderFlowAfterEmailLogin() {
+            document.getElementById("moderatorContainer").classList.add("hidden");
+            document.getElementById("initialEmailGateContainer").classList.add("hidden");
+            document.getElementById("mainStepperWrapper").classList.remove("hidden");
+            updateTopEmailBar();
+            goToStep1Form();
         }
 
         // =========================================================================
@@ -1225,9 +1365,7 @@
                 delBtn.className = "sticker-del-btn";
                 delBtn.textContent = "×";
                 delBtn.title = "Hapus stiker";
-                delBtn.addEventListener("pointerdown", (ev) => {
-                    ev.stopPropagation();
-                });
+                delBtn.addEventListener("pointerdown", (ev) => ev.stopPropagation());
                 delBtn.addEventListener("click", (ev) => {
                     ev.stopPropagation();
                     removeStickerById(item.id);
@@ -1564,27 +1702,8 @@
         }
 
         // =========================================================================
-        // 7. LOGIN EMAIL, ANTREAN 10 SLOT & TIMER QRIS 10 MENIT ANTI-REFRESH
+        // 7. ANTREAN 10 SLOT & TIMER QRIS 10 MENIT ANTI-REFRESH
         // =========================================================================
-        function isValidEmailAddress(email) {
-            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || "").trim());
-        }
-
-        function syncEmailBadgeUI() {
-            const pill = document.getElementById("emailLoggedInPill");
-            const txt = document.getElementById("loggedInEmailText");
-            if (!pill || !txt) return;
-
-            if (orderState.buyerEmail && isValidEmailAddress(orderState.buyerEmail)) {
-                txt.textContent = orderState.buyerEmail;
-                pill.classList.remove("hidden");
-                pill.classList.add("flex");
-            } else {
-                pill.classList.add("hidden");
-                pill.classList.remove("flex");
-            }
-        }
-
         function evaluatePaymentQueueSlot(email) {
             const now = Date.now();
             let slots = [];
@@ -1654,6 +1773,8 @@
                 snapshot: {
                     isSecretAdmirer: orderState.isSecretAdmirer,
                     senderName: orderState.senderName,
+                    senderPhone: orderState.senderPhone,
+                    senderIg: orderState.senderIg,
                     recipientName: orderState.recipientName,
                     recipientClass: orderState.recipientClass,
                     recipientIg: orderState.recipientIg,
@@ -1718,7 +1839,6 @@
             }
             saveQrisSessionToStorage();
 
-            document.getElementById("gateEmailLoginBox").classList.add("hidden");
             document.getElementById("paymentQueueBox").classList.add("hidden");
             document.getElementById("paymentMainContent").classList.remove("hidden");
             document.getElementById("qrisPreProceedBox").classList.add("hidden");
@@ -1775,7 +1895,7 @@
         }
 
         // =========================================================================
-        // 8. NAVIGASI TAHAP 1 -> TAHAP 2 -> TAHAP 3
+        // 8. NAVIGASI TAHAP 1 -> TAHAP 2 -> TAHAP 3 & MODE MODERATOR
         // =========================================================================
         function updateStepperBadges(stepNum) {
             const n1 = document.getElementById("stepNav1");
@@ -1869,10 +1989,23 @@
 
         function validateStep1Form() {
             let isValid = true;
+            const elPhone = document.getElementById("inputSenderPhone");
+            const elSenderIg = document.getElementById("inputSenderIg");
             const elRecipName = document.getElementById("inputRecipientName");
             const elRecipClass = document.getElementById("inputRecipientClass");
             const elRecipIg = document.getElementById("inputRecipientIg");
             const elLetterBody = document.getElementById("inputLetterBody");
+
+            const hasSenderContact = Boolean(
+                String(orderState.senderPhone || "").trim() || String(orderState.senderIg || "").trim()
+            );
+            if (!hasSenderContact) {
+                document.getElementById("errSenderContact").classList.remove("hidden");
+                elPhone.classList.add("border-rose-500");
+                elSenderIg.classList.add("border-rose-500");
+                if (isValid) elPhone.focus();
+                isValid = false;
+            }
 
             if (!String(orderState.recipientName || "").trim()) {
                 document.getElementById("errRecipientName").classList.remove("hidden");
@@ -1909,6 +2042,10 @@
         }
 
         function goToStep2Payment() {
+            if (!isValidEmailAddress(orderState.buyerEmail)) {
+                showInitialEmailGate();
+                return;
+            }
             if (!validateStep1Form()) return;
 
             if (!orderState.orderId) {
@@ -1944,6 +2081,8 @@
 
             renderQrisDisplay();
 
+            document.getElementById("initialEmailGateContainer").classList.add("hidden");
+            document.getElementById("moderatorContainer").classList.add("hidden");
             document.getElementById("step1Container").classList.add("hidden");
             document.getElementById("step3Container").classList.add("hidden");
             document.getElementById("step2Container").classList.remove("hidden");
@@ -1951,33 +2090,31 @@
             window.scrollTo({ top: 0, behavior: "smooth" });
 
             if (orderState.qrisSessionActive) {
-                syncEmailBadgeUI();
                 activateQrisWaitingPanel(true);
                 return;
             }
 
-            if (!isValidEmailAddress(orderState.buyerEmail)) {
-                syncEmailBadgeUI();
-                document.getElementById("gateEmailLoginBox").classList.remove("hidden");
-                document.getElementById("paymentQueueBox").classList.add("hidden");
-                document.getElementById("paymentMainContent").classList.add("hidden");
-            } else {
-                syncEmailBadgeUI();
-                document.getElementById("gateEmailLoginBox").classList.add("hidden");
-                enterQueueOrPaymentMain();
-            }
+            enterQueueOrPaymentMain();
         }
 
         function goToStep1Form() {
+            if (!isValidEmailAddress(orderState.buyerEmail)) {
+                showInitialEmailGate();
+                return;
+            }
             if (orderState.qrisSessionActive) {
-                showToast("Kamu sedang dalam sesi QRIS 10 menit. Selesaikan atau klik Batalkan Pesanan.", "⚠️");
+                showToast("Kamu sedang dalam sesi QRIS 10 menit. Selesaikan atau batalkan sesi QRIS terlebih dahulu.", "⚠️");
                 return;
             }
             clearInterval(queuePollInterval);
             orderState.step = 1;
+            document.getElementById("initialEmailGateContainer").classList.add("hidden");
+            document.getElementById("moderatorContainer").classList.add("hidden");
             document.getElementById("step2Container").classList.add("hidden");
             document.getElementById("step3Container").classList.add("hidden");
+            document.getElementById("step1Container").classList.remove("grid");
             document.getElementById("step1Container").classList.remove("hidden");
+            document.getElementById("step1Container").classList.add("grid");
             updateStepperBadges(1);
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
@@ -2001,8 +2138,13 @@
             const formattedRecipientIg = orderState.recipientIg.trim().startsWith("@")
                 ? orderState.recipientIg.trim()
                 : `@${orderState.recipientIg.trim()}`;
+            const cleanSenderPhone = String(orderState.senderPhone || "").trim();
+            const cleanSenderIg = String(orderState.senderIg || "").trim()
+                ? (String(orderState.senderIg || "").trim().startsWith("@")
+                    ? String(orderState.senderIg || "").trim()
+                    : `@${String(orderState.senderIg || "").trim()}`)
+                : "";
 
-            // Bukti QRIS disimpan & dikirim khusus untuk metode QRIS (kosong untuk COD)
             const qrisProofImage = isQris ? orderState.proofDataUrl : "";
             const qrisProofName = isQris ? (orderState.proofFileName || "bukti-qris.jpg") : "";
 
@@ -2017,6 +2159,8 @@
                 status: isQris ? "QRIS_SUBMITTED" : "Menunggu Konfirmasi",
                 senderMode: orderState.isSecretAdmirer ? "Secret Admirer" : "Normal",
                 senderName: senderLabel,
+                senderPhone: cleanSenderPhone,
+                senderIg: cleanSenderIg,
                 isAnonymous: orderState.isSecretAdmirer,
                 recipientName: orderState.recipientName.trim(),
                 recipientClass: orderState.recipientClass.trim(),
@@ -2149,11 +2293,203 @@
         }
 
         // =========================================================================
+        // 8B. PANEL MODE MODERATOR (LOGIN EMAIL + LIHAT SURAT & BUKTI QRIS)
+        // =========================================================================
+        function getSavedOrdersForModerator() {
+            const merged = new Map();
+            COMPAT_ORDERS_KEYS.forEach(key => {
+                try {
+                    const list = JSON.parse(localStorage.getItem(key) || "[]");
+                    if (Array.isArray(list)) {
+                        list.forEach(item => {
+                            if (item && item.orderId && !merged.has(item.orderId)) {
+                                merged.set(item.orderId, item);
+                            }
+                        });
+                    }
+                } catch (e) {}
+            });
+            return Array.from(merged.values());
+        }
+
+        function renderModeratorOrders() {
+            const listEl = document.getElementById("moderatorOrdersList");
+            if (!listEl) return;
+
+            const orders = getSavedOrdersForModerator();
+            if (orders.length === 0) {
+                listEl.innerHTML = `
+                    <div class="bg-white/95 rounded-3xl p-6 border border-dustyPink text-center text-sm text-darkCocoa/70">
+                        Belum ada pesanan tersimpan di perangkat ini.
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = orders.map(ord => {
+                const isQris = String(ord.paymentMethod || "").toUpperCase() === "QRIS";
+                const qrisProofSrc = isQris ? (ord.paymentProofBase64 || ord.qrisProofBase64 || "") : "";
+                const letterImgSrc = ord.customCardImage || ord.letterImageBase64 || ord.customLetterPngBase64 || "";
+                const senderContactText = [ord.senderPhone, ord.senderIg].filter(Boolean).join(" • ") || "-";
+
+                return `
+                    <div class="bg-white/95 rounded-3xl p-5 sm:p-6 border border-dustyPink/80 shadow-2xs space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-softBlush pb-3">
+                            <div>
+                                <span class="font-mono text-base font-extrabold text-roseBrown">${ord.orderId}</span>
+                                <span class="ml-2 text-xs font-bold px-2.5 py-0.5 rounded-full ${isQris ? "bg-sky-100 text-sky-800" : "bg-amber-100 text-amber-800"}">
+                                    ${ord.paymentMethod || "-"}
+                                </span>
+                            </div>
+                            <span class="text-sm font-extrabold text-darkCocoa">${formatRupiah(ord.totalPrice || ord.packagePrice || 0)}</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                            <div class="bg-creamBg p-3 rounded-xl">
+                                <span class="text-darkCocoa/60 block">Pengirim &amp; Kontak:</span>
+                                <b class="text-darkCocoa">${ord.senderName || "-"}</b>
+                                <span class="block text-darkCocoa/75 mt-0.5">${senderContactText}</span>
+                            </div>
+                            <div class="bg-creamBg p-3 rounded-xl">
+                                <span class="text-darkCocoa/60 block">Penerima:</span>
+                                <b class="text-roseBrown">${ord.recipientName || "-"} (${ord.recipientClass || "-"})</b>
+                                <span class="block text-darkCocoa/75 mt-0.5">${ord.recipientIg || ord.receiverIg || "-"}</span>
+                            </div>
+                            <div class="bg-creamBg p-3 rounded-xl">
+                                <span class="text-darkCocoa/60 block">Paket &amp; Surat:</span>
+                                <b class="text-darkCocoa">${ord.packageName || "-"}</b>
+                                <span class="block text-darkCocoa/75 mt-0.5">${ord.letterType || "-"} • Email: ${ord.buyerEmail || "-"}</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 ${isQris ? "md:grid-cols-2" : ""} gap-4">
+                            <div class="bg-softBlush/60 rounded-2xl p-4 border border-dustyPink/70 space-y-2">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-roseBrown block">💌 Desain / Isi Surat</span>
+                                ${letterImgSrc
+                                    ? `<img src="${letterImgSrc}" alt="Desain Surat ${ord.orderId}" class="w-full max-h-80 object-contain rounded-xl bg-white border border-dustyPink/60">`
+                                    : `<div class="bg-white rounded-xl p-3 text-xs text-darkCocoa/80 border border-dustyPink/50 space-y-1">
+                                        <p><b>Jenis:</b> ${ord.letterType || "Standar"}</p>
+                                        ${ord.letterTitle && ord.letterTitle !== "-" ? `<p><b>Judul:</b> ${ord.letterTitle}</p>` : ""}
+                                        ${ord.letterMessage && ord.letterMessage !== "-" ? `<p class="whitespace-pre-line"><b>Pesan:</b> ${ord.letterMessage}</p>` : "<p>Label kertas standar (tanpa pesan kustom).</p>"}
+                                    </div>`
+                                }
+                            </div>
+
+                            ${isQris ? `
+                                <div class="bg-sky-50/70 rounded-2xl p-4 border border-sky-200 space-y-2">
+                                    <span class="text-xs font-extrabold uppercase tracking-wider text-sky-900 block">🧾 Bukti Pembayaran QRIS (Khusus QRIS)</span>
+                                    ${qrisProofSrc
+                                        ? `<img src="${qrisProofSrc}" alt="Bukti QRIS ${ord.orderId}" class="w-full max-h-80 object-contain rounded-xl bg-white border border-sky-200">`
+                                        : `<p class="text-xs text-rose-700 font-bold">Bukti QRIS belum terlampir.</p>`
+                                    }
+                                </div>
+                            ` : ""}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function openModeratorView() {
+            document.getElementById("initialEmailGateContainer").classList.add("hidden");
+            document.getElementById("step1Container").classList.add("hidden");
+            document.getElementById("step2Container").classList.add("hidden");
+            document.getElementById("step3Container").classList.add("hidden");
+            document.getElementById("mainStepperWrapper").classList.add("hidden");
+            document.getElementById("moderatorContainer").classList.remove("hidden");
+
+            const savedMod = localStorage.getItem(STORAGE_MOD_EMAIL) || "";
+            if (isAuthorizedModeratorEmail(savedMod)) {
+                orderState.moderatorEmail = savedMod;
+                document.getElementById("moderatorLoginBox").classList.add("hidden");
+                document.getElementById("moderatorDashboardBox").classList.remove("hidden");
+                document.getElementById("activeModeratorEmailLabel").textContent = savedMod;
+                renderModeratorOrders();
+            } else {
+                document.getElementById("moderatorDashboardBox").classList.add("hidden");
+                document.getElementById("moderatorLoginBox").classList.remove("hidden");
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // =========================================================================
         // 9. PASANG EVENT LISTENER SECARA AMAN
         // =========================================================================
         function setupEventListeners() {
+            // Login Email di Awal Sebelum Isi Data
+            document.getElementById("initialEmailForm").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const val = String(document.getElementById("inputInitialEmail").value || "").trim().toLowerCase();
+                if (!isValidEmailAddress(val)) {
+                    document.getElementById("errInitialEmail").classList.remove("hidden");
+                    return;
+                }
+                document.getElementById("errInitialEmail").classList.add("hidden");
+                orderState.buyerEmail = val;
+                try {
+                    localStorage.setItem(STORAGE_AUTH_EMAIL, val);
+                } catch (err) {}
+                enterOrderFlowAfterEmailLogin();
+                showToast(`Masuk sebagai ${val}`, "📧");
+            });
+
+            document.getElementById("btnSwitchAccountEmail").addEventListener("click", () => {
+                if (orderState.qrisSessionActive) {
+                    showToast("Selesaikan atau batalkan sesi QRIS 10 menit terlebih dahulu.", "⚠️");
+                    return;
+                }
+                clearInterval(queuePollInterval);
+                releasePaymentQueueSlot(orderState.buyerEmail);
+                orderState.buyerEmail = "";
+                try {
+                    localStorage.removeItem(STORAGE_AUTH_EMAIL);
+                } catch (err) {}
+                document.getElementById("inputInitialEmail").value = "";
+                showInitialEmailGate();
+            });
+
+            // Mode Moderator
+            document.getElementById("btnToggleModeratorView").addEventListener("click", openModeratorView);
+            document.getElementById("btnExitModeratorView").addEventListener("click", () => {
+                if (isValidEmailAddress(orderState.buyerEmail)) {
+                    enterOrderFlowAfterEmailLogin();
+                } else {
+                    showInitialEmailGate();
+                }
+            });
+
+            document.getElementById("moderatorLoginForm").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const emailVal = String(document.getElementById("inputModeratorEmail").value || "").trim().toLowerCase();
+                if (!isAuthorizedModeratorEmail(emailVal)) {
+                    document.getElementById("errModeratorEmail").classList.remove("hidden");
+                    return;
+                }
+                document.getElementById("errModeratorEmail").classList.add("hidden");
+                orderState.moderatorEmail = emailVal;
+                try {
+                    localStorage.setItem(STORAGE_MOD_EMAIL, emailVal);
+                } catch (err) {}
+                document.getElementById("moderatorLoginBox").classList.add("hidden");
+                document.getElementById("moderatorDashboardBox").classList.remove("hidden");
+                document.getElementById("activeModeratorEmailLabel").textContent = emailVal;
+                renderModeratorOrders();
+                showToast(`Mode moderator aktif (${emailVal})`, "🛡️");
+            });
+
+            document.getElementById("btnLogoutModerator").addEventListener("click", () => {
+                orderState.moderatorEmail = "";
+                try {
+                    localStorage.removeItem(STORAGE_MOD_EMAIL);
+                } catch (err) {}
+                document.getElementById("moderatorDashboardBox").classList.add("hidden");
+                document.getElementById("moderatorLoginBox").classList.remove("hidden");
+            });
+
             const secretToggle = document.getElementById("secretAdmirerToggle");
             const senderInput = document.getElementById("inputSenderName");
+            const senderPhoneEl = document.getElementById("inputSenderPhone");
+            const senderIgEl = document.getElementById("inputSenderIg");
 
             secretToggle.addEventListener("change", (e) => {
                 orderState.isSecretAdmirer = e.target.checked;
@@ -2173,6 +2509,24 @@
                     orderState.senderName = e.target.value;
                     updateLivePreviewAndTotals();
                 }
+            });
+
+            const clearSenderContactErrorIfValid = () => {
+                if (String(orderState.senderPhone || "").trim() || String(orderState.senderIg || "").trim()) {
+                    document.getElementById("errSenderContact").classList.add("hidden");
+                    senderPhoneEl.classList.remove("border-rose-500");
+                    senderIgEl.classList.remove("border-rose-500");
+                }
+            };
+
+            senderPhoneEl.addEventListener("input", (e) => {
+                orderState.senderPhone = e.target.value;
+                clearSenderContactErrorIfValid();
+            });
+
+            senderIgEl.addEventListener("input", (e) => {
+                orderState.senderIg = e.target.value;
+                clearSenderContactErrorIfValid();
             });
 
             const recipNameEl = document.getElementById("inputRecipientName");
@@ -2275,49 +2629,12 @@
                 });
             });
 
-            // Login Email Wajib
-            document.getElementById("emailLoginForm").addEventListener("submit", (e) => {
-                e.preventDefault();
-                const val = String(document.getElementById("inputBuyerEmail").value || "").trim().toLowerCase();
-                if (!isValidEmailAddress(val)) {
-                    document.getElementById("errBuyerEmail").classList.remove("hidden");
-                    return;
-                }
-                document.getElementById("errBuyerEmail").classList.add("hidden");
-                orderState.buyerEmail = val;
-                try {
-                    localStorage.setItem(STORAGE_AUTH_EMAIL, val);
-                } catch (err) {}
-                syncEmailBadgeUI();
-                document.getElementById("gateEmailLoginBox").classList.add("hidden");
-                enterQueueOrPaymentMain();
-                showToast(`Masuk sebagai ${val}`, "📧");
-            });
-
-            document.getElementById("btnChangeEmail").addEventListener("click", () => {
-                if (orderState.qrisSessionActive) {
-                    showToast("Selesaikan atau batalkan sesi QRIS 10 menit terlebih dahulu.", "⚠️");
-                    return;
-                }
-                clearInterval(queuePollInterval);
-                releasePaymentQueueSlot(orderState.buyerEmail);
-                orderState.buyerEmail = "";
-                try {
-                    localStorage.removeItem(STORAGE_AUTH_EMAIL);
-                } catch (err) {}
-                syncEmailBadgeUI();
-                document.getElementById("paymentQueueBox").classList.add("hidden");
-                document.getElementById("paymentMainContent").classList.add("hidden");
-                document.getElementById("gateEmailLoginBox").classList.remove("hidden");
-            });
-
             document.getElementById("btnCancelQueue").addEventListener("click", () => {
                 clearInterval(queuePollInterval);
                 releasePaymentQueueSlot(orderState.buyerEmail);
                 goToStep1Form();
             });
 
-            // Navigasi Step 1 <-> Step 2 <-> Step 3
             document.getElementById("btnProceedToPayment").addEventListener("click", goToStep2Payment);
             document.getElementById("btnBackToStep1").addEventListener("click", goToStep1Form);
             document.getElementById("btnProceedQrisStep").addEventListener("click", () => activateQrisWaitingPanel(false));
@@ -2326,11 +2643,9 @@
             document.getElementById("btnConfirmCreateOrder").addEventListener("click", confirmAndSubmitOrder);
             document.getElementById("btnStartNewOrder").addEventListener("click", resetForNewOrder);
 
-            // Metode Pembayaran
             document.getElementById("btnMethodQris").addEventListener("click", () => setPaymentMethod("QRIS"));
             document.getElementById("btnMethodCod").addEventListener("click", () => setPaymentMethod("COD"));
 
-            // Upload Bukti Transfer QRIS
             const fileInput = document.getElementById("inputPaymentProof");
             const uploadZone = document.getElementById("proofUploadZone");
 
@@ -2387,6 +2702,16 @@
                 }
             } catch (e) {}
 
+            updateTopEmailBar();
+
+            if (!isValidEmailAddress(orderState.buyerEmail)) {
+                showInitialEmailGate();
+                if (!orderState.orderId) {
+                    orderState.orderId = createUniqueOrderCode();
+                }
+                return;
+            }
+
             try {
                 const rawQris = localStorage.getItem(STORAGE_QRIS_SESSION);
                 if (rawQris) {
@@ -2400,6 +2725,8 @@
 
                         document.getElementById("inputSenderName").value = orderState.isSecretAdmirer ? "Secret Admirer" : orderState.senderName;
                         document.getElementById("secretAdmirerToggle").checked = Boolean(orderState.isSecretAdmirer);
+                        document.getElementById("inputSenderPhone").value = orderState.senderPhone || "";
+                        document.getElementById("inputSenderIg").value = orderState.senderIg || "";
                         document.getElementById("inputRecipientName").value = orderState.recipientName || "";
                         document.getElementById("inputRecipientClass").value = orderState.recipientClass || "";
                         document.getElementById("inputRecipientIg").value = orderState.recipientIg || "";
@@ -2430,6 +2757,7 @@
             if (!orderState.orderId) {
                 orderState.orderId = createUniqueOrderCode();
             }
+            enterOrderFlowAfterEmailLogin();
         }
 
         document.addEventListener("DOMContentLoaded", () => {
