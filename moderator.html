@@ -125,6 +125,10 @@
                         class="px-4 py-2.5 rounded-xl bg-roseBrown hover:bg-roseBrownDark text-creamBg text-xs font-extrabold transition cursor-pointer">
                         ⚙️ Pengaturan
                     </button>
+                    <button type="button" id="btnLogoutModerator"
+                        class="px-4 py-2.5 rounded-xl bg-white hover:bg-rose-50 border border-rose-200 text-xs font-extrabold text-rose-700 transition cursor-pointer">
+                        🚪 Keluar
+                    </button>
                 </div>
             </div>
         </header>
@@ -248,7 +252,7 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- MODAL 1: VERIFIKASI KONFIRMASI + PIN (HAPUS & LUNAS)      -->
+    <!-- MODAL 1: VERIFIKASI KONFIRMASI + PIN                      -->
     <!-- ========================================================= -->
     <div id="pinActionModal" class="hidden fixed inset-0 z-50 bg-darkCocoa/55 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-dustyPink shadow-2xl space-y-4">
@@ -356,13 +360,13 @@
                         class="w-full px-3.5 py-2.5 rounded-xl bg-creamBg border border-dustyPink text-xs font-mono">
                 </div>
                 <div>
-                    <label for="inputModPinSetting" class="block text-xs font-bold text-darkCocoa mb-1">PIN Konfirmasi Lunas &amp; Hapus</label>
+                    <label for="inputModPinSetting" class="block text-xs font-bold text-darkCocoa mb-1">PIN Database, Pengaturan, Lunas &amp; Hapus</label>
                     <input type="password" id="inputModPinSetting" maxlength="10" placeholder="••••"
                         class="w-full px-3.5 py-2.5 rounded-xl bg-creamBg border border-dustyPink text-xs font-mono">
                 </div>
             </div>
 
-            <!-- Harga Add-On & COD -->
+            <!-- Harga Add-On & Tenggat COD (Tanggal + Jam) -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                 <div>
                     <label for="inputAddonPrice" class="block text-xs font-bold text-darkCocoa mb-1">Biaya Add-On Custom Surat (Rp)</label>
@@ -370,14 +374,14 @@
                         class="w-full px-3.5 py-2.5 rounded-xl bg-creamBg border border-dustyPink text-xs font-mono">
                 </div>
                 <div>
-                    <label for="inputCodDay" class="block text-xs font-bold text-darkCocoa mb-1">Hari Tenggat COD</label>
-                    <input type="text" id="inputCodDay" placeholder="Senin"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-creamBg border border-dustyPink text-xs">
+                    <label for="inputCodDate" class="block text-xs font-bold text-darkCocoa mb-1">Tanggal Tenggat COD</label>
+                    <input type="date" id="inputCodDate"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-creamBg border border-dustyPink text-xs font-mono">
                 </div>
                 <div>
                     <label for="inputCodTime" class="block text-xs font-bold text-darkCocoa mb-1">Jam Tenggat COD</label>
-                    <input type="text" id="inputCodTime" placeholder="15:00"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-creamBg border border-dustyPink text-xs">
+                    <input type="time" id="inputCodTime"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-creamBg border border-dustyPink text-xs font-mono">
                 </div>
             </div>
 
@@ -428,6 +432,7 @@
     <script>
         const COMPAT_ORDERS_KEYS = ["tnf_orders", "flowerfest_orders", "tiger_netz_flowerfess_orders_v1"];
         const COMPAT_SETTINGS_KEYS = ["tnf_settings", "flowerfest_settings", "tiger_netz_flowerfess_settings_v1"];
+        const SESSION_AUTH_KEY = "tnf_moderator_authenticated_v1";
         const DEFAULT_LOGIN_PIN = "1234";
         const DEFAULT_ACTION_PIN = "9999";
 
@@ -458,6 +463,14 @@
             }
         ];
 
+        function getDefaultCodDateStr() {
+            const d = new Date();
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, "0");
+            const dd = String(d.getDate()).padStart(2, "0");
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
         let modState = {
             orders: [],
             filter: "ALL",
@@ -468,12 +481,13 @@
             loginPin: DEFAULT_LOGIN_PIN,
             modPin: DEFAULT_ACTION_PIN,
             addonLetterPrice: 1000,
-            codDay: "Senin",
+            codDate: getDefaultCodDateStr(),
+            codDay: "Rabu",
             codTime: "15:00",
             qrisImageUrl: "",
             packages: JSON.parse(JSON.stringify(DEFAULT_PACKAGES)),
             draftPackages: [],
-            pendingAction: null,
+            pendingAction: null, // { type: 'PAY' | 'DELETE' | 'OPEN_DB' | 'OPEN_SETTINGS', orderId?: string }
             activeLetterOrder: null
         };
 
@@ -489,6 +503,32 @@
 
         function formatRupiah(num) {
             return "Rp " + Number(num || 0).toLocaleString("id-ID");
+        }
+
+        function buildCodLabelFromDateTime(dateStr, timeStr) {
+            const cleanTime = String(timeStr || "15:00").trim() || "15:00";
+            const withWib = cleanTime.toLowerCase().includes("wib") ? cleanTime : `${cleanTime} WIB`;
+            if (!dateStr) return `Pukul ${withWib}`;
+            const parts = String(dateStr).split("-");
+            if (parts.length !== 3) return `${dateStr} • Pukul ${withWib}`;
+            const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+            if (isNaN(dt.getTime())) return `${dateStr} • Pukul ${withWib}`;
+            const formattedDate = dt.toLocaleDateString("id-ID", {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+            return `${formattedDate} • Pukul ${withWib}`;
+        }
+
+        function getDayNameFromDateStr(dateStr) {
+            if (!dateStr) return "Senin";
+            const parts = String(dateStr).split("-");
+            if (parts.length !== 3) return "Senin";
+            const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+            if (isNaN(dt.getTime())) return "Senin";
+            return dt.toLocaleDateString("id-ID", { weekday: "long" });
         }
 
         function isOrderPaid(order) {
@@ -526,6 +566,8 @@
                                 ...parsed,
                                 loginPin: parsed.loginPin ? String(parsed.loginPin) : DEFAULT_LOGIN_PIN,
                                 modPin: parsed.modPin ? String(parsed.modPin) : DEFAULT_ACTION_PIN,
+                                codDate: parsed.codDate || modState.codDate,
+                                codTime: parsed.codTime || modState.codTime,
                                 packages: Array.isArray(parsed.packages) && parsed.packages.length > 0
                                     ? parsed.packages
                                     : modState.packages
@@ -543,14 +585,17 @@
         }
 
         function persistModConfig() {
+            const codLabel = buildCodLabelFromDateTime(modState.codDate, modState.codTime);
             const payload = {
                 gasWebAppUrl: modState.gasWebAppUrl,
                 panitiaWa: modState.panitiaWa,
                 loginPin: modState.loginPin,
                 modPin: modState.modPin,
                 addonLetterPrice: modState.addonLetterPrice,
+                codDate: modState.codDate,
                 codDay: modState.codDay,
                 codTime: modState.codTime,
+                codDeadlineLabel: codLabel,
                 qrisImageUrl: modState.qrisImageUrl,
                 packages: modState.packages
             };
@@ -1047,12 +1092,9 @@
         }
 
         // =========================================================
-        // VERIFIKASI PIN (KONFIRMASI LUNAS & HAPUS PESANAN)
+        // VERIFIKASI PIN (DATABASE, PENGATURAN, LUNAS & HAPUS)
         // =========================================================
-        function openPinModal(type, orderId) {
-            const order = modState.orders.find(o => o.orderId === orderId);
-            if (!order) return;
-
+        function openPinModal(type, orderId = "") {
             modState.pendingAction = { type, orderId };
             const inputPin = document.getElementById("inputActionPin");
             inputPin.value = "";
@@ -1064,19 +1106,35 @@
             const submitBtn = document.getElementById("btnSubmitPinAction");
 
             if (type === "DELETE") {
+                const order = modState.orders.find(o => o.orderId === orderId);
                 badge.textContent = "KONFIRMASI HAPUS PESANAN";
                 badge.className = "text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 inline-block mb-1";
-                title.textContent = `Hapus Pesanan ${order.orderId}?`;
-                confirmText.innerHTML = `Apakah kamu yakin ingin menghapus pesanan <b>${order.orderId}</b> (${order.recipientName} • ${order.packageName})? Tindakan ini tidak bisa dibatalkan.`;
+                title.textContent = `Hapus Pesanan ${order ? order.orderId : ""}?`;
+                confirmText.innerHTML = `Apakah kamu yakin ingin menghapus pesanan <b>${order ? order.orderId : ""}</b> (${order ? order.recipientName : ""})? Tindakan ini tidak bisa dibatalkan.`;
                 submitBtn.textContent = "Ya, Hapus Pesanan";
                 submitBtn.className = "py-3 px-4 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer";
-            } else {
+            } else if (type === "PAY") {
+                const order = modState.orders.find(o => o.orderId === orderId);
                 badge.textContent = "KONFIRMASI PEMBAYARAN LUNAS";
                 badge.className = "text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 inline-block mb-1";
-                title.textContent = `Tandai Lunas ${order.orderId}?`;
-                confirmText.innerHTML = `Apakah kamu yakin pembayaran sebesar <b>${formatRupiah(order.totalPrice)}</b> untuk pesanan <b>${order.orderId}</b> (${order.recipientName}) sudah <b>LUNAS</b>?`;
+                title.textContent = `Tandai Lunas ${order ? order.orderId : ""}?`;
+                confirmText.innerHTML = `Apakah kamu yakin pembayaran sebesar <b>${order ? formatRupiah(order.totalPrice) : ""}</b> untuk pesanan <b>${order ? order.orderId : ""}</b> (${order ? order.recipientName : ""}) sudah <b>LUNAS</b>?`;
                 submitBtn.textContent = "Konfirmasi Lunas ✓";
                 submitBtn.className = "py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer";
+            } else if (type === "OPEN_DB") {
+                badge.textContent = "KUNCI DATABASE";
+                badge.className = "text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-softBlush text-roseBrown inline-block mb-1";
+                title.textContent = "Buka Database Flowerfess";
+                confirmText.innerHTML = "Masukkan PIN untuk membuka <b>Database Flowerfess</b>.";
+                submitBtn.textContent = "Buka Database ✓";
+                submitBtn.className = "py-3 px-4 rounded-2xl bg-roseBrown hover:bg-roseBrownDark text-creamBg text-xs sm:text-sm font-extrabold cursor-pointer";
+            } else if (type === "OPEN_SETTINGS") {
+                badge.textContent = "KUNCI PENGATURAN";
+                badge.className = "text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-softBlush text-roseBrown inline-block mb-1";
+                title.textContent = "Buka Pengaturan Moderator";
+                confirmText.innerHTML = "Masukkan PIN untuk membuka menu <b>Pengaturan Moderator</b>.";
+                submitBtn.textContent = "Buka Pengaturan ✓";
+                submitBtn.className = "py-3 px-4 rounded-2xl bg-roseBrown hover:bg-roseBrownDark text-creamBg text-xs sm:text-sm font-extrabold cursor-pointer";
             }
 
             document.getElementById("pinActionModal").classList.remove("hidden");
@@ -1096,6 +1154,19 @@
             document.getElementById("pinActionModal").classList.add("hidden");
             modState.pendingAction = null;
             if (!act) return;
+
+            if (act.type === "OPEN_DB") {
+                const dbSection = document.getElementById("databaseFlowerfessSection");
+                dbSection.classList.remove("hidden");
+                renderDatabaseSheet();
+                dbSection.scrollIntoView({ behavior: "smooth", block: "start" });
+                return;
+            }
+
+            if (act.type === "OPEN_SETTINGS") {
+                openSettingsModalDirect();
+                return;
+            }
 
             const url = String(modState.gasWebAppUrl || "").trim();
 
@@ -1220,13 +1291,13 @@
             }
         }
 
-        function openSettingsModal() {
+        function openSettingsModalDirect() {
             document.getElementById("inputGasUrl").value = modState.gasWebAppUrl || "";
             document.getElementById("inputPanitiaWa").value = modState.panitiaWa || "";
             document.getElementById("inputLoginPinSetting").value = modState.loginPin || DEFAULT_LOGIN_PIN;
             document.getElementById("inputModPinSetting").value = modState.modPin || DEFAULT_ACTION_PIN;
             document.getElementById("inputAddonPrice").value = Number(modState.addonLetterPrice ?? 1000);
-            document.getElementById("inputCodDay").value = modState.codDay || "Senin";
+            document.getElementById("inputCodDate").value = modState.codDate || getDefaultCodDateStr();
             document.getElementById("inputCodTime").value = modState.codTime || "15:00";
             document.getElementById("inputQrisImageUrl").value = modState.qrisImageUrl || "";
             updateQrisSettingPreview();
@@ -1350,24 +1421,52 @@
         }
 
         // =========================================================
-        // EVENT LISTENERS
+        // EVENT LISTENERS & PERSISTENSI LOGIN SAAT REFRESH
         // =========================================================
         document.addEventListener("DOMContentLoaded", () => {
             loadModConfig();
 
-            const unlockWorkspace = () => {
+            const unlockWorkspace = (persistSession = true) => {
+                if (persistSession) {
+                    try {
+                        sessionStorage.setItem(SESSION_AUTH_KEY, "1");
+                        localStorage.setItem(SESSION_AUTH_KEY, "1");
+                    } catch (e) {}
+                }
                 document.getElementById("loginGateSection").classList.add("hidden");
                 document.getElementById("moderatorWorkspace").classList.remove("hidden");
                 loadAllOrders();
             };
 
-            // Login PIN (default 1234)
+            const lockWorkspace = () => {
+                try {
+                    sessionStorage.removeItem(SESSION_AUTH_KEY);
+                    localStorage.removeItem(SESSION_AUTH_KEY);
+                } catch (e) {}
+                document.getElementById("databaseFlowerfessSection").classList.add("hidden");
+                document.getElementById("settingsModal").classList.add("hidden");
+                document.getElementById("pinActionModal").classList.add("hidden");
+                document.getElementById("moderatorWorkspace").classList.add("hidden");
+                document.getElementById("loginGateSection").classList.remove("hidden");
+                document.getElementById("inputLoginPin").value = "";
+                showToast("Kamu telah keluar dari panel moderator.", "🚪");
+            };
+
+            // Jika sudah login sebelumnya, refresh halaman tetap di panel moderator
+            let alreadyAuthed = false;
+            try {
+                alreadyAuthed = sessionStorage.getItem(SESSION_AUTH_KEY) === "1" || localStorage.getItem(SESSION_AUTH_KEY) === "1";
+            } catch (e) {}
+            if (alreadyAuthed) {
+                unlockWorkspace(false);
+            }
+
             const submitLogin = () => {
                 const entered = String(document.getElementById("inputLoginPin").value || "").trim();
                 const expected = String(modState.loginPin || DEFAULT_LOGIN_PIN).trim();
                 if (entered === expected) {
                     document.getElementById("errLoginPin").classList.add("hidden");
-                    unlockWorkspace();
+                    unlockWorkspace(true);
                 } else {
                     document.getElementById("errLoginPin").classList.remove("hidden");
                 }
@@ -1377,19 +1476,21 @@
                 if (e.key === "Enter") submitLogin();
             });
 
+            document.getElementById("btnLogoutModerator").addEventListener("click", lockWorkspace);
+
             document.getElementById("btnRefreshData").addEventListener("click", () => {
                 loadAllOrders();
                 showToast("Data pesanan diperbarui", "🔄");
             });
 
-            // Database Flowerfess (sebelum Pengaturan)
+            // Database Flowerfess (wajib PIN)
             const dbSection = document.getElementById("databaseFlowerfessSection");
             document.getElementById("btnOpenDatabaseSection").addEventListener("click", () => {
-                dbSection.classList.toggle("hidden");
                 if (!dbSection.classList.contains("hidden")) {
-                    renderDatabaseSheet();
-                    dbSection.scrollIntoView({ behavior: "smooth", block: "start" });
+                    dbSection.classList.add("hidden");
+                    return;
                 }
+                openPinModal("OPEN_DB");
             });
             document.getElementById("btnCloseDatabaseSection").addEventListener("click", () => {
                 dbSection.classList.add("hidden");
@@ -1424,7 +1525,7 @@
                 });
             });
 
-            // Modal PIN (Lunas & Hapus)
+            // Modal PIN
             document.getElementById("btnClosePinModal").addEventListener("click", () => {
                 document.getElementById("pinActionModal").classList.add("hidden");
             });
@@ -1444,8 +1545,10 @@
                 if (modState.activeLetterOrder) triggerDownloadPng(modState.activeLetterOrder);
             });
 
-            // Modal Pengaturan Lengkap
-            document.getElementById("btnOpenSettingsModal").addEventListener("click", openSettingsModal);
+            // Pengaturan (wajib PIN)
+            document.getElementById("btnOpenSettingsModal").addEventListener("click", () => {
+                openPinModal("OPEN_SETTINGS");
+            });
             document.getElementById("btnCloseSettingsModal").addEventListener("click", () => {
                 document.getElementById("settingsModal").classList.add("hidden");
             });
@@ -1476,13 +1579,17 @@
             });
 
             document.getElementById("btnSaveSettingsModal").addEventListener("click", () => {
+                const selectedDate = document.getElementById("inputCodDate").value || getDefaultCodDateStr();
+                const selectedTime = document.getElementById("inputCodTime").value || "15:00";
+
                 modState.gasWebAppUrl = document.getElementById("inputGasUrl").value.trim();
                 modState.panitiaWa = document.getElementById("inputPanitiaWa").value.trim() || "6281234567890";
                 modState.loginPin = document.getElementById("inputLoginPinSetting").value.trim() || DEFAULT_LOGIN_PIN;
                 modState.modPin = document.getElementById("inputModPinSetting").value.trim() || DEFAULT_ACTION_PIN;
                 modState.addonLetterPrice = Math.max(0, Number(document.getElementById("inputAddonPrice").value || 0));
-                modState.codDay = document.getElementById("inputCodDay").value.trim() || "Senin";
-                modState.codTime = document.getElementById("inputCodTime").value.trim() || "15:00";
+                modState.codDate = selectedDate;
+                modState.codDay = getDayNameFromDateStr(selectedDate);
+                modState.codTime = selectedTime;
                 modState.qrisImageUrl = document.getElementById("inputQrisImageUrl").value.trim();
                 modState.packages = modState.draftPackages.filter(p => String(p.name || "").trim());
                 if (modState.packages.length === 0) {
